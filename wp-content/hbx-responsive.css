@@ -779,7 +779,7 @@ a.btn:not(.btn-link) {
 .elementor-4154,
 .elementor-4302,
 .elementor-6739 {
-  background: #F5F9FC;
+  background: #f7faf7;
 }
 
 /* Remove inherited spacer bands and align sections to a single scale. */
@@ -911,7 +911,7 @@ a.btn:not(.btn-link) {
 .elementor .elementor-form textarea:focus,
 .elementor .elementor-form select:focus {
   border-color: var(--hbx-green-dark) !important;
-  box-shadow: 0 0 0 4px rgba(67, 171, 237, 0.14) !important;
+  box-shadow: 0 0 0 4px rgba(61, 189, 97, 0.14) !important;
   outline: 0;
 }
 
@@ -1027,21 +1027,19 @@ a.btn:not(.btn-link) {
 
 /* ========== HBX PREMIUM INTERACTION LAYER ========== */
 :root {
-  /* Legacy var names retained so existing rules keep resolving; values now
-     point at the HBX TitaniumMount™ X2 poster palette. */
-  --hbx-green: #43ABED;
-  --hbx-green-dark: #031B30;
-  --hbx-ink: #061F36;
-  --hbx-muted: #5A6B7B;
+  --hbx-green: #0755A5;
+  --hbx-green-dark: #062452;
+  --hbx-ink: #182334;
+  --hbx-muted: #626D7D;
   --hbx-surface: #ffffff;
-  --hbx-line: rgba(3, 27, 48, 0.1);
-  --hbx-shadow-sm: 0 10px 30px rgba(3, 27, 48, 0.08);
-  --hbx-shadow-lg: 0 24px 60px rgba(3, 27, 48, 0.16);
+  --hbx-line: rgba(16, 36, 26, 0.1);
+  --hbx-shadow-sm: 0 8px 24px rgba(16, 36, 26, 0.08);
+  --hbx-shadow-lg: 0 20px 56px rgba(16, 36, 26, 0.16);
   --hbx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
-  background: #F5F9FC;
+  background: #f7faf7;
   color: var(--hbx-ink);
 }
 
@@ -1059,7 +1057,7 @@ button,
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(67, 171, 237, 0.42) !important;
+  outline: 3px solid rgba(61, 189, 97, 0.42) !important;
   outline-offset: 3px;
 }
 
@@ -1160,7 +1158,7 @@ button:focus-visible {
 .elementor-6964 .xpro-elementor-horizontal-navbar-nav > .active > a.xpro-elementor-nav-link,
 .elementor-6964 .xpro-elementor-horizontal-navbar-nav > .current-menu-item > a.xpro-elementor-nav-link {
   color: var(--hbx-green-dark);
-  background: rgba(67, 171, 237, 0.08);
+  background: rgba(61, 189, 97, 0.08);
 }
 
 .elementor-6964 .xpro-elementor-horizontal-navbar-nav > li > a.xpro-elementor-nav-link:hover::after,
@@ -1302,7 +1300,7 @@ button:focus-visible {
   .hbx-cursor.is-active {
     width: 34px;
     height: 34px;
-    background: rgba(67, 171, 237, 0.32);
+    background: rgba(61, 189, 97, 0.32);
   }
 
   .hbx-cursor.is-hidden {
@@ -1366,9 +1364,9 @@ button:focus-visible {
   overflow: hidden !important;
 }
 .elementor-3513 .elementor-element-d8479df {
-  background-image: linear-gradient(135deg, #031B30 0%, #061F36 55%, #43ABED 100%) !important;
+  background-image: linear-gradient(to right, #03152E, #062452, #0755A5) !important;
   background-attachment: scroll !important;
-  background-color: #031B30 !important;
+  background-color: #03152E !important;
 }
 .elementor-3513 .elementor-element-d8479df .pix-highlighted-text,
 .elementor-3513 .elementor-element-d8479df .pix-el-text,
