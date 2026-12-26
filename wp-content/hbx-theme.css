@@ -933,3 +933,95 @@ body { min-height: auto !important; }
   .hbx-reveal { animation: none; opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ==========================================================================
+   V4.5 INNER PAGE SYSTEM — About · Customer Support · Careers
+   These pages reuse the home-page section system (.hbx-section / .hbx-diff /
+   .hbx-metrics / .hbx-consult / .hbx-form-card …). The only new component is a
+   compact navy "page hero" so inner pages open with the same premium brand
+   band as the homepage hero — no bespoke standalone theme.
+   ========================================================================== */
+.hbx-pagehero {
+  position: relative;
+  overflow: hidden;
+  color: var(--hbx-on-dark);
+  background:
+    radial-gradient(115% 135% at 88% 8%, rgba(0, 213, 239, 0.20) 0%, rgba(0, 213, 239, 0) 44%),
+    linear-gradient(120deg, var(--hbx-navy) 0%, var(--hbx-royal) 100%);
+}
+.hbx-pagehero__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(2.75rem, 1.8rem + 3.4vw, 5rem);
+}
+.hbx-pagehero__title {
+  /* !important mirrors the homepage hero: Elementor/Bootstrap ship an
+     `h1 { color: #212529 }`-style rule that would otherwise darken this
+     headline on About / Customer Support (both load Elementor CSS). */
+  color: #fff !important;
+  font-weight: 800;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+}
+.hbx-pagehero .hbx-eyebrow { color: var(--hbx-sky); }
+.hbx-pagehero__lead {
+  color: var(--hbx-on-dark-muted);
+  font-size: clamp(1rem, 0.96rem + 0.35vw, 1.24rem);
+  line-height: 1.62;
+  max-width: 42rem;
+  margin: 0;
+}
+.hbx-pagehero__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.75rem; }
+.hbx-pagehero__media {
+  border-radius: var(--hbx-radius);
+  overflow: hidden;
+  box-shadow: var(--hbx-shadow-lg);
+  background: rgba(255, 255, 255, 0.06);
+}
+.hbx-pagehero__media img { display: block; width: 100%; height: 100%; max-height: 460px; object-fit: cover; }
+@media (max-width: 900px) {
+  .hbx-pagehero__inner { grid-template-columns: 1fr; gap: 1.6rem; }
+  .hbx-pagehero__media { order: 2; }
+  .hbx-pagehero__media img { max-height: 320px; }
+}
+@media (max-width: 560px) {
+  .hbx-pagehero__actions { flex-direction: column; }
+  .hbx-pagehero__actions .hbx-btn { width: 100%; justify-content: center; }
+}
+
+/* Textareas + file inputs inside the shared form card */
+.hbx-field textarea {
+  width: 100%; padding: 0.7rem 0.9rem; border-radius: var(--hbx-radius-sm);
+  border: 1.5px solid var(--hbx-border-subtle); background: var(--hbx-off-white);
+  font-family: "Manrope", Arial, sans-serif; font-size: 0.95rem; color: var(--hbx-ink);
+  resize: vertical; transition: border-color 0.2s var(--hbx-ease), box-shadow 0.2s var(--hbx-ease);
+}
+.hbx-field textarea:focus { outline: none; border-color: var(--hbx-royal); box-shadow: 0 0 0 4px var(--hbx-accent-soft); background: #fff; }
+.hbx-field input[type="file"] { padding: 0.5rem 0.65rem; font-size: 0.84rem; }
+.hbx-field-note { font-size: 0.78rem; color: var(--hbx-text-secondary); margin: 0.2rem 0 0; }
+.hbx-form-card .hbx-form-note { color: var(--hbx-text-secondary); }
+
+/* Careers: the bespoke sticky apply button is replaced by the header CTA. */
+.mobile-apply { display: none !important; }
+
+/* Six-step process grids (careers) — only on desktop; below 900px the base
+   .hbx-journey rule already stacks the steps vertically. */
+@media (min-width: 901px) { .hbx-journey--six { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Careers eligibility checklist + FAQ accordion */
+.hbx-eligible { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 2rem; }
+.hbx-eligible li { position: relative; padding-left: 1.7rem; font-size: 1rem; color: var(--hbx-ink); }
+.hbx-eligible li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--hbx-royal); font-weight: 700; }
+@media (max-width: 640px) { .hbx-eligible { grid-template-columns: 1fr; } }
+
+.hbx-faq { max-width: 62rem; margin: 0 auto; display: grid; gap: 0.5rem; }
+.hbx-faq details { border: 1px solid var(--hbx-border-subtle); border-radius: var(--hbx-radius-sm); background: var(--hbx-surface); overflow: hidden; }
+.hbx-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1.05rem 1.3rem; font-weight: 700; color: var(--hbx-ink); }
+.hbx-faq summary::-webkit-details-marker { display: none; }
+.hbx-faq summary::after { content: "+"; color: var(--hbx-royal); font-weight: 600; font-size: 1.3rem; line-height: 1; }
+.hbx-faq details[open] summary::after { content: "\2212"; }
+.hbx-faq details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--hbx-text-secondary); font-size: 0.95rem; line-height: 1.6; }
