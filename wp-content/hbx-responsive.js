@@ -168,32 +168,10 @@
         if (index === 0) target.classList.add("is-visible");
         else observer.observe(target);
       });
-    }
-
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      var cursor = document.createElement("div");
-      cursor.className = "hbx-cursor is-hidden";
-      cursor.setAttribute("aria-hidden", "true");
-      document.body.appendChild(cursor);
-      document.body.classList.add("hbx-custom-cursor");
-      var frame;
-      var pointerX = 0;
-      var pointerY = 0;
-      window.addEventListener("pointermove", function (event) {
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        cursor.classList.remove("is-hidden");
-        if (!frame) {
-          frame = requestAnimationFrame(function () {
-            cursor.style.transform = "translate3d(" + (pointerX - 6) + "px, " + (pointerY - 6) + "px, 0)";
-            frame = null;
-          });
-        }
-      }, { passive: true });
-      document.addEventListener("pointerover", function (event) {
-        cursor.classList.toggle("is-active", Boolean(event.target.closest("a, button, input, textarea, select")));
-      });
-      document.addEventListener("pointerleave", function () { cursor.classList.add("is-hidden"); });
+      /* Failsafe: never leave a section hidden if the observer misfires. */
+      window.setTimeout(function () {
+        revealTargets.forEach(function (target) { target.classList.add("is-visible"); });
+      }, 1500);
     }
 
     // The exported Elementor pages contain a few legacy # CTAs. Keep their

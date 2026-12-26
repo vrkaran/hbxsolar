@@ -232,13 +232,13 @@ textarea:focus-visible {
   margin: 0;
   display: grid;
   place-items: center;
-  min-width: 138px;
-  height: 62px;
+  min-width: 164px;
+  height: 74px;
 }
 
 .hbx-brand-marquee__item img {
-  max-width: 138px;
-  max-height: 54px;
+  max-width: 164px;
+  max-height: 66px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -258,8 +258,8 @@ textarea:focus-visible {
 
 @media (max-width: 767px) {
   .hbx-brand-marquee__track { gap: 26px; animation-duration: 46s; }
-  .hbx-brand-marquee__item { min-width: 96px; height: 46px; }
-  .hbx-brand-marquee__item img { max-width: 96px; max-height: 42px; }
+  .hbx-brand-marquee__item { min-width: 116px; height: 56px; }
+  .hbx-brand-marquee__item img { max-width: 116px; max-height: 50px; }
 }
 
 /* Accessibility: stop the motion, keep the logos readable. */
@@ -315,21 +315,621 @@ textarea:focus-visible {
   box-shadow: var(--hbx-shadow-lg);
 }
 
-@media (max-width: 767px) {
+/* Compact icon-only button on small devices (tablet + mobile) so it stays
+   unobtrusive and never overlaps the CTA buttons. It also respects the device
+   safe-area at the bottom edge. */
+@media (max-width: 1279px) {
   .hbx-wa {
-    right: 14px;
-    bottom: 14px;
-    width: 52px;
-    height: 52px;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 50px;
+    height: 50px;
     padding: 0;
     justify-content: center;
     gap: 0;
     border-radius: 50%;
   }
   .hbx-wa span { display: none; }
-  .hbx-wa svg { width: 24px; height: 24px; }
+  .hbx-wa svg { width: 23px; height: 23px; }
+}
+
+@media (max-width: 480px) {
+  .hbx-wa {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 46px;
+    height: 46px;
+  }
+  .hbx-wa svg { width: 21px; height: 21px; }
+}
+
+/* Back-to-top sits on the LEFT so it never collides with the WhatsApp icon
+   (bottom-right). */
+a.back_to_top {
+  right: auto;
+  left: clamp(14px, 2.4vw, 26px);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hbx-wa { transition: none; }
+}
+
+/* Redundant legacy third-party chat widget (Chaty): its assets still load from
+   the retired kusaaasolar.com domain and duplicate our own contact CTAs. */
+.chaty-widget,
+.chaty-cta-widget,
+[id^="chaty-widget"] { display: none !important; }
+
+/* ==========================================================================
+   HBX SOLAR — BRAND THEME V4.0  ·  Corporate design system
+   Premium, art-directed "international engineering company" layer.
+   Everything below consumes the V3 tokens above; no new colour literals.
+   ========================================================================== */
+
+:root {
+  /* Typography scale (responsive) */
+  --hbx-fs-hero:   clamp(2.6rem, 1.4rem + 3.4vw, 4.25rem);  /* 42 → 68 */
+  --hbx-fs-h2:     clamp(1.85rem, 1.1rem + 2.2vw, 3.25rem);  /* 30 → 52 */
+  --hbx-fs-h3:     clamp(1.35rem, 1.05rem + 1vw, 2rem);      /* 22 → 32 */
+  --hbx-fs-body:   clamp(1rem, 0.96rem + 0.2vw, 1.125rem);   /* 16 → 18 */
+  --hbx-fs-small:  0.9375rem;
+  --hbx-lh-tight:  1.08;
+  --hbx-lh-snug:   1.2;
+  --hbx-lh-body:   1.7;
+
+  /* Layout */
+  --hbx-container: 1440px;
+  --hbx-container-narrow: 1080px;
+  --hbx-gutter:    clamp(1.25rem, 4vw, 3.5rem);
+  --hbx-section-y: clamp(2.5rem, 1.8rem + 3.2vw, 5rem);
+  --hbx-radius:    14px;
+  --hbx-radius-sm: 10px;
+
+  /* Cool neutral surfaces mandated by the brand book */
+  --hbx-off-white: #F8FAFC;
+  --hbx-surface-light: #F1F6FC;
+  --hbx-border-subtle: #E2E8F0;
+  --hbx-text-secondary: #64748B;
+}
+
+/* ---- Base rhythm --------------------------------------------------------- */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-size: var(--hbx-fs-body);
+  line-height: var(--hbx-lh-body);
+  color: var(--hbx-ink);
+  background: var(--hbx-off-white);
+  overflow-x: clip;
+}
+
+body.hbx-home { background: var(--hbx-off-white); }
+
+h1, h2, h3, h4, h5, h6 { line-height: var(--hbx-lh-snug); letter-spacing: -0.02em; color: var(--hbx-primary-strong); }
+
+/* ---- Container & section primitives -------------------------------------- */
+.hbx-container {
+  width: 100%;
+  max-width: var(--hbx-container);
+  margin-inline: auto;
+  padding-inline: var(--hbx-gutter);
+}
+.hbx-container--narrow { max-width: var(--hbx-container-narrow); }
+
+.hbx-section { padding-block: var(--hbx-section-y); position: relative; }
+.hbx-section--tight { padding-block: clamp(2rem, 1.6rem + 1.6vw, 3rem); }
+.hbx-section--tint  { background: var(--hbx-surface-light); }
+.hbx-section--white { background: var(--hbx-surface); }
+.hbx-section--deep  { background: var(--hbx-navy); color: var(--hbx-on-dark); }
+.hbx-section--deep h1, .hbx-section--deep h2, .hbx-section--deep h3 { color: var(--hbx-on-dark); }
+
+.hbx-section__head { max-width: 46rem; margin-bottom: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); }   /* 24 → 32 */
+.hbx-section__head--center { margin-inline: auto; text-align: center; }
+
+.hbx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hbx-primary);
+  margin-bottom: 0.9rem;
+}
+.hbx-eyebrow::before {
+  content: "";
+  width: 26px; height: 2px;
+  background: var(--hbx-accent);
+  display: inline-block;
+}
+.hbx-section--deep .hbx-eyebrow { color: var(--hbx-sky); }
+
+.hbx-h2 { font-size: var(--hbx-fs-h2); font-weight: 700; margin: 0 0 0.6rem; }
+.hbx-h3 { font-size: var(--hbx-fs-h3); font-weight: 600; margin: 0 0 0.5rem; }
+.hbx-lead { font-size: clamp(1.02rem, 0.98rem + 0.35vw, 1.28rem); color: var(--hbx-text-secondary); line-height: 1.6; }
+.hbx-section--deep .hbx-lead { color: var(--hbx-on-dark-muted); }
+.hbx-muted { color: var(--hbx-text-secondary); }
+.hbx-accent-text { color: var(--hbx-accent); }
+
+/* ---- Buttons ------------------------------------------------------------- */
+.hbx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.7rem;
+  border-radius: var(--hbx-radius-sm);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s var(--hbx-ease), box-shadow 0.25s var(--hbx-ease),
+              background-color 0.25s var(--hbx-ease), border-color 0.25s var(--hbx-ease), color 0.25s var(--hbx-ease);
+}
+.hbx-btn svg { flex: 0 0 auto; }
+.hbx-btn--primary { background: var(--hbx-royal); color: #fff; border-color: var(--hbx-royal); }
+.hbx-btn--primary:hover, .hbx-btn--primary:focus-visible {
+  background: var(--hbx-primary-hover);
+  border-color: var(--hbx-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(6, 20, 58, 0.26);
+  color: #fff;
+}
+.hbx-btn--accent { background: var(--hbx-cyan); color: #04263b; border-color: var(--hbx-cyan); }
+.hbx-btn--accent:hover, .hbx-btn--accent:focus-visible {
+  background: #22e3fb; border-color: #22e3fb; transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 213, 239, 0.32); color: #04263b;
+}
+.hbx-btn--ghost { background: transparent; color: var(--hbx-royal); border-color: var(--hbx-line-strong); }
+.hbx-btn--ghost:hover, .hbx-btn--ghost:focus-visible {
+  border-color: var(--hbx-royal); background: var(--hbx-primary-soft); color: var(--hbx-royal);
+  transform: translateY(-2px);
+}
+.hbx-section--deep .hbx-btn--ghost,
+.hbx-hero4 .hbx-btn--ghost { color: #fff; border-color: rgba(255,255,255,0.55); }
+.hbx-section--deep .hbx-btn--ghost:hover,
+.hbx-hero4 .hbx-btn--ghost:hover,
+.hbx-hero4 .hbx-btn--ghost:focus-visible { background: rgba(255,255,255,0.12); border-color: #fff; color: #fff; }
+.hbx-btn--onlight { background: #fff; color: var(--hbx-primary-strong); border-color: #fff; }
+.hbx-btn--onlight:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(6,20,58,0.22); color: var(--hbx-primary-strong); }
+.hbx-btn--lg { padding: 1.1rem 2.1rem; font-size: 1.05rem; }
+.hbx-btn--block { width: 100%; }
+
+/* ==========================================================================
+   HERO — cinematic full-bleed (>=1280px) / composed responsive (<=1279px)
+   Desktop keeps the approved 2.5:1 creative as a full-bleed background with a
+   localised left scrim only (no full-image dark overlay). Below 1280px the same
+   creative is shown as its OWN <img> panel so its 2.5:1 aspect ratio is kept and
+   the brand ambassador & solar canopy are never cropped inside a tall box.
+   ========================================================================== */
+.hbx-hero4 {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  /* Height tracks the 2.5:1 hero creative without excessive vertical sprawl */
+  min-height: clamp(520px, 36vw, 640px);
+  padding: clamp(3rem, 2.6rem + 1.2vw, 3.75rem) 0 clamp(3rem, 2.5rem + 2vw, 4.5rem);
+  color: #fff;
+  background: var(--hbx-navy);
+  overflow: hidden;
+  isolation: isolate;
+}
+.hbx-hero4__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.hbx-hero4__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 74% center; transform: scale(1.5) translate(2.5%, -9%); transform-origin: 70% 32%; display: block; }
+/* Localised navy gradient: darkens only the text column on the left and fades
+   to full photographic clarity on the right, so the structure and sky stay clear. */
+.hbx-hero4__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(97deg, rgba(6,20,58,0.95) 0%, rgba(6,20,58,0.88) 28%, rgba(6,20,58,0.6) 46%, rgba(6,20,58,0) 64%),
+    linear-gradient(0deg, rgba(6,20,58,0.5) 0%, rgba(6,20,58,0) 38%);
+}
+.hbx-hero4__inner { width: 100%; }
+.hbx-hero4__copy { width: min(100%, 42rem); }
+.hbx-hero4__title {
+  font-size: var(--hbx-fs-hero);
+  font-weight: 800;
+  line-height: var(--hbx-lh-tight);
+  letter-spacing: -0.03em;
+  margin: 0 0 0.55rem;
+  color: #fff !important;
+}
+.hbx-hero4__title span { color: var(--hbx-accent) !important; font-size: 1.14em; text-shadow: 0 0 26px rgba(0, 213, 239, 0.5); }
+.hbx-hero4__subhead {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.02rem, 0.94rem + 0.55vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--hbx-accent);
+  margin: 0 0 0.5rem;
+}
+.hbx-hero4__lead {
+  font-size: clamp(0.98rem, 0.94rem + 0.35vw, 1.16rem);
+  line-height: 1.45;
+  color: var(--hbx-on-dark-muted);
+  max-width: 34rem;
+  margin: 0 0 0.95rem;
+}
+.hbx-hero4__benefits {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.4rem;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  max-width: 36rem;
+}
+.hbx-hero4__benefits li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: #fff; }
+.hbx-hero4__benefits svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--hbx-accent); }
+.hbx-hero4__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hbx-hero4__actions .hbx-btn--lg { padding: 0.9rem 1.7rem; font-size: 1rem; }
+
+/* Dedicated photo panel — only used below 1280px. A <picture> swaps in two
+   art-directed crops taken from the PHOTOGRAPHIC half of the banner (the empty
+   navy gradient is excluded) so the ambassador and the complete solar canopy
+   stay uncropped at their natural aspect ratio. */
+.hbx-hero4__visual { display: none; }
+.hbx-hero4__visual picture { display: block; }
+.hbx-hero4__photo { display: block; width: 100%; height: auto; border-radius: var(--hbx-radius); }
+
+/* ---------- TABLET & SMALL LAPTOPS: 900–1279px — dedicated two-column ---------- */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .hbx-hero4 {
+    min-height: auto;
+    padding: clamp(2rem, 1.5rem + 1.4vw, 2.75rem) 0 clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
+    background: var(--hbx-navy);
+  }
+  .hbx-hero4__bg,
+  .hbx-hero4__scrim { display: none; }
+  .hbx-hero4__inner {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    gap: clamp(1.5rem, 2.4vw, 2.5rem);
+    align-items: center;
+  }
+  .hbx-hero4__copy { width: 100%; max-width: none; }
+  .hbx-hero4__title { font-size: clamp(2.25rem, 1.5rem + 1.8vw, 2.75rem); }                 /* 36–44px */
+  .hbx-hero4__subhead { font-size: clamp(1rem, 0.9rem + 0.3vw, 1.25rem); margin-bottom: 0.4rem; } /* 16–20px */
+  .hbx-hero4__lead { font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem); margin-bottom: 0.8rem; }  /* 15–16px */
+  .hbx-hero4__benefits { grid-template-columns: 1fr; gap: 0.4rem; margin-bottom: 1rem; }    /* compact rows */
+  .hbx-hero4__actions .hbx-btn { min-height: 46px; padding: 0.7rem 1.5rem; }               /* 44–48px */
+  .hbx-hero4__visual { display: block; }
+}
+
+/* ---------- MOBILE: below 900px — compact stacked composition ---------- */
+@media (max-width: 899px) {
+  .hbx-hero4 {
+    min-height: auto;
+    padding: 1.9rem 0 1.7rem;
+    background: var(--hbx-navy);
+  }
+  .hbx-hero4__bg,
+  .hbx-hero4__scrim { display: none; }
+  /* display:contents lets the copy's own children re-order around the photo */
+  .hbx-hero4__inner { display: grid; gap: clamp(0.7rem, 2.4vw, 1rem); }
+  .hbx-hero4__copy { display: contents; }
+  .hbx-hero4__title { order: 1; font-size: clamp(1.85rem, 1.35rem + 2.8vw, 2.375rem); margin: 0; } /* ~30–38px */
+  .hbx-hero4__subhead { order: 2; font-size: 1.05rem; margin: 0; }
+  .hbx-hero4__visual { order: 3; display: block; margin: 0.15rem 0; }
+  .hbx-hero4__lead { order: 4; font-size: 0.96rem; max-width: none; margin: 0; }
+  .hbx-hero4__benefits { order: 5; grid-template-columns: 1fr; gap: 0.42rem; max-width: none; margin: 0; }
+  .hbx-hero4__actions { order: 6; gap: 0.6rem; margin-top: 0.2rem; }
+  .hbx-hero4__actions .hbx-btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ==========================================================================
+   TRUST STRIP — corporate strengths immediately below the hero
+   ========================================================================== */
+.hbx-truststrip {
+  background: var(--hbx-surface);
+  border-bottom: 1px solid var(--hbx-border-subtle);
+  padding-block: clamp(1.35rem, 1rem + 1.2vw, 2rem);
+}
+.hbx-truststrip__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.hbx-truststrip__grid li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+  color: var(--hbx-navy);
+}
+.hbx-truststrip__ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--hbx-primary-soft);
+  color: var(--hbx-royal);
+  flex: 0 0 auto;
+}
+.hbx-truststrip__ico svg { width: 22px; height: 22px; display: block; }
+@media (max-width: 760px) {
+  .hbx-truststrip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+  .hbx-truststrip__grid li { justify-content: flex-start; font-size: 0.9rem; }
+  .hbx-truststrip__ico { width: 38px; height: 38px; }
+  .hbx-truststrip__ico svg { width: 19px; height: 19px; }
+}
+
+/* ==========================================================================
+   METRIC BAR
+   ========================================================================== */
+.hbx-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--hbx-border-subtle);
+  border: 1px solid var(--hbx-border-subtle);
+  border-radius: var(--hbx-radius);
+  overflow: hidden;
+}
+.hbx-metrics__cell { background: var(--hbx-surface); padding: clamp(1.25rem, 3vw, 2rem); text-align: center; }
+.hbx-metrics__num { font-family: "Poppins", sans-serif; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 700; color: var(--hbx-royal); line-height: 1; }
+.hbx-metrics__label { margin-top: 0.5rem; font-size: 0.86rem; color: var(--hbx-text-secondary); letter-spacing: 0.01em; }
+@media (max-width: 760px) { .hbx-metrics { grid-template-columns: repeat(2, 1fr); } }
+
+/* ==========================================================================
+   SOLUTIONS — photography-led editorial cards
+   ========================================================================== */
+.hbx-solutions { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.6rem); }
+.hbx-sol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--hbx-radius);
+  overflow: hidden;
+  background: var(--hbx-navy);
+  min-height: 340px;
+  color: #fff;
+  text-decoration: none;
+}
+.hbx-sol--wide { grid-column: span 2; }
+.hbx-sol img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.7s var(--hbx-ease); }
+.hbx-sol::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(6,20,58,0.92) 4%, rgba(6,20,58,0.5) 46%, rgba(6,20,58,0.12) 100%); }
+.hbx-sol__body { position: relative; z-index: 2; margin-top: auto; padding: clamp(1.4rem, 3vw, 2rem); }
+.hbx-sol__body h3 { color: #fff; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem); margin: 0 0 0.4rem; }
+.hbx-sol__body p { color: rgba(255,255,255,0.86); font-size: 0.95rem; line-height: 1.55; margin: 0; max-width: 34rem; }
+.hbx-sol__link { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1rem; font-weight: 700; font-size: 0.92rem; color: var(--hbx-cyan); }
+.hbx-sol:hover img, .hbx-sol:focus-visible img { transform: scale(1.06); }
+.hbx-sol:hover .hbx-sol__link { gap: 0.7rem; }
+@media (max-width: 1000px) { .hbx-solutions { grid-template-columns: repeat(2, 1fr); } .hbx-sol--wide { grid-column: span 2; } }
+@media (max-width: 620px) { .hbx-solutions { grid-template-columns: 1fr; } .hbx-sol--wide { grid-column: span 1; } }
+
+/* ==========================================================================
+   TITANIUMMOUNT™ X2 — flagship product showcase
+   ========================================================================== */
+.hbx-product { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.hbx-product__visual { position: relative; border-radius: var(--hbx-radius); overflow: hidden; background: #0a1c44; }
+.hbx-product__visual img { display: block; width: 100%; height: auto; }
+.hbx-product__badge {
+  position: absolute; top: 1rem; left: 1rem; z-index: 3;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.85rem; border-radius: 999px;
+  background: rgba(0,213,239,0.16); border: 1px solid var(--hbx-cyan);
+  color: var(--hbx-cyan); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.hbx-specs { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; }
+.hbx-specs li { position: relative; padding-left: 1.5rem; font-size: 0.95rem; color: var(--hbx-on-dark-muted); }
+.hbx-specs li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--hbx-cyan); transform: rotate(45deg); }
+@media (max-width: 900px) { .hbx-product { grid-template-columns: 1fr; } .hbx-specs { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   DIFFERENTIATORS — The HBX Solar Difference
+   ========================================================================== */
+.hbx-diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.4vw, 1.75rem); }
+.hbx-diff__card {
+  background: var(--hbx-surface);
+  border: 1px solid var(--hbx-border-subtle);
+  border-radius: var(--hbx-radius);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition: transform 0.3s var(--hbx-ease), box-shadow 0.3s var(--hbx-ease), border-color 0.3s var(--hbx-ease);
+}
+.hbx-diff__card:hover { transform: translateY(-4px); box-shadow: var(--hbx-shadow-sm); border-color: var(--hbx-sky); }
+.hbx-diff__icon {
+  width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--hbx-primary-soft); color: var(--hbx-royal); margin-bottom: 1.1rem;
+}
+.hbx-diff__icon svg { width: 26px; height: 26px; }
+.hbx-diff__card h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+.hbx-diff__card p { margin: 0; color: var(--hbx-text-secondary); font-size: 0.96rem; }
+@media (max-width: 980px) { .hbx-diff { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .hbx-diff { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   TECHNOLOGY CATEGORIES
+   ========================================================================== */
+.hbx-tech { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
+.hbx-tech__card { background: var(--hbx-surface); border: 1px solid var(--hbx-border-subtle); border-radius: var(--hbx-radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s var(--hbx-ease), box-shadow 0.3s var(--hbx-ease); }
+.hbx-tech__card:hover { transform: translateY(-4px); box-shadow: var(--hbx-shadow-sm); }
+.hbx-tech__media { aspect-ratio: 16 / 11; overflow: hidden; background: var(--hbx-surface-light); }
+.hbx-tech__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--hbx-ease); }
+.hbx-tech__card:hover .hbx-tech__media img { transform: scale(1.05); }
+.hbx-tech__body { padding: 1.25rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.hbx-tech__body h3 { font-size: 1.12rem; margin: 0 0 0.45rem; }
+.hbx-tech__body p { color: var(--hbx-text-secondary); font-size: 0.93rem; margin: 0 0 1rem; flex: 1; }
+.hbx-tech__link { font-weight: 700; font-size: 0.9rem; color: var(--hbx-royal); display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; }
+@media (max-width: 1000px) { .hbx-tech { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .hbx-tech { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   CUSTOMER JOURNEY — timeline
+   ========================================================================== */
+.hbx-journey { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.75rem; }
+.hbx-journey::before { content: ""; position: absolute; top: 26px; left: 4%; right: 4%; height: 2px; background: linear-gradient(90deg, var(--hbx-royal), var(--hbx-cyan)); opacity: 0.35; z-index: 0; }
+.hbx-step { position: relative; z-index: 1; text-align: center; }
+.hbx-step__dot { width: 54px; height: 54px; margin: 0 auto 0.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--hbx-surface); border: 2px solid var(--hbx-royal); color: var(--hbx-royal); font-family: "Poppins", sans-serif; font-weight: 700; }
+.hbx-step h4 { font-size: 0.92rem; margin: 0 0 0.3rem; color: var(--hbx-ink); }
+.hbx-step p { font-size: 0.8rem; color: var(--hbx-text-secondary); margin: 0; }
+@media (max-width: 900px) {
+  .hbx-journey { grid-template-columns: 1fr; gap: 0; text-align: left; }
+  .hbx-journey::before { top: 0; bottom: 0; left: 26px; right: auto; width: 2px; height: auto; }
+  .hbx-step { display: grid; grid-template-columns: 54px 1fr; gap: 1rem; padding-bottom: 1.5rem; text-align: left; }
+  .hbx-step__dot { margin: 0; }
+}
+
+/* ==========================================================================
+   CONSULTATION / CALCULATOR
+   ========================================================================== */
+.hbx-consult { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.hbx-consult__list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+.hbx-consult__list li { display: flex; gap: 0.75rem; align-items: flex-start; color: var(--hbx-on-dark-muted); font-size: 0.98rem; }
+.hbx-consult__list svg { flex: 0 0 auto; color: var(--hbx-cyan); margin-top: 0.25rem; }
+.hbx-form-card {
+  background: var(--hbx-surface); border-radius: var(--hbx-radius); border: 1px solid var(--hbx-border-subtle);
+  padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: var(--hbx-shadow-lg);
+}
+.hbx-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.hbx-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.hbx-field--full { grid-column: 1 / -1; }
+.hbx-field label { font-size: 0.82rem; font-weight: 600; color: var(--hbx-ink); }
+.hbx-field input, .hbx-field select {
+  width: 100%; padding: 0.8rem 0.95rem; border-radius: var(--hbx-radius-sm);
+  border: 1.5px solid var(--hbx-border-subtle); background: var(--hbx-off-white);
+  font-family: "Manrope", Arial, sans-serif; font-size: 0.95rem; color: var(--hbx-ink);
+  transition: border-color 0.2s var(--hbx-ease), box-shadow 0.2s var(--hbx-ease);
+}
+.hbx-field input:focus, .hbx-field select:focus { outline: none; border-color: var(--hbx-royal); box-shadow: 0 0 0 4px var(--hbx-accent-soft); background: #fff; }
+.hbx-form-note { margin: 0.9rem 0 0; font-size: 0.78rem; color: var(--hbx-text-secondary); }
+@media (max-width: 900px) { .hbx-consult { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .hbx-form-grid { grid-template-columns: 1fr; } }
+
+/* Keep "Free Consultation / Find the Right Solar Solution." inside one viewport:
+   the copy and the COMPLETE form must be visible without scrolling. Scoped to
+   the section only, so no other section's rhythm is affected. */
+#consultation { padding-block: clamp(1.9rem, 1.4rem + 1.4vw, 2.9rem); }
+#consultation .hbx-consult { gap: clamp(1.25rem, 3vw, 2.75rem); }
+#consultation .hbx-consult__list { margin-top: 1.1rem; gap: 0.62rem; }
+#consultation .hbx-consult__list li { font-size: 0.94rem; }
+#consultation .hbx-form-card { padding: clamp(1.25rem, 2.2vw, 1.9rem); }
+#consultation .hbx-form-grid { gap: 0.7rem 0.9rem; }
+#consultation .hbx-field { gap: 0.25rem; }
+#consultation .hbx-field label { font-size: 0.78rem; }
+#consultation .hbx-field input, #consultation .hbx-field select { padding: 0.58rem 0.8rem; font-size: 0.92rem; }
+#consultation .hbx-form-card > div[style] { margin-top: 1rem !important; }
+#consultation .hbx-form-note { margin-top: 0.7rem; }
+
+/* ==========================================================================
+   ABOUT / STATEMENT
+   ========================================================================== */
+.hbx-about { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.hbx-about__media { position: relative; border-radius: var(--hbx-radius); overflow: hidden; }
+.hbx-about__media img { display: block; width: 100%; height: auto; }
+.hbx-statement {
+  margin-top: 1.75rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--hbx-cyan);
+  background: rgba(0,213,239,0.07); border-radius: 0 var(--hbx-radius-sm) var(--hbx-radius-sm) 0;
+  font-family: "Poppins", sans-serif; font-weight: 600; font-size: clamp(1.05rem, 1rem + 0.5vw, 1.35rem); color: var(--hbx-primary-strong);
+}
+@media (max-width: 900px) { .hbx-about { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   PORTFOLIO
+   ========================================================================== */
+.hbx-portfolio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
+.hbx-proj { background: var(--hbx-surface); border: 1px solid var(--hbx-border-subtle); border-radius: var(--hbx-radius); overflow: hidden; }
+.hbx-proj__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--hbx-surface-light); }
+.hbx-proj__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--hbx-ease); }
+.hbx-proj:hover .hbx-proj__media img { transform: scale(1.05); }
+.hbx-proj__body { padding: 1.25rem 1.4rem 1.5rem; }
+.hbx-proj__tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hbx-royal); background: var(--hbx-primary-soft); padding: 0.28rem 0.6rem; border-radius: 999px; margin-bottom: 0.6rem; }
+.hbx-proj__body h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.hbx-proj__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--hbx-text-secondary); font-size: 0.86rem; }
+@media (max-width: 960px) { .hbx-portfolio { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .hbx-portfolio { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   TESTIMONIALS
+   ========================================================================== */
+.hbx-testi { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.75rem); }
+.hbx-quote { background: var(--hbx-surface); border: 1px solid var(--hbx-border-subtle); border-radius: var(--hbx-radius); padding: clamp(1.5rem, 3vw, 2rem); display: flex; flex-direction: column; }
+.hbx-stars { display: inline-flex; gap: 0.15rem; color: #F5A623; margin-bottom: 0.9rem; }
+.hbx-stars svg { width: 16px; height: 16px; }
+.hbx-quote p { color: var(--hbx-ink); font-size: 1rem; line-height: 1.6; margin: 0 0 1.25rem; flex: 1; }
+.hbx-quote__by { display: flex; align-items: center; gap: 0.75rem; }
+.hbx-quote__avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--hbx-primary-soft); color: var(--hbx-royal); display: grid; place-items: center; font-weight: 700; font-family: "Poppins", sans-serif; }
+.hbx-quote__name { font-weight: 700; font-size: 0.92rem; color: var(--hbx-ink); }
+.hbx-quote__loc { font-size: 0.8rem; color: var(--hbx-text-secondary); }
+@media (max-width: 960px) { .hbx-testi { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   OFFICE DIRECTORY
+   ========================================================================== */
+.hbx-offices { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
+.hbx-office { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--hbx-radius); padding: clamp(1.4rem, 3vw, 2rem); }
+.hbx-office__state { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hbx-cyan); font-weight: 700; }
+.hbx-office h3 { color: #fff; font-size: 1.25rem; margin: 0.35rem 0 0.6rem; }
+.hbx-office address { font-style: normal; color: var(--hbx-on-dark-muted); font-size: 0.94rem; line-height: 1.6; }
+.hbx-office__links { margin-top: 1rem; display: flex; gap: 1.25rem; }
+.hbx-office__links a { color: var(--hbx-sky); font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none; }
+.hbx-office__links a:hover { color: #fff; }
+@media (max-width: 900px) { .hbx-offices { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   V4.0 CORPORATE FOOTER
+   ========================================================================== */
+.hbx-footer { background: var(--hbx-navy); color: var(--hbx-on-dark); padding: clamp(3rem, 5vw, 5rem) 0 0; }
+.hbx-footer a { text-decoration: none; }
+.hbx-footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.3fr; gap: clamp(1.5rem, 3vw, 3rem); padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+.hbx-footer__brand img { height: 58px; width: auto; display: block; margin-bottom: 1.2rem; mix-blend-mode: screen; }
+.hbx-footer__brand p { color: var(--hbx-on-dark-muted); font-size: 0.94rem; line-height: 1.65; margin: 0 0 1.25rem; max-width: 26rem; }
+.hbx-social { display: flex; gap: 0.6rem; }
+.hbx-social a { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #fff; transition: background 0.2s var(--hbx-ease), transform 0.2s var(--hbx-ease); }
+.hbx-social a:hover { background: var(--hbx-royal); transform: translateY(-2px); }
+.hbx-social svg { width: 19px; height: 19px; }
+.hbx-footer__col h4 { color: #fff; font-size: 0.94rem; font-weight: 700; letter-spacing: 0.03em; margin: 0 0 1rem; }
+.hbx-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.hbx-footer__col a { color: var(--hbx-on-dark-muted); font-size: 0.92rem; transition: color 0.18s; }
+.hbx-footer__col a:hover { color: var(--hbx-cyan); }
+.hbx-footer__contact { color: var(--hbx-on-dark-muted); font-size: 0.92rem; line-height: 1.7; }
+.hbx-footer__contact a { color: var(--hbx-on-dark-muted); }
+.hbx-footer__contact a:hover { color: var(--hbx-cyan); }
+.hbx-footer__tagline { display: inline-block; margin-top: 1rem; font-family: "Poppins", sans-serif; font-weight: 600; color: var(--hbx-sky); font-size: 0.95rem; }
+.hbx-footer__legal { border-top: 1px solid rgba(255,255,255,0.12); padding: 1.4rem 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; justify-content: space-between; }
+.hbx-footer__legal nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.hbx-footer__legal a, .hbx-footer__legal span { color: var(--hbx-silver); font-size: 0.84rem; }
+.hbx-footer__legal a:hover { color: #fff; }
+@media (max-width: 1000px) { .hbx-footer__grid { grid-template-columns: 1fr 1fr; } .hbx-footer__brand { grid-column: 1 / -1; } }
+@media (max-width: 620px) { .hbx-footer__grid { grid-template-columns: 1fr; } .hbx-footer__legal { flex-direction: column; align-items: flex-start; } }
+
+/* No blank band beneath the footer. The legacy Pixfort stylesheet stretches
+   `body` to 100vh and the document root is light, so on any layout where the
+   content is shorter than the window (or during overscroll) a pale strip
+   appeared below the corporate footer. Painting the root navy — the same colour
+   as the footer — and releasing the 100vh stretch removes it for good. */
+html { background-color: var(--hbx-navy); scroll-padding-top: 84px; }
+body { min-height: auto !important; }
+/* Keep anchored sections clear of the sticky header when jumped to. */
+[id] { scroll-margin-top: 84px; }
+
+/* ---- Scroll reveal -------------------------------------------------------
+   Non-blocking: content is visible by default because the reveal is a
+   self-completing CSS animation. If JavaScript or the IntersectionObserver
+   never runs, users still see every section (no blank white areas). */
+@keyframes hbx-reveal-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.hbx-reveal { animation: hbx-reveal-in 0.7s var(--hbx-ease, ease) both; }
+.hbx-reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hbx-reveal { animation: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
 }
