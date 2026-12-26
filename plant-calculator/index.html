@@ -13,7 +13,7 @@
 <title>Solar Plant Calculator - HBX Solar</title>
 <meta name="description" content="Estimate your solar plant with the HBX Solar calculator and get an indicative system recommendation, expected generation, battery backup, savings and project estimate.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
-<link rel="canonical" href="index.htm">
+<link rel="canonical" href="https://hbxsolar.in/plant-calculator/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Solar Plant Calculator - HBX Solar">
@@ -238,7 +238,85 @@ gtag("config", "GT-TWR8VGFG");
 <link rel="stylesheet" id="hbx-responsive-css" href="../wp-content/hbx-responsive.css?ver=20261226-responsive" type="text/css" media="all">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" id="hbx-brand-fonts-css" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Sora:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" media="all">
-<link rel="stylesheet" id="hbx-theme-css" href="../wp-content/hbx-theme.css?v=20261227v25" media="all">
+<link rel="stylesheet" id="hbx-theme-css" href="../wp-content/hbx-theme.css?v=20261227v26" media="all">
+<style id="hbx-plant-calculator-v2-css">
+/* HBX plant calculator — scoped, dependency-free styles */
+#calculator.hbx-pc{--pc-navy:#101c36;--pc-blue:#063b76;--pc-accent:#087cb8;--pc-sky:#e8f4fc;--pc-ink:#152840;--pc-muted:#52677e;--pc-line:#dbe5ee;--pc-bg:#f4f7fa;--pc-white:#fff;background:var(--pc-bg);color:var(--pc-ink);font-family:Manrope,"Noto Sans","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.55;padding:60px 20px 48px;box-sizing:border-box;scroll-margin-top:88px}
+#calculator *{box-sizing:border-box}#calculator [hidden]{display:none!important}
+#calculator h2,#calculator h3,#calculator h4,#calculator p,#calculator label,#calculator legend{margin:0;letter-spacing:normal;text-transform:none;color:inherit}
+#calculator h2,#calculator h3,#calculator h4{font-family:Montserrat,Manrope,"Segoe UI",Arial,sans-serif;line-height:1.24;font-weight:750}
+#calculator p{line-height:1.55}#calculator h2{font-size:clamp(28px,4vw,45px);letter-spacing:-1.5px;color:var(--pc-navy)}#calculator h3{font-size:21px;letter-spacing:-.45px;color:var(--pc-navy)}#calculator h4{font-size:15px}
+#calculator .pc-shell{max-width:1400px;margin:auto}#calculator .pc-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 26px}#calculator .pc-intro p{max-width:740px;color:var(--pc-muted);margin-top:8px}
+#calculator .pc-overline{font-size:10px;letter-spacing:1.65px;font-weight:800;color:var(--pc-accent);display:block;margin-bottom:7px}#calculator .pc-on-dark{color:#a9dff9}
+#calculator .pc-layout{display:grid;grid-template-columns:minmax(250px,305px) minmax(0,1fr);gap:20px;align-items:start}
+#calculator .pc-controls,#calculator .pc-quote,#calculator .pc-compare,#calculator .pc-education{background:#fff;border:1px solid var(--pc-line);border-radius:16px;box-shadow:0 7px 24px #183a5e08}
+#calculator .pc-controls{padding:21px;min-width:0}
+#calculator .pc-control-head,#calculator .pc-plans-heading,#calculator .pc-quote-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#calculator .pc-control-head{margin-bottom:14px}#calculator .pc-control-head h3{font-size:18px}
+#calculator label:not(.pc-upgrade),#calculator legend{display:block;font-size:12px;font-weight:750;color:#243b56;margin:15px 0 6px}
+#calculator input:not([type=radio]):not([type=checkbox]),#calculator select{width:100%;height:43px;border:1px solid #cbd9e4;border-radius:8px;background:#fff;color:var(--pc-ink);font:inherit;font-size:13px;line-height:1.2;padding:0 10px;min-width:0;margin:0;box-shadow:none;outline:none}
+#calculator input:focus-visible,#calculator button:focus-visible,#calculator a:focus-visible,#calculator select:focus-visible,#calculator summary:focus-visible{outline:3px solid #61b7e9;outline-offset:3px}
+#calculator input[type=radio],#calculator input[type=checkbox]{accent-color:#087cba;width:17px;height:17px;flex:0 0 17px;margin:0;cursor:pointer;appearance:auto}
+#calculator .pc-number{display:flex;align-items:center;border:1px solid #cbd9e4;border-radius:8px;background:#fff;overflow:hidden}
+#calculator .pc-number input{border:none!important;box-shadow:none!important;min-width:0;flex:1;width:100%;height:42px}#calculator .pc-number span{font-size:11px;color:var(--pc-muted);font-weight:650;padding:0 10px;white-space:nowrap}
+#calculator small{display:block;font-size:11px;color:var(--pc-muted);line-height:1.5;margin-top:5px}#calculator .pc-optional{font-weight:500;color:var(--pc-muted)}
+#calculator .pc-capquick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}
+#calculator button,#calculator a.pc-link{font-family:inherit;text-transform:none;letter-spacing:normal;cursor:pointer;font-weight:750;border-radius:8px;transition:background-color .15s,border-color .15s}
+#calculator .pc-capquick button{border:1px solid var(--pc-line);background:#fff;color:var(--pc-blue);padding:8px 3px;font-size:11px;min-width:0;box-shadow:none}
+#calculator .pc-capquick button[aria-pressed=true]{border-color:#1685c3;background:#eaf6fc;color:#064d87}
+#calculator .pc-system{border:0;padding:0;margin:0;min-width:0}#calculator .pc-system label{display:flex!important;align-items:center;gap:10px;margin:6px 0!important;border:1px solid var(--pc-line);padding:10px;border-radius:9px;background:#fff;cursor:pointer}#calculator .pc-system label:has(input:checked){border-color:#1489cd;background:#eef8ff}
+#calculator .pc-system strong{font-size:13px;display:block}#calculator .pc-system small{margin:0;font-weight:500}
+#calculator .pc-details{border-top:1px solid var(--pc-line);margin:18px 0 12px;padding-top:12px}#calculator summary{list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:750;font-size:13px;cursor:pointer;color:var(--pc-blue)}#calculator summary::-webkit-details-marker{display:none}#calculator details[open] summary span{transform:rotate(45deg)}#calculator summary span{font-size:19px;line-height:1}
+#calculator .pc-primary,#calculator .pc-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 15px;min-height:43px;font-size:13px;line-height:1.2;text-align:center;text-decoration:none;border:1px solid var(--pc-blue);box-shadow:none}
+#calculator .pc-primary{background:var(--pc-blue);color:white}#calculator .pc-primary:hover{background:#095294}#calculator .pc-outline{background:white;color:var(--pc-blue);border-color:#b7c9dd}#calculator .pc-outline:hover{background:#eef7fd}#calculator .pc-full{width:100%;margin-top:8px}
+#calculator .pc-textbtn{background:none;border:0;padding:5px;color:var(--pc-accent);font-size:12px;box-shadow:none}
+#calculator .pc-link{font-size:13px;color:#075683;text-decoration:none;white-space:normal}#calculator .pc-link:hover{text-decoration:underline}
+#calculator .pc-workspace{min-width:0}
+#calculator .pc-overview{border-radius:16px;padding:23px 24px;color:#fff;background:linear-gradient(120deg,#101c36,#063b76 70%,#07528a);box-shadow:0 12px 30px #163a6520;overflow:hidden}
+#calculator .pc-overview h3{color:#fff;font-size:clamp(19px,2.5vw,27px)}#calculator .pc-overview p,#calculator .pc-overview span:not(.pc-overline){color:#c4d9eb;font-size:12px;margin-top:5px}
+#calculator .pc-overview-grid{border-top:1px solid #ffffff2a;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;padding-top:16px;gap:15px}#calculator .pc-overview-grid>div{min-width:0}#calculator .pc-overview-grid small{color:#b5cce2;margin:0;font-size:11px}#calculator .pc-overview-grid strong{display:block;font-size:clamp(17px,2.1vw,24px);color:#fff;letter-spacing:-.5px;line-height:1.3;margin-top:3px}#calculator .pc-overview-grid span{display:block}
+#calculator .pc-notice{margin:12px 0 20px;background:#e8f4fc;border:1px solid #cce4f4;border-radius:10px;padding:11px 14px;font-size:12px;color:#184c72}
+#calculator .pc-plans-heading{align-items:flex-end;margin:22px 0 13px;flex-wrap:wrap}#calculator .pc-plans-heading p{font-size:12px;color:var(--pc-muted);margin-top:4px}
+#calculator .pc-filter{display:flex;gap:7px;min-width:0}#calculator .pc-filter select{width:auto;max-width:100%;font-size:11px;height:36px;font-weight:650}
+#calculator .pc-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:stretch}
+#calculator .pc-plan{background:#fff;border:1px solid var(--pc-line);border-radius:13px;padding:15px;display:flex;flex-direction:column;min-width:0;gap:10px;position:relative;box-shadow:0 5px 13px #15355605}
+#calculator .pc-plan.is-selected{border:2px solid #087cb8;padding:14px;box-shadow:0 0 0 3px #087cb811}
+#calculator .pc-plan .pc-tag{display:inline-flex;align-self:flex-start;max-width:100%;font-size:10px;line-height:1.3;font-weight:800;color:#315775;background:#eaf2f7;padding:4px 8px;border-radius:5px}
+#calculator .pc-plan .pc-tag.value{color:#075b83;background:#dff2ff}
+#calculator .pc-plan-title{min-height:42px}#calculator .pc-plan-title h4{font-size:16px;color:var(--pc-navy)}#calculator .pc-plan-title small{margin-top:3px}
+#calculator .pc-price{font-weight:850;letter-spacing:-.65px;font-size:clamp(19px,2.2vw,25px);line-height:1.2;color:var(--pc-blue);white-space:normal;overflow-wrap:anywhere}
+#calculator .pc-price small{font-weight:600;letter-spacing:0;margin-top:2px}
+#calculator .pc-plan-specs{display:grid;gap:6px;border-top:1px solid #e5edf3;padding-top:9px;margin:0}#calculator .pc-plan-specs div{display:flex;justify-content:space-between;gap:8px;align-items:baseline}#calculator .pc-plan-specs dt{font-size:11px;color:var(--pc-muted);font-weight:500}#calculator .pc-plan-specs dd{font-size:11px;text-align:right;font-weight:750;margin:0;max-width:62%;overflow-wrap:anywhere}
+#calculator .pc-plan-bar{height:6px;border-radius:8px;background:#e6edf3;overflow:hidden}#calculator .pc-plan-bar span{display:block;height:100%;background:#087cb8;border-radius:8px}
+#calculator .pc-benefit{font-size:11px;color:var(--pc-muted);margin-bottom:auto!important}#calculator .pc-plan-flag{font-size:10px;font-weight:750;color:#215b72;line-height:1.4}#calculator .pc-plan-flag.pending{color:#815319}
+#calculator .pc-plan-actions{display:grid;gap:8px;margin-top:auto}#calculator .pc-plan-actions button{min-height:36px;padding:9px 5px;font-size:12px;white-space:normal}
+#calculator .pc-plan-actions label{display:flex!important;justify-content:center;align-items:center;margin:0!important;gap:6px;font-size:11px!important;cursor:pointer}
+#calculator .pc-plan-more{text-align:center;margin:15px 0 5px}
+#calculator .pc-empty{grid-column:1/-1;border:1px dashed #acc2d5;border-radius:12px;background:white;padding:24px;color:var(--pc-muted);font-size:14px}
+#calculator .pc-compare{padding:16px;margin:18px 0;scroll-margin-top:100px}#calculator .pc-compare-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#calculator .pc-compare-h h3{font-size:17px}#calculator .pc-compare-h p{font-size:11px;color:var(--pc-muted);margin-top:4px}
+#calculator .pc-tablewrap{overflow:auto;max-width:100%;border:1px solid var(--pc-line);border-radius:9px}#calculator .pc-tablewrap table{border-collapse:collapse;min-width:440px;width:100%;margin:0;font-size:12px;table-layout:fixed;color:var(--pc-ink);background:#fff}#calculator .pc-tablewrap th,#calculator .pc-tablewrap td{padding:10px 8px;text-align:left;border-bottom:1px solid #e5edf3;vertical-align:top;word-break:normal;overflow-wrap:anywhere}#calculator .pc-tablewrap th{background:#f0f6fa;color:#173e62;font-size:11px}#calculator .pc-tablewrap td:first-child,#calculator .pc-tablewrap th:first-child{width:115px;position:sticky;left:0;background:#f6f9fb;z-index:1;font-weight:700;color:#3b536b}#calculator .pc-tablewrap tr:last-child td{border-bottom:0}#calculator .pc-compare-note{font-size:11px;color:var(--pc-muted);padding-top:8px}
+#calculator .pc-education{padding:14px 16px;margin:16px 0}#calculator .pc-education-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:16px}#calculator .pc-education-grid p{font-size:12px;color:var(--pc-muted);margin-top:5px}
+#calculator .pc-quote{padding:23px;margin-top:17px;scroll-margin-top:94px}#calculator .pc-quote-head{align-items:flex-start;border-bottom:1px solid var(--pc-line);padding-bottom:15px}#calculator .pc-quote-head h3{font-size:22px}#calculator .pc-quote-head p{font-size:12px;color:var(--pc-muted);margin-top:5px}#calculator .pc-total-top{font-size:23px;color:var(--pc-blue);text-align:right;line-height:1.2;overflow-wrap:anywhere}
+#calculator .pc-upgrades{display:grid;gap:8px;margin:15px 0}#calculator .pc-upgrade{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--pc-line);border-radius:9px;cursor:pointer}#calculator .pc-upgrade:has(input:checked){background:#eef8ff;border-color:#8fc4e8}#calculator .pc-upgrade span{flex:1;min-width:0}#calculator .pc-upgrade strong{font-size:13px;display:block}#calculator .pc-upgrade small{margin:2px 0 0}#calculator .pc-upgrade b{color:#184f7e;font-size:12px;white-space:nowrap}
+#calculator .pc-subsidy{display:grid;grid-template-columns:1fr 145px;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--pc-line)}#calculator .pc-subsidy label{margin:0!important}#calculator .pc-subsidy small{margin-top:3px}
+#calculator .pc-breakdown{background:#f4f8fb;border-radius:10px;padding:12px 14px;margin:12px 0}#calculator .pc-breakdown div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;padding:6px 0}#calculator .pc-breakdown .pc-break-total{font-size:17px;font-weight:800;border-top:1px solid #d6e2eb;margin-top:6px;padding-top:10px;color:var(--pc-blue)}#calculator .pc-breakdown div span:last-child{text-align:right;font-weight:750}
+#calculator .pc-quote-note,#calculator .pc-footnote{font-size:11px;color:var(--pc-muted);line-height:1.6}#calculator .pc-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}#calculator .pc-footnote{padding:17px 0 0}#calculator .pc-error{color:#8e341e;font-size:12px;margin-top:8px}#calculator .pc-sr{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+@media(max-width:1160px){#calculator .pc-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){#calculator.hbx-pc{padding:38px 16px}#calculator .pc-layout{grid-template-columns:1fr;gap:17px}#calculator .pc-controls{padding:18px}#calculator .pc-intro{align-items:flex-start;flex-direction:column;gap:7px}#calculator .pc-controls form{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;align-items:center}#calculator .pc-controls form>*{grid-column:1/-1}#calculator .pc-controls .pc-system{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#calculator .pc-system label{align-items:flex-start}#calculator .pc-details{padding:12px 0;margin:8px 0}#calculator .pc-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){#calculator.hbx-pc{padding:28px 12px}#calculator .pc-plan-grid{grid-template-columns:1fr}#calculator .pc-system label{padding:8px 6px!important;gap:5px!important;align-items:flex-start}#calculator .pc-system small{font-size:10px}#calculator .pc-system strong{font-size:12px}#calculator .pc-system input{width:14px;height:14px;flex-basis:14px}#calculator .pc-overview{padding:18px 15px}#calculator .pc-overview-grid{gap:8px}#calculator .pc-overview-grid strong{font-size:16px}#calculator .pc-overview-grid span{font-size:10px!important}#calculator .pc-education-grid{grid-template-columns:1fr}#calculator .pc-quote{padding:15px}#calculator .pc-quote-head{flex-direction:column;gap:8px}#calculator .pc-total-top{text-align:left}#calculator .pc-subsidy{grid-template-columns:1fr}#calculator .pc-filter{width:100%}#calculator .pc-filter select{flex:1;width:0}#calculator .pc-actions button{flex:1}#calculator .pc-upgrade{padding:9px;gap:7px}#calculator .pc-upgrade b{font-size:11px}#calculator .pc-plan-title{min-height:0}#calculator .pc-plan-specs{grid-template-columns:1fr 1fr}#calculator .pc-plan-specs div{display:block}#calculator .pc-plan-specs dd{text-align:left;max-width:none;font-size:13px}#calculator .pc-plan-actions{grid-template-columns:1fr 1fr;align-items:center}}
+#pc-print-sheet{display:none}
+@media print{
+ body:has(>#pc-print-sheet)>*:not(#pc-print-sheet){display:none!important}
+ html:has(#pc-print-sheet),body:has(>#pc-print-sheet){height:auto!important;overflow:visible!important;background:#fff!important;margin:0!important}
+ #pc-print-sheet{display:block!important;color:#172840!important;background:#fff!important;font:11pt/1.45 Arial,sans-serif!important;padding:15mm!important;width:100%!important}
+ #pc-print-sheet .pc-print-header{border-bottom:2px solid #063b76;padding-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;color:#063b76}
+ #pc-print-sheet .pc-print-header strong{font-size:24pt;letter-spacing:1px}
+ #pc-print-sheet h1{font-size:21pt;color:#063b76;margin:14px 0 4px}#pc-print-sheet h2{font-size:15pt;color:#063b76;margin:15px 0 8px}#pc-print-sheet p{font-size:10pt;margin:10px 0;line-height:1.45}
+ #pc-print-sheet table{border-collapse:collapse;width:100%;table-layout:auto;margin:0 0 10px;font-size:9.5pt}#pc-print-sheet td,#pc-print-sheet th{border:1px solid #d0dae4;padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;line-height:1.4}#pc-print-sheet th{background:#e8f2f9!important;color:#063b76}#pc-print-sheet td:first-child{font-weight:bold;width:28%}#pc-print-sheet tr{break-inside:avoid}#pc-print-sheet .pc-tablewrap{overflow:visible}#pc-print-sheet thead{display:table-header-group}
+ @page{size:A4;margin:7mm}
+}
+
+</style>
 </head>
 <body class="wp-singular page-template page-template-elementor_header_footer page page-id-3820 wp-custom-logo wp-theme-essentials  bg-gray-2  site-render-fade-page-transition elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-3820" style="">
 			<div class="pix-page-loading-bg"></div>
@@ -285,7 +363,7 @@ gtag("config", "GT-TWR8VGFG");
 </div>
 </div>
 <div class="hbx-pagehero__media">
-<img src="/wp-content/uploads/2026/01/solar-service-630-x-395-px.jpg" alt="HBX Solar plant calculator" width="630" height="395" loading="eager" decoding="async">
+<img src="/wp-content/uploads/2026/01/Solar%20plant%20planning%20studio.png" alt="HBX Solar engineers planning a solar plant design" width="630" height="395" loading="eager" decoding="async">
 </div>
 </div>
 </section>
@@ -605,7 +683,353 @@ var XproWidgetAreaEditorParams = {"rest_api_url":"https://hbxsolar.in/wp-json/",
 <script src="../wp-content/hbx-services-cities.js" defer></script>
 <link rel="stylesheet" href="/services/visibility.css?v=20260911-1">
 <a class="hbx-wa" href="https://wa.me/918608692218" target="_blank" rel="noopener" aria-label="Chat with HBX Solar on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.7 2 2.34 6.36 2.34 11.7c0 1.9.53 3.68 1.45 5.2L2 22l5.25-1.75a9.66 9.66 0 0 0 4.79 1.25c5.35 0 9.71-4.36 9.71-9.7 0-2.59-1.01-5.03-2.84-6.86A9.6 9.6 0 0 0 12.04 2Zm0 1.8a7.9 7.9 0 0 1 5.62 2.33 7.85 7.85 0 0 1 2.33 5.57c0 4.35-3.55 7.9-7.9 7.9a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.99 1 .8-2.9-.19-.3a7.85 7.85 0 0 1-1.22-4.21c0-4.35 3.55-7.9 7.9-7.9Zm-2.4 4.1c-.15 0-.39.06-.6.28-.2.22-.78.76-.78 1.86s.8 2.16.91 2.31c.11.15 1.56 2.5 3.86 3.4 1.91.75 2.3.6 2.71.56.41-.04 1.33-.54 1.52-1.07.19-.53.19-.98.13-1.07-.06-.09-.22-.15-.46-.26-.24-.11-1.33-.66-1.54-.73-.2-.08-.36-.11-.5.11-.15.22-.58.73-.71.88-.13.15-.26.17-.48.06-.22-.11-.94-.35-1.79-1.1-.66-.59-1.11-1.31-1.24-1.53-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.49-1.19-.68-1.63-.18-.42-.36-.43-.5-.44l-.42-.01Z"/></svg><span>Chat on WhatsApp</span></a>
+<script id="hbx-plant-calculator-v2-js">
+/* HBX Solar — customer price book only. No procurement rates, profit or margin data.
+ * The dated commercial offers below are provided by HBX; estimates outside the
+ * price book use the original page's retail planning formula, never a firm quote.
+ * This module intentionally keeps model compatibility, subsidy and taxes subject to review.
+ */
+(function(){
+'use strict';
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-IN',{maximumFractionDigits:2});
+const h=n=>Number(n.toFixed(1)).toLocaleString('en-IN',{maximumFractionDigits:1})+' h';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Public, founder-supplied indicative base selling prices (INR). Do not infer a component's cost.
+function plan(id,brand,voltage,battery,type,kwh,price,iw,bw,benefit,tag='',pending=false,cycles=null){
+  return {id,brand,voltage,battery,type,kwh,price,iw,bw,benefit,tag,pending,cycles,estimate:false};
+}
+const p3=[
+plan('fj-t','Fujiyama','24 V','2 × Fujiyama 160 Ah tubular','Tubular',3.84,200000,'6 years*','3–5 years*','Entry plan: standard mounting and wiring; includes required safety, not premium material upgrades.','Entry plan'),
+plan('fj-24l','Fujiyama','24 V','Fujiyama 25.6 V · 100 Ah lithium','Lithium',2.56,245000,'6 years*','Confirm model','Lithium convenience and a compact battery bank.','Affordable lithium'),
+plan('fj-48l','Fujiyama','48 V','Fujiyama 48 V · 100 Ah lithium','Lithium',4.8,264999,'6 years*','Confirm model','Larger battery plus lower DC current than 24 V at the same power.','48 V upgrade'),
+plan('fj-51l','Fujiyama','48 V','Fujiyama 51.2 V · 100 Ah lithium','Lithium',5.12,269999,'6 years*','5 years*','Just ₹5,000 above the 4.80 kWh plan for 0.32 kWh additional nominal storage.','Best storage step-up',false,3500),
+plan('mt-t','Microtek','48 V','4 × Microtek 150 Ah lead-acid','Tubular',7.2,279999,'5 years*','5 years*','Large nominal lead-acid bank; usable energy is lower than the nominal rating.','Microtek entry'),
+plan('mt-fj48','Microtek','48 V','Fujiyama 48 V · 100 Ah lithium','Lithium',4.8,284999,'5 years*','Confirm model','Cross-brand lithium option; BMS and inverter compatibility must be checked.','',true),
+plan('mt-fj51','Microtek','48 V','Fujiyama 51.2 V · 100 Ah lithium','Lithium',5.12,290000,'5 years*','5 years*','More storage with a cross-brand battery; compatibility must be checked.','',true,3500),
+plan('mt-l','Microtek','48 V','Microtek 51.2 V · 100 Ah lithium','Lithium',5.12,300000,'5 years*','5 years*','Matched-brand lithium package; a balanced choice with substantial usable storage.','Balanced package'),
+plan('dy-t','Deye','24 V','2 × 200 Ah tubular','Tubular',4.8,295000,'Confirm model','Confirm model','Deye inverter with economical tubular storage; battery brand and warranty to confirm.','Deye entry',true),
+plan('dy-24l','Deye','24 V','Fujiyama 25.6 V · 100 Ah lithium','Lithium',2.56,305000,'Confirm model','Confirm model','Compact lithium combination; check exact BMS and inverter protocol.','',true),
+plan('dy-fj48','Deye','48 V','Fujiyama 48 V · 100 Ah lithium','Lithium',4.8,319000,'Confirm model','Confirm model','48 V platform with a cross-brand lithium battery; technical confirmation required.','',true),
+plan('dy-fj51','Deye','48 V','Fujiyama 51.2 V · 100 Ah lithium','Lithium',5.12,325000,'Confirm model','5 years*','A larger lithium battery; verify BMS and charge/discharge compatibility.','',true,3500),
+plan('dy-mt51','Deye','48 V','Microtek 51.2 V · 100 Ah lithium','Lithium',5.12,330000,'Confirm model','5 years*','Cross-brand 5.12 kWh lithium package; technical confirmation required.','',true),
+plan('dy-l','Deye','48 V','Deye 51.2 V · 100 Ah lithium','Lithium',5.12,380000,'10-year package*','10-year package*','Premium matched-brand system; confirm exact extended warranty coverage.','Premium package',false,6000),
+plan('ori','Oriana','48 V class','Oriana HOME · 5 kWh class lithium','Lithium',5,385000,'Confirm model','Confirm model','Integrated-brand planning option; confirm exact battery SKU, capacity and warranty.','Premium alternative',true),
+plan('sol','Solis','48 V class','Solis lithium · 5 kWh class','Lithium',5,390000,'Confirm model','10 years*','Premium lithium option; confirm actual battery SKU, inverter pairing and warranty.','Premium alternative',true,6000)
+];
+const p5=[
+plan('5mt','Microtek','48 V class','Battery configuration to be confirmed','Any',null,400000,'5 years*','Confirm battery','Founder-set 5 kW base offer. Exact battery type, capacity and scope require confirmation.','Base offer',true),
+plan('5dyt','Deye','48 V class','Lead-acid bank · capacity to confirm','Tubular',null,450000,'5 years*','5 years*','5 kW base package with lead-acid storage; actual bank size to be specified.','Base package',true),
+plan('5dyl','Deye','48 V class','Deye lithium · 5.12 kWh class','Lithium',5.12,460000,'10-year package*','10-year package*','₹10,000 premium over the Deye base offer; confirm the lithium SKU and extended warranty package.','Lithium upgrade',true,6000)
+];
+const base={Residential:52000,Commercial:48000,Industrial:45000};
+const panelAdd={'Standard':0,'Premium':3000,'High-Efficiency':6000};
+const invAdd={'String Inverter':0,'Hybrid Inverter':4000,'Micro Inverter':8000,'Off-Grid Inverter':0};
+const mountAdd={'RCC Rooftop':0,'Metal Sheet':2000,'Ground Mount':5000,'Elevated Structure':4000};
+const battAdd={None:0,Lithium:12000,Tubular:9000};
+function usable(p){return p.kwh==null?null:p.kwh*(p.type==='Lithium'?.9:p.type==='Tubular'?.5:0);}
+function runtime(p,load){const u=usable(p);return u==null||p.type==='None'||load<=0?null:u*.9/(load/1000)}
+function pv(cap,cfg,mode,plant){
+  // 630 Wp reference modules for ALL estimates; actual DCR module availability/site sizing must be verified.
+  const n=Math.ceil(cap*1000/630-1e-10);
+  const dcr=mode==='dcr'?n:mode==='ndcr'?0:cfg==='Off-Grid'?0:cfg==='Hybrid'&&cap>3?Math.min(n,Math.ceil(3000/630)):n;
+  return {n,dcr,ndcr:n-dcr,kwp:n*.63,dcrKwp:dcr*.63,ndcrKwp:(n-dcr)*.63,
+    mayQualify:plant==='Residential'&&cfg!=='Off-Grid'&&dcr>0};
+}
+function priceText(p){return p.estimate?money(p.price*.9)+' – '+money(p.price*1.1):money(p.price)}
+function genericPlans(s){
+  const perKw=base[s.plant]+panelAdd[s.panel]+invAdd[s.inv]+mountAdd[s.mount];
+  const total=s.cap*perKw;
+  const make=(id,type,kwh,benefit,tag)=>({...plan(id,'HBX Planning',s.cfg==='On-Grid'?'—':'To confirm',type==='None'?'No battery':type+' bank · model to confirm',type,kwh,total+(battAdd[type]||0)*(kwh||0),'Confirm model',type==='None'?'—':'Confirm model',benefit,tag,true),estimate:true});
+  if(s.cfg==='On-Grid')return [make('grid','None',0,'Grid-connected system; standard on-grid inverters do not provide backup during a grid outage.','Planning estimate')];
+  const target=s.load/1000*s.hours;
+  // The old page used three, six and twelve kWh fallback values by backup need.
+  // Respect those planning tiers while sizing the indicative battery for the entered load.
+  const baseline=s.backup==='Full Backup'?12:s.backup==='Partial Backup'?6:3;
+  const choose=(factor,extra=0)=>Math.ceil(Math.max(baseline,s.minBattery,target/factor)+extra);
+  return [
+    make('generic-t','Tubular',choose(.45),'Lower upfront storage option. Actual series bank sizing and equipment must be engineered.','Tubular estimate'),
+    make('generic-l','Lithium',choose(.81),'Target-sized lithium storage estimate; specific battery and inverter not yet selected.','Lithium estimate'),
+    make('generic-plus','Lithium',choose(.81,2),'Extra storage headroom; estimate only, not a catalog configuration.','Longer backup estimate')
+  ];
+}
+function getPlans(s){
+  const auto=pv(s.cap,s.cfg,'auto',s.plant),chosen=pv(s.cap,s.cfg,s.dcr,s.plant);
+  // Retail pricebook is for residential hybrid, its approved panel mix and base project scope.
+  const book=s.plant==='Residential'&&s.cfg==='Hybrid'&&auto.dcr===chosen.dcr?(s.cap===3?p3:s.cap===5?p5:null):null;
+  if(!book)return genericPlans(s);
+  const adjustment=s.cap*(panelAdd[s.panel]+mountAdd[s.mount]);
+  return book.map(x=>({...x,price:x.price+adjustment,estimate:adjustment!==0,
+    basePrice:x.price,adjustment}));
+}
+const root=document.getElementById('calculator');
+if(!root||!document.getElementById('hbx-plant-form'))return;
+const $=id=>document.getElementById(id);
+const form=$('hbx-plant-form');
+const state={selected:null,compare:[],more:false,lastKey:'',plans:[],settings:null,visible:[]};
+let currentConfig='Hybrid',priorBattery='Any';
+function val(id){return $(id).value}
+function text(id,t){$(id).textContent=t}
+function num(id,min,max){const el=$(id),n=Number(el.value);return el.value.trim()!==''&&Number.isFinite(n)&&n>=min&&n<=max?n:null}
+function readSettings(){
+  const cfg=form.elements.config.value;
+  const cap=num('pc-cap',1,1000),rate=num('pc-rate',0,100),yieldPer=num('pc-yield',1,7),use=num('pc-use',0,100);
+  const load=cfg==='On-Grid'?500:num('pc-load',50,100000),hours=cfg==='On-Grid'?4:num('pc-hours',.5,48),minBattery=cfg==='On-Grid'?0:num('pc-battcap',0,5000);
+  if([cap,rate,yieldPer,use,load,hours,minBattery].some(x=>x==null)){text('pc-input-error','Please enter valid numbers within the indicated ranges. Previous estimate is retained.');$('pc-input-error').hidden=false;$('pc-print').disabled=true;$('pc-whatsapp').disabled=true;return null;}
+  $('pc-input-error').hidden=true;
+  return {cfg,cap,plant:val('pc-plant'),panel:val('pc-panel'),dcr:val('pc-dcr'),inv:val('pc-inverter'),mount:val('pc-mount'),backup:val('pc-backup'),batt:cfg==='On-Grid'?'None':val('pc-batt'),minBattery,load,hours,rate,yieldPer,use,future:val('pc-future')};
+}
+function syncConfig(){
+  const cfg=form.elements.config.value;
+  if(cfg!==currentConfig){
+    if(currentConfig!=='On-Grid')priorBattery=val('pc-batt');
+    if(cfg==='On-Grid'){$('pc-batt').value='None';}else{$('pc-batt').value=priorBattery==='None'?'Any':priorBattery;}
+    currentConfig=cfg;
+  }
+  const on=cfg==='On-Grid';
+  $('pc-backup-controls').hidden=on;
+  $('pc-backup-controls').querySelectorAll('input,select').forEach(el=>el.disabled=on);
+  const inv=$('pc-inverter'),allowed=on?['String Inverter','Micro Inverter']:cfg==='Hybrid'?['Hybrid Inverter']:['Off-Grid Inverter'];
+  [...inv.options].forEach(o=>o.disabled=!allowed.includes(o.value));
+  if(!allowed.includes(inv.value))inv.value=allowed[0];
+  const none=[...$('pc-batt').options].find(o=>o.value==='None');none.disabled=!on;
+  if(!on&&val('pc-batt')==='None')$('pc-batt').value='Any';
+  root.querySelectorAll('[data-cap]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.cap)===Number(val('pc-cap')))));
+}
+function filterPlans(plans,s){
+  return plans.filter(p=>(s.batt==='Any'||p.type===s.batt||p.type==='Any'||s.cfg==='On-Grid')&&
+    (s.minBattery===0||p.kwh==null||p.kwh>=s.minBattery)&&
+    (val('pc-brand')==='All'||p.brand===val('pc-brand')));
+}
+function recommendation(plans,s){
+  const ranked=[...plans].sort((a,b)=>a.price-b.price);
+  if(s.cfg==='On-Grid')return ranked[0];
+  return ranked.find(p=>!p.pending&&runtime(p,s.load)>=s.hours)||
+    ranked.find(p=>runtime(p,s.load)>=s.hours)||
+    [...ranked].sort((a,b)=>(runtime(b,s.load)||0)-(runtime(a,s.load)||0))[0];
+}
+function showOverview(s,plants){
+  const solar=pv(s.cap,s.cfg,s.dcr,s.plant),month=solar.kwp*s.yieldPer*30,year=solar.kwp*s.yieldPer*365;
+  text('pc-overview-type',s.plant.toUpperCase()+' · '+s.cfg.toUpperCase());
+  text('r-rec',fmt(s.cap)+' kW design · '+fmt(solar.kwp)+' kWp solar');
+  text('pc-pv-breakdown',solar.n+' × 630 Wp reference modules · '+solar.dcr+' DCR ('+fmt(solar.dcrKwp)+' kWp)'+(solar.ndcr?' + '+solar.ndcr+' Non-DCR ('+fmt(solar.ndcrKwp)+' kWp)':'')+' · '+s.mount);
+  text('r-gen','~'+Math.round(month).toLocaleString('en-IN')+' units');
+  text('pc-genday','~'+fmt(solar.kwp*s.yieldPer)+' units/day · '+Math.round(year).toLocaleString('en-IN')+'/year');
+  text('r-save','~'+money(year*s.rate*s.use/100));
+  text('pc-savings-assumption','₹'+fmt(s.rate)+'/unit × '+s.use+'% value realized');
+  text('pc-overview-backup-label',s.cfg==='On-Grid'?'Backup':'Backup target');
+  text('r-batt',s.cfg==='On-Grid'?'Not included':fmt(s.hours)+' h');
+  text('pc-backup-summary',s.cfg==='On-Grid'?'Grid-connected system':fmt(s.load/1000)+' kW simultaneous load');
+  const isBook=plants.some(p=>!p.id.startsWith('generic')&&p.id!=='grid');
+  let note=s.cfg==='On-Grid'?'On-grid is intended for grid-connected savings, not outage backup. ':s.cfg==='Off-Grid'?'Off-grid uses Non-DCR by default and requires an engineered battery bank. ':'Hybrid combines solar savings with battery backup. ';
+  note+=isBook?'HBX public-price configurations are listed below. ':'No approved exact offer is recorded for this configuration; the original retail planning formula is used for indicative price ranges. ';
+  if(s.load/1000>s.cap&&s.cfg!=='On-Grid')note+='Your backup load exceeds the design rating. Increase plant/inverter capacity or reduce simultaneous load. ';
+  if(solar.mayQualify)note+='Subsidy is not included; eligibility must be verified. ';
+  if(solar.ndcr&&solar.dcr)note+='Mixed-array subsidy eligibility must be confirmed before ordering. ';
+  if(s.future==='Planned')note+='Future expansion requested; electrical and structure design must be verified. ';
+  text('pc-advice',note);
+  $('pc-subsidy-row').hidden=!solar.mayQualify;
+  if(!solar.mayQualify)$('pc-subsidy').value=0;
+}
+function runtimeLabel(p,s){const r=runtime(p,s.load);return s.cfg==='On-Grid'?'Not applicable':r==null?'To confirm':'~'+h(r)}
+function nameOf(p){return p.brand+(p.voltage==='—'?'':' '+p.voltage)}
+function statusOf(p,s){
+  if(s.cfg==='On-Grid')return {label:'No outage backup',pending:false};
+  if(s.load/1000>s.cap)return {label:'Load exceeds design rating',pending:true};
+  if(p.kwh==null)return {label:'Battery bank to confirm',pending:true};
+  if(p.pending)return {label:'Technical confirmation needed',pending:true};
+  const r=runtime(p,s.load);return {label:r>=s.hours?'Meets estimated duration target':'Below selected duration target',pending:r<s.hours};
+}
+function card(p,s,rec){
+  const match=p.id===rec?.id, matchStatus=statusOf(p,s);
+  const tag=match?(s.cfg==='On-Grid'?'Suggested option':matchStatus.pending?'Closest planning match':'Meets your needs'):p.tag||(p.estimate?'Planning estimate':'Alternative');
+  const isSelected=state.selected===p.id,checked=state.compare.includes(p.id),u=usable(p),r=runtime(p,s.load),status=statusOf(p,s);
+  const compDisabled=state.compare.length>=3&&!checked;
+  const spec=[['Nominal battery',p.type==='None'?'None':p.kwh==null?'To confirm':fmt(p.kwh)+' kWh'],['Illustrative usable',p.type==='None'?'—':u==null?'To confirm':fmt(u)+' kWh'],['Estimated runtime',runtimeLabel(p,s)],['Inverter warranty',p.iw],['Battery warranty',p.bw]];
+  return '<article class="pc-plan '+(isSelected?'is-selected':'')+'"><span class="pc-tag '+(p.id===rec?.id||p.id==='fj-51l'?'value':'')+'">'+safe(tag)+'</span>'+
+   '<div class="pc-plan-title"><h4>'+safe(nameOf(p))+'</h4><small>'+safe(p.battery)+'</small></div>'+
+   '<div class="pc-price">'+safe(priceText(p))+'<small>'+(p.estimate?'Indicative planning range':'Indicative base selling price')+'</small></div>'+
+   '<dl class="pc-plan-specs">'+spec.map(([a,b])=>'<div><dt>'+safe(a)+'</dt><dd>'+safe(b)+'</dd></div>').join('')+'</dl>'+
+   (s.cfg!=='On-Grid'&&r!=null?'<div class="pc-plan-bar" role="img" aria-label="'+safe(Math.round(Math.min(r/s.hours,1)*100))+'% of target duration"><span style="width:'+Math.min(100,r/s.hours*100)+'%"></span></div>':'')+
+   '<span class="pc-plan-flag '+(status.pending?'pending':'')+'">'+safe(status.label)+'</span>'+
+   '<p class="pc-benefit">'+safe(p.benefit)+'</p><div class="pc-plan-actions"><button class="'+(isSelected?'pc-primary':'pc-outline')+'" data-select="'+safe(p.id)+'" type="button" aria-pressed="'+isSelected+'">'+(isSelected?'✓ Selected':'Choose plan')+'</button><label><input type="checkbox" data-compare="'+safe(p.id)+'" '+(checked?'checked ':'')+(compDisabled?'disabled ':'')+'><span>Compare</span></label></div></article>';
+}
+function compareMarkup(plans,s,print=false){
+  if(!plans.length)return '<p class="pc-compare-note">Tick Compare on up to 3 plans to see their price, battery and warranty side by side.</p>';
+  const exact=plans.filter(p=>!p.estimate);
+  const min=exact.length?Math.min(...exact.map(p=>p.price)):0;
+  const rows=[
+    ['Indicative price',p=>priceText(p)],
+    ['Price step-up¹',p=>p.estimate?'—':p.price===min?'Lowest selected price':'+'+money(p.price-min)],
+    ['Inverter DC voltage',p=>p.voltage],['Battery',p=>p.battery],['Nominal storage',p=>p.type==='None'?'None':p.kwh==null?'To confirm':fmt(p.kwh)+' kWh'],
+    ['Illustrative usable energy',p=>p.type==='None'?'—':usable(p)==null?'To confirm':fmt(usable(p))+' kWh'],
+    ['Runtime at '+fmt(s.load/1000)+' kW',p=>runtimeLabel(p,s)],['Inverter warranty',p=>p.iw],['Battery warranty',p=>p.bw],['Cycle life (planning)',p=>p.cycles?'~'+p.cycles.toLocaleString('en-IN')+' cycles*':'Confirm model'],
+    ['Planning status',p=>statusOf(p,s).label],['Best for',p=>p.benefit]
+  ];
+  return '<div class="pc-tablewrap"><table><thead><tr><th scope="col">Compare</th>'+plans.map(p=>'<th scope="col">'+safe(nameOf(p))+'<br>'+safe(p.battery)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(([label,fn])=>'<tr><td>'+safe(label)+'</td>'+plans.map(p=>'<td>'+safe(fn(p))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+    '<p class="pc-compare-note">¹ Difference from the lowest selected base offer (excluding add-ons); planning ranges are not fixed offers. *Warranty and cycles subject to exact model and supplier terms. Runtime is illustrative.</p>';
+}
+function renderCompare(){
+  const selected=state.compare.map(id=>state.plans.find(p=>p.id===id)).filter(Boolean);
+  $('pc-compare').innerHTML='<div class="pc-compare-h"><div><h3>Side-by-side comparison</h3><p>'+selected.length+' of 3 selected</p></div><button type="button" class="pc-textbtn" id="pc-clear-compare" '+(!selected.length?'disabled':'')+'>Clear</button></div>'+compareMarkup(selected,state.settings);
+}
+function renderPlans(preserveFocus=false){
+  const s=state.settings;
+  let list=filterPlans(state.plans,s);
+  const rec=recommendation(list,s);
+  if(val('pc-sort')==='price')list.sort((a,b)=>a.price-b.price);
+  else if(val('pc-sort')==='backup')list.sort((a,b)=>(runtime(b,s.load)||0)-(runtime(a,s.load)||0));
+  else list.sort((a,b)=>a.price-b.price);
+  state.visible=list;
+  if(!list.some(p=>p.id===state.selected))state.selected=rec?.id||null;
+  const defaultHybrid=val('pc-brand')==='All'&&val('pc-sort')==='recommended'&&s.cap===3&&s.cfg==='Hybrid'&&list.length>6;
+  let show=list;
+  if(!state.more&&list.length>6){
+    show=defaultHybrid?list.filter(p=>['fj-t','fj-24l','fj-48l','fj-51l','mt-l','dy-l'].includes(p.id)):list.slice(0,6);
+    if(rec&&!show.some(p=>p.id===rec.id))show=[...show.slice(0,5),rec];
+    if(state.selected&&!show.some(p=>p.id===state.selected)){const sel=list.find(p=>p.id===state.selected);if(sel)show=[...show.slice(0,5),sel];}
+    show.sort((a,b)=>a.price-b.price);
+  }
+  text('pc-plan-count',list.length?list.length+' planning option'+(list.length===1?'':'s')+' · select up to 3 for comparison':'No matching catalog options');
+  $('pc-plans').innerHTML=list.length?show.map(p=>card(p,s,rec)).join(''):'<div class="pc-empty">No matching price-book combination. Try a lower minimum battery capacity, another battery type or brand. Our engineering team can quote larger/custom banks after a site survey.</div>';
+  $('pc-more-wrap').hidden=list.length<=6;
+  text('pc-more',state.more?'Show fewer plans':'View all '+list.length+' plans');
+  $('pc-more').setAttribute('aria-expanded',String(state.more));
+  renderCompare();renderQuote();
+}
+function quoteInfo(){
+  const s=state.settings,p=state.plans.find(x=>x.id===state.selected);
+  if(!p)return null;
+  const addons=[];
+  const add=(id,label,price)=>{if($(id).checked)addons.push({label,price})};
+  add('pc-zam','HBX TitaniumMount™ X2',s.cap===3?20000:null);
+  add('pc-aegis','HBX Aegis 360',s.cap===3?20000:null);
+  add('pc-future-add','FutureScale 5',s.cap===3&&p.brand==='Deye'?30000:null);
+  const known=addons.reduce((x,a)=>x+(a.price||0),0),pending=addons.some(a=>a.price==null);
+  const lo=(p.estimate?p.price*.9:p.price)+known,hi=(p.estimate?p.price*1.1:p.price)+known;
+  const solar=pv(s.cap,s.cfg,s.dcr,s.plant);
+  const raw=Number(val('pc-subsidy'));
+  const subsidy=solar.mayQualify&&Number.isFinite(raw)&&raw>=0?Math.min(raw,Math.floor(lo)):0;
+  const range=(a,b)=>Math.round(a)===Math.round(b)?money(a):money(a)+' – '+money(b);
+  return {s,p,solar,addons,known,pending,lo,hi,subsidy,range,subtotal:range(lo,hi),net:range(lo-subsidy,hi-subsidy)};
+}
+function renderQuote(){
+  const q=quoteInfo(),s=state.settings;
+  text('pc-zam-cost',s.cap===3?'₹20,000':'Site quote');
+  text('pc-aegis-cost',s.cap===3?'₹20,000':'Site quote');
+  text('pc-future-cost',q&&s.cap===3&&q.p.brand==='Deye'?'₹30,000':'Site quote');
+  $('pc-print').disabled=!q||!$('pc-input-error').hidden;$('pc-whatsapp').disabled=!q||!$('pc-input-error').hidden;
+  if(!q){text('pc-quote-selection','Select an available plan to continue.');text('r-cost','—');$('pc-breakdown').innerHTML='';return;}
+  const {p,addons,pending,lo,subsidy}=q;
+  $('pc-subsidy').max=String(Math.floor(lo));
+  text('pc-quote-selection',fmt(s.cap)+' kW '+s.cfg+' · '+nameOf(p)+' · '+p.battery);
+  text('r-cost',q.subtotal+(pending?' + upgrades to quote':''));
+  const row=(k,v,cls='')=>'<div'+(cls?' class="'+cls+'"':'')+'><span>'+safe(k)+'</span><span>'+safe(v)+'</span></div>';
+  $('pc-breakdown').innerHTML=row('Base plant',priceText(p))+
+    addons.map(a=>row(a.label,a.price==null?'Site quote':money(a.price))).join('')+
+    row(pending?'Known estimated subtotal':'Estimated project total',q.subtotal,'pc-break-total')+
+    (subsidy?row('Customer-entered expected subsidy','−'+money(subsidy))+row('Indicative net after subsidy',q.net,'pc-break-total'):'')+
+    (pending?'<p class="pc-compare-note">One or more selected items require site pricing and are not included in the known subtotal.</p>':'');
+  const note=(p.pending?'Exact model, battery compatibility and package scope need technical confirmation. ':'')+
+  (s.future==='Planned'&&!$('pc-future-add').checked?'Future expansion requested but not priced unless added. ':'')+
+  'The displayed amount is indicative; taxes and final installation scope must be confirmed. No subsidy is assumed unless you enter an expected amount.';
+  text('pc-quote-note',note);
+}
+function refresh(){
+  syncConfig();
+  const s=readSettings();if(!s)return;
+  const key=[s.plant,s.cap,s.cfg,s.dcr,s.panel,s.mount,s.inv].join('|');
+  const changed=key!==state.lastKey;
+  state.settings=s;state.plans=getPlans(s);
+  if(changed){
+    const previousBrand=val('pc-brand'),brands=[...new Set(state.plans.map(p=>p.brand))];
+    $('pc-brand').innerHTML='<option value="All">All brands</option>'+brands.map(b=>'<option value="'+safe(b)+'">'+safe(b)+'</option>').join('');
+    if(brands.includes(previousBrand))$('pc-brand').value=previousBrand;
+    state.more=false;state.selected=null;state.compare=[];
+    if(s.cap===3&&s.cfg==='Hybrid'&&state.plans.some(p=>p.id==='fj-51l'))state.compare=['fj-24l','fj-48l','fj-51l'];
+    state.lastKey=key;
+  }
+  const available=new Set(state.plans.map(p=>p.id));
+  state.compare=state.compare.filter(id=>available.has(id));
+  showOverview(s,state.plans);renderPlans();
+}
+function buildMessage(q){
+  const {s,p,solar}=q;
+  const lines=['Hello HBX Solar! I would like a site survey / indicative quotation.','',
+    s.plant+' · '+s.cfg+' · '+fmt(s.cap)+' kW design',fmt(solar.kwp)+' kWp solar ('+solar.dcr+' DCR + '+solar.ndcr+' Non-DCR reference modules)',
+    'Inverter: '+nameOf(p),'Battery: '+p.battery,'Nominal storage: '+(p.kwh==null?'To confirm':fmt(p.kwh)+' kWh'),
+    'Backup estimate: '+runtimeLabel(p,s),'Backup load: '+(s.cfg==='On-Grid'?'Not applicable':fmt(s.load/1000)+' kW'),
+    'Mount: '+s.mount,'Panel category: '+s.panel,'Inverter category: '+s.inv,'Future expansion: '+s.future,
+    'Indicative base: '+priceText(p),...q.addons.map(a=>a.label+': '+(a.price==null?'Site quote':money(a.price))),
+    'Known estimated total: '+q.subtotal+(q.pending?' (excludes unpriced upgrades)':''),
+    ...(q.subsidy?['Customer-entered expected subsidy: '+money(q.subsidy),'Indicative net: '+q.net]:[]),
+    'Please confirm suitability, exact warranty, installation scope, taxes and final quote.'];
+  return lines.join('\n');
+}
+function printQuote(q){
+  const {s,p,solar}=q;
+  let sheet=document.getElementById('pc-print-sheet');if(!sheet){sheet=document.createElement('section');sheet.id='pc-print-sheet';document.body.append(sheet);}
+  const row=(a,b)=>'<tr><td>'+safe(a)+'</td><td>'+safe(b)+'</td></tr>';
+  const date=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(new Date());
+  const shortlist=state.compare.map(id=>state.plans.find(p=>p.id===id)).filter(Boolean);
+  sheet.innerHTML='<div class="pc-print-header"><strong>HBX SOLAR</strong><span>Clean Energy · Brighter Future</span></div><h1>Indicative Solar Plant Proposal</h1><p>Prepared '+safe(date)+' · Customer planning estimate, not a binding quotation</p>'+
+  '<h2>'+safe(nameOf(p))+' · '+safe(fmt(s.cap))+' kW '+safe(s.cfg)+'</h2><table><tbody>'+
+  row('Property type',s.plant)+row('Solar array',fmt(solar.kwp)+' kWp · '+solar.n+' × 630 Wp reference modules')+
+  row('Panels',s.panel+' · '+solar.dcr+' DCR + '+solar.ndcr+' Non-DCR')+row('Inverter category',s.inv)+row('Battery',p.battery)+row('Nominal battery energy',p.kwh==null?'To confirm':fmt(p.kwh)+' kWh')+row('Illustrative usable energy',usable(p)==null?'To confirm':fmt(usable(p))+' kWh')+row('Estimated backup',runtimeLabel(p,s)+(s.cfg==='On-Grid'?'':' at '+fmt(s.load/1000)+' kW load'))+
+  row('Inverter / battery warranty',p.iw+' / '+p.bw)+row('Mounting',s.mount)+row('Future expansion',s.future)+row('Estimated monthly generation',$('r-gen').textContent)+row('Indicative yearly savings',$('r-save').textContent)+row('Base plant',priceText(p))+
+  q.addons.map(a=>row(a.label,a.price==null?'Site quote (not included)':money(a.price))).join('')+
+  row('Known estimated total',q.subtotal+(q.pending?' (unpriced upgrades excluded)':''))+
+  (q.subsidy?row('Expected subsidy (customer entry)',money(q.subsidy))+row('Indicative net after subsidy',q.net):'')+'</tbody></table>'+
+  '<p><strong>Important:</strong> Exact plant sizing, model compatibility, warranty, site scope, taxes and subsidy eligibility require technical and commercial confirmation. Runtime uses assumed 90% inverter efficiency, 90% lithium or 50% tubular usable depth. Actual generation and backup vary. Required standard safety provisions are not optional.</p>'+
+  (shortlist.length>1?'<h2>Compared options</h2>'+compareMarkup(shortlist,s,true):'')+
+  '<p>Book a FREE site survey: +91 86086 92218 · hbxsolar.in</p>';
+  window.print();
+}
+function scrollToQuote(){const target=$('pc-quote');target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+form.addEventListener('submit',e=>{e.preventDefault();refresh();if(!$('pc-input-error').hidden)return;$('pc-plans').scrollIntoView({behavior:'smooth',block:'start'});});
+form.addEventListener('change',e=>{if(e.target.id==='pc-backup')$('pc-load').value=({ 'Essential Loads':500,'Partial Backup':1000,'Full Backup':2000})[e.target.value];refresh();});
+form.addEventListener('input',e=>{if(e.target.matches('input[type=number]'))refresh()});
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cap){$('pc-cap').value=b.dataset.cap;refresh();}
+ if(b.id==='pc-reset'){form.reset();$('pc-zam').checked=$('pc-aegis').checked=$('pc-future-add').checked=false;$('pc-subsidy').value=0;$('pc-sort').value='recommended';$('pc-brand').value='All';currentConfig='Hybrid';priorBattery='Any';state.lastKey='';refresh();}
+ if(b.id==='pc-more'){state.more=!state.more;renderPlans();$('pc-more').focus();}
+ if(b.id==='pc-clear-compare'){state.compare=[];renderPlans();}
+ if(b.dataset.select){state.selected=b.dataset.select;renderPlans();scrollToQuote();}
+ if(b.id==='pc-print'&&$('pc-input-error').hidden){const q=quoteInfo();if(q)printQuote(q);}
+ if(b.id==='pc-whatsapp'&&$('pc-input-error').hidden){const q=quoteInfo();if(q)window.open('https://wa.me/918608692218?text='+encodeURIComponent(buildMessage(q)),'_blank','noopener,noreferrer');}
+});
+root.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('[data-compare]')){
+   if(t.checked&&state.compare.length<3&&!state.compare.includes(t.dataset.compare))state.compare.push(t.dataset.compare);
+   else if(!t.checked)state.compare=state.compare.filter(id=>id!==t.dataset.compare);
+   renderPlans();root.querySelector('[data-compare="'+t.dataset.compare+'"]')?.focus();
+ }
+ if(t.id==='pc-brand'||t.id==='pc-sort'){state.more=false;renderPlans();}
+ if(['pc-zam','pc-aegis','pc-future-add','pc-subsidy'].includes(t.id))renderQuote();
+});
+$('pc-subsidy').addEventListener('input',renderQuote);
+$('pc-survey').addEventListener('click',()=>{
+ const q=quoteInfo();if(!q)return;
+ const mapping={'hbx-type':q.s.plant,'hbx-capacity':q.s.cap,'hbx-battery':q.s.cfg==='On-Grid'?'Not required':'Required'};
+ for(const [id,value] of Object.entries(mapping))if($(id))$(id).value=value;
+});
+// Preserve the consultation form while providing a working hand-off when no
+// server endpoint is present in the supplied static page. No data sent silently.
+const consult=$('hbx-consult-form');
+if(consult){consult.removeAttribute('novalidate');consult.addEventListener('submit',e=>{
+ e.preventDefault();if(!consult.reportValidity())return;
+ const name=$('hbx-name').value.trim(),phone=$('hbx-phone').value.trim();
+ if(!name||phone.replace(/\D/g,'').length<10||phone.replace(/\D/g,'').length>15){$('hbx-phone').setCustomValidity('Please enter a valid phone number.');$('hbx-phone').reportValidity();return;}
+ const q=quoteInfo();const details=['Hello HBX Solar, I would like a free site survey.','Name: '+name,'Phone: '+phone,'Requirement: '+$('hbx-type').value,'Monthly bill: '+$('hbx-bill').value,'Capacity: '+$('hbx-capacity').value+' kWp','Battery: '+$('hbx-battery').value,'City: '+$('hbx-city').value,'State: '+$('hbx-state').value];
+ if(q)details.push('',buildMessage(q));
+ window.open('https://wa.me/918608692218?text='+encodeURIComponent(details.join('\n')),'_blank','noopener,noreferrer');
+ });$('hbx-phone').addEventListener('input',()=> $('hbx-phone').setCustomValidity(''));}
+refresh();
+})();
+
+</script>
 </body> 
-</html> 
- 
-<!-- Page cached by LiteSpeed Cache 7.8.1 on 2026-08-26 07:43:21 -->" check thiss page its updated or not
+</html>

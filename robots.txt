@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /wp-json/
+Disallow: /comments/
+Disallow: /feed/
+
+Sitemap: https://hbxsolar.in/sitemap.xml

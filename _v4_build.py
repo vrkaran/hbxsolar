@@ -15,7 +15,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-THEME_VER = "20261227v25"
+THEME_VER = "20261227v26"
 IMG = "/wp-content/uploads/2026/01/"
 
 # ---------------------------------------------------------------------------
@@ -225,7 +225,7 @@ SOLUTIONS8 = [
     ("Residential Solar", "Rooftop systems engineered for modern homes", "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.png", "residential-solar"),
     ("Commercial Solar", "Scalable solar systems for business electricity requirements", "Modern%20Indian%20Commercial%20Rooftop%20Solar-5.png", "commercial-solar"),
     ("Industrial Solar", "High-capacity systems for manufacturing and industrial operations", "Industrial%20solar%20campus%20in%20India-6.png", "industrial-solar"),
-    ("On-Grid Solar", "Grid-connected systems designed for electricity savings", "solar-1.png", "on-grid-solar"),
+    ("On-Grid Solar", "Grid-connected systems designed for electricity savings", "On-grid%20rooftop%20solar,%20built%20for%20savings.png", "on-grid-solar"),
     ("Hybrid Solar", "Solar power with battery backup and grid connectivity", "Hybrid%20solar%20system%20on%20an%20Indian%20terrace-1.png", "hybrid-solar"),
     ("Off-Grid Solar", "Independent solar systems for reliable standalone power", "Remote%20Indian%20Home%20Powered%20by%20Solar-4.png", "off-grid-solar"),
     ("Solar for Atta Chakki", "Purpose-built solar systems for flour mill operations", "Solar-Powered%20Indian%20Flour%20Mill-3.png", "atta-chakki-solar"),
@@ -615,7 +615,7 @@ SERVICES_BODY = ("""
 </div>
 </div>
 <div class="hbx-pagehero__media">
-<img src="__IMG__solar-service-630-x-395-px.jpg" alt="HBX Solar professionally engineered solar solutions" width="630" height="395" loading="eager" decoding="async">
+<img src="__IMG__Modern%20villa%20solar%20canopy%20with%20engineer.png" alt="HBX Solar professional engineering team inspecting a residential solar installation" width="630" height="395" loading="eager" decoding="async">
 </div>
 </div>
 </section>
@@ -759,7 +759,7 @@ PLANT_CALC_BODY = ("""
 </div>
 </div>
 <div class="hbx-pagehero__media">
-<img src="__IMG__solar-service-630-x-395-px.jpg" alt="HBX Solar plant calculator" width="630" height="395" loading="eager" decoding="async">
+<img src="__IMG__Solar%20plant%20planning%20studio.png" alt="HBX Solar engineers planning a solar plant design" width="630" height="395" loading="eager" decoding="async">
 </div>
 </div>
 </section>
@@ -1092,6 +1092,211 @@ CAREERS_BODY = """
            training=diff_cards(CAREERS_TRAINING))
 
 
+# ---------------------------------------------------------------------------
+# Homepage SEO \u2014 metadata, structured data and extra content sections
+# ---------------------------------------------------------------------------
+HOME_TITLE = "HBX Solar | Home, Commercial & Industrial Solar Solutions"
+HOME_META_DESC = ("HBX Solar delivers professionally engineered residential, commercial "
+                  "and industrial solar solutions with premium technology, expert installation, "
+                  "battery storage and long-term support.")
+HOME_CANONICAL = "https://hbxsolar.in/"
+HOME_LOGO = "https://hbxsolar.in/wp-content/uploads/2026/01/hbxsolar-navyblue-silver-logo-png.png"
+HOME_SOCIAL = [
+    "https://www.facebook.com/profile.php?id=61594111736429",
+    "https://www.instagram.com/hbxsolar/",
+]
+
+FAQ_ITEMS = [
+    ("What solar solutions does HBX Solar provide?",
+     "HBX Solar provides residential, commercial and industrial solar solutions across on-grid, hybrid and off-grid configurations, along with solar battery storage, professional mounting structures, installation and maintenance."),
+    ("Does HBX Solar help with government solar subsidy?",
+     "Yes. HBX Solar assists eligible customers with government solar subsidy documentation and application support as part of its consultation service."),
+    ("Which locations does HBX Solar serve?",
+     "HBX Solar serves customers across Uttar Pradesh and supports solar projects in key cities and regions across India through its pan-India office network."),
+    ("How much does a solar plant cost?",
+     "Solar plant cost depends on system capacity, configuration, components, mounting structure and backup requirements. Use the HBX Solar Plant Calculator for an indicative estimate; the final quotation is confirmed after a site survey."),
+    ("What is the HBX TitaniumMount\u2122 X2?",
+     "The HBX TitaniumMount\u2122 X2 is HBX Solar's flagship rooftop mounting structure, engineered for strength, installation precision and long-term durability."),
+    ("How long does solar installation take?",
+     "Most residential rooftop systems are installed within a few days after the site survey and design approval. Timelines for commercial and industrial projects depend on system size and site conditions."),
+]
+
+
+def faq_html():
+    return "".join("<details><summary>%s</summary><p>%s</p></details>" % (q, a)
+                   for q, a in FAQ_ITEMS)
+
+
+def home_schema_json():
+    """Valid JSON-LD @graph for the homepage:
+    Organization/LocalBusiness, WebSite, Service, BreadcrumbList, FAQPage."""
+    import json
+    graph = [
+        {
+            "@type": ["Organization", "LocalBusiness"],
+            "@id": "https://hbxsolar.in/#organization",
+            "name": "HBX Solar",
+            "url": "https://hbxsolar.in/",
+            "logo": {"@type": "ImageObject", "@id": "https://hbxsolar.in/#logo",
+                     "url": HOME_LOGO, "contentUrl": HOME_LOGO, "caption": "HBX Solar"},
+            "image": {"@id": "https://hbxsolar.in/#logo"},
+            "description": HOME_META_DESC,
+            "email": "contact@hbxsolar.in",
+            "telephone": "+91 86086 92978",
+            "sameAs": HOME_SOCIAL,
+            "areaServed": [
+                {"@type": "Country", "name": "India"},
+                {"@type": "State", "name": "Uttar Pradesh"},
+                {"@type": "State", "name": "Madhya Pradesh"},
+                {"@type": "State", "name": "Tamil Nadu"},
+            ],
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://hbxsolar.in/#website",
+            "url": "https://hbxsolar.in/",
+            "name": "HBX Solar",
+            "publisher": {"@id": "https://hbxsolar.in/#organization"},
+            "inLanguage": "en-IN",
+        },
+        {
+            "@type": "Service",
+            "@id": "https://hbxsolar.in/#service",
+            "serviceType": "Residential, commercial and industrial solar solutions",
+            "provider": {"@id": "https://hbxsolar.in/#organization"},
+            "areaServed": {"@type": "Country", "name": "India"},
+            "description": "Professional solar plant design, engineering, installation, battery storage and maintenance for homes, businesses and industries.",
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://hbxsolar.in/#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hbxsolar.in/"},
+            ],
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://hbxsolar.in/#faq",
+            "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in FAQ_ITEMS
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+HOME_SCHEMA = ('<script type="application/ld+json" class="rank-math-schema">'
+               + home_schema_json() + "</script>")
+
+HOME_ENGINEERING_SECTION = ("""
+<section class="hbx-section hbx-section--tint" id="professional-engineering">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Engineering Approach</p>
+<h2 class="hbx-h2">Professional Solar Engineering.</h2>
+<p class="hbx-lead">Every HBX Solar system is engineered around your site rather than assembled from a catalogue. We assess roof structure, shading, energy load and backup requirements before a single panel is mounted.</p>
+</div>
+<div class="hbx-maint">
+<div class="hbx-maint__media"><img src="{img}Engineers%20Planning%20a%20Solar%20Canopy%20Design-5.png" alt="HBX Solar professional engineering team inspecting a solar installation" loading="lazy" decoding="async"></div>
+<div>
+<ul class="hbx-maint__list">
+<li>{check}<span>Site survey and shadow analysis</span></li>
+<li>{check}<span>Roof structure and load assessment</span></li>
+<li>{check}<span>System sizing based on consumption</span></li>
+<li>{check}<span>Component selection and matching</span></li>
+<li>{check}<span>Backup and future-expansion planning</span></li>
+<li>{check}<span>Safety, earthing and protection design</span></li>
+</ul>
+<div class="hbx-maint__cta">
+<a class="hbx-btn hbx-btn--primary hbx-btn--lg" href="/contact/">Book a Free Site Survey</a>
+<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="/services/">Explore Solar Solutions</a>
+</div>
+</div>
+</div>
+</div>
+</section>""").format(img=IMG, check=CHECK)
+
+HOME_AEGIS_SECTION = ("""
+<section class="hbx-section hbx-section--deep" id="aegis-360">
+<div class="hbx-container">
+<div class="hbx-product">
+<div class="hbx-product__copy">
+<p class="hbx-eyebrow">Complete Solar Protection</p>
+<h2 class="hbx-h2">HBX Aegis 360\u2122</h2>
+<p class="hbx-h3" style="color:var(--hbx-sky)">Protection for Every Component.</p>
+<p class="hbx-lead">Aegis 360\u2122 is HBX Solar\u2019s end-to-end safety and protection system, covering electrical protection, grounding, surge safeguards, cable management and installation safety.</p>
+<ul class="hbx-specs">
+<li>DC &amp; AC electrical protection</li>
+<li>Earthing and grounding systems</li>
+<li>Surge and lightning safeguards</li>
+<li>Structured cable management</li>
+<li>Fire-safety and installation checks</li>
+<li>Compliance-focused workmanship</li>
+</ul>
+<div style="margin-top:2rem"><a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="/services/#aegis-360">Explore Aegis 360\u2122 {arrow}</a></div>
+</div>
+<div class="hbx-product__visual">
+<img src="{img}Premium%20Solar%20Power%20Equipment-1.png" alt="HBX Solar Aegis 360 solar safety and protection system" loading="lazy" decoding="async">
+<span class="hbx-product__badge">HBX Aegis 360\u2122</span>
+</div>
+</div>
+</div>
+</section>""").format(img=IMG, arrow=ARROW)
+
+HOME_CALC_SECTION = ("""
+<section class="hbx-section hbx-section--tint" id="solar-plant-calculator">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Plan With Confidence</p>
+<h2 class="hbx-h2">Solar Plant Calculator.</h2>
+<p class="hbx-lead">Estimate your recommended system, expected generation, battery backup and indicative project cost in a few steps. Final system design and quotation are confirmed after a site survey.</p>
+<div style="margin-top:1.5rem"><a class="hbx-btn hbx-btn--primary hbx-btn--lg" href="/plant-calculator/">Calculate Your Solar Plant {arrow}</a></div>
+</div>
+</div>
+</section>""").format(arrow=ARROW)
+
+HOME_INSTALL_SECTION = ("""
+<section class="hbx-section hbx-section--deep" id="installation-service">
+<div class="hbx-container">
+<div class="hbx-product">
+<div class="hbx-product__visual">
+<img src="{img}Precision%20Rooftop%20Solar%20Installation-6.png" alt="HBX Solar professional installation and service team on site" loading="lazy" decoding="async">
+<span class="hbx-product__badge">Installation &amp; Service</span>
+</div>
+<div class="hbx-product__copy">
+<p class="hbx-eyebrow">Installation &amp; Service</p>
+<h2 class="hbx-h2">Professional Installation &amp; Service.</h2>
+<p class="hbx-h3" style="color:var(--hbx-sky)">Installed Right. Supported for Life.</p>
+<p class="hbx-lead">From structured installation to long-term maintenance, HBX Solar supports your system throughout its operating life with verified workmanship and responsive service.</p>
+<ul class="hbx-specs">
+<li>Certified installation teams</li>
+<li>Structured installation procedures</li>
+<li>Performance monitoring support</li>
+<li>Preventive maintenance plans</li>
+<li>Genuine spare parts</li>
+<li>Responsive after-sales service</li>
+</ul>
+<div style="margin-top:2rem"><a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="/contact/">Book a Free Site Survey {arrow}</a></div>
+</div>
+</div>
+</div>
+</section>""").format(img=IMG, arrow=ARROW)
+
+HOME_FAQ_SECTION = ("""
+<section class="hbx-section hbx-section--white" id="faq">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">FAQ</p>
+<h2 class="hbx-h2">Frequently Asked Questions.</h2>
+<p class="hbx-lead">Answers to common questions about HBX Solar solutions, subsidy, service areas and cost.</p>
+</div>
+<div class="hbx-faq">{faq}</div>
+</div>
+</section>""").format(faq=faq_html())
+
+
 HOME_BODY = """
 <!-- ===================== HBX SOLAR V4.0 HOMEPAGE ===================== -->
 <section class="hbx-hero4" id="hbx-home-hero" aria-label="HBX Solar \u2014 professional solar engineering">
@@ -1103,7 +1308,7 @@ HOME_BODY = """
 <div class="hbx-hero4__copy">
 <h1 class="hbx-hero4__title">Bharat Ki <span>#1</span><br>Home Solar Company</h1>
 <p class="hbx-hero4__subhead">World-Class Technology. Professional Engineering.</p>
-<p class="hbx-hero4__lead">Experience premium solar solutions engineered for superior performance, long-term savings and complete peace of mind.</p>
+<p class="hbx-hero4__lead">Premium solar solutions engineered for homes, businesses and industries\u2014with reliable performance, professional installation and long-term energy savings.</p>
 <ul class="hbx-hero4__benefits">
 <li>{check}<span>Leading Global Solar Brands</span></li>
 <li>{check}<span>Premium Engineering &amp; Installation</span></li>
@@ -1111,8 +1316,8 @@ HOME_BODY = """
 <li>{check}<span>Dedicated After-Sales Support</span></li>
 </ul>
 <div class="hbx-hero4__actions">
-<a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="/contact/">Book FREE Site Survey</a>
-<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="/services/">Explore Solar Solutions</a>
+<a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="/contact/">Book a Free Site Survey</a>
+<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="/plant-calculator/">Calculate Your Solar Plant</a>
 </div>
 </div>
 <div class="hbx-hero4__visual" aria-hidden="true">
@@ -1157,9 +1362,9 @@ HOME_BODY = """
 <span class="hbx-product__badge">HBX TitaniumMount\u2122 X2</span>
 </div>
 <div class="hbx-product__copy">
-<p class="hbx-eyebrow">Flagship Mounting Platform</p>
-<h2 class="hbx-h2">Precision Engineered. Built to Perform.</h2>
-<p class="hbx-h3" style="color:var(--hbx-sky)">Next-Generation Solar Mounting Technology.</p>
+<p class="hbx-eyebrow">HBX Solar Engineering Platform</p>
+<h2 class="hbx-h2">HBX TitaniumMount\u2122 X2</h2>
+<p class="hbx-h3" style="color:var(--hbx-sky)">Precision Engineered. Built to Perform.</p>
 <p class="hbx-lead">The HBX TitaniumMount\u2122 X2 is our flagship mounting structure, engineered for strength, installation precision and long-term durability.</p>
 <ul class="hbx-specs">
 <li>Poka-Yoke installation design</li>
@@ -1175,12 +1380,14 @@ HOME_BODY = """
 </div>
 </section>
 
+{engineering_section}
+
 <section class="hbx-section hbx-section--white" id="overview">
 <div class="hbx-container">
 <div class="hbx-section__head hbx-section__head--center">
 <p class="hbx-eyebrow">Corporate Overview</p>
 <h2 class="hbx-h2">Engineered for Performance. Built for the Future.</h2>
-<p class="hbx-lead">HBX Solar delivers professionally engineered solar energy solutions for residential, commercial and industrial applications. We combine advanced solar technologies, premium components and dedicated service to deliver reliable, long-term energy performance.</p>
+<p class="hbx-lead">HBX Solar is a professional solar energy and engineering company delivering residential, commercial and industrial solar solutions across India. We design complete solar systems based on energy requirements, site conditions, roof structure, backup needs and long-term performance goals.</p>
 </div>
 <div class="hbx-metrics">
 <div class="hbx-metrics__cell"><div class="hbx-metrics__num">25+</div><div class="hbx-metrics__label">Pan-India Offices</div></div>
@@ -1202,6 +1409,8 @@ HOME_BODY = """
 </div>
 </section>
 
+{aegis_section}
+
 <section class="hbx-section hbx-section--white" id="difference">
 <div class="hbx-container">
 <div class="hbx-section__head hbx-section__head--center">
@@ -1212,6 +1421,8 @@ HOME_BODY = """
 <div class="hbx-diff">{diff}</div>
 </div>
 </section>
+
+{calc_section}
 
 <!-- HBX Solar App introduction. Pre-launch: "Coming Soon" badge. On launch,
      swap the .hbx-app__soon badge for verified Google Play + App Store links. -->
@@ -1241,6 +1452,8 @@ HOME_BODY = """
 </div>
 </div>
 </section>
+
+{install_section}
 
 <section class="hbx-section hbx-section--tint" id="journey">
 <div class="hbx-container">
@@ -1287,12 +1500,13 @@ HOME_BODY = """
 <div class="hbx-container">
 <div class="hbx-section__head hbx-section__head--center">
 <p class="hbx-eyebrow">Corporate Presence</p>
-<h2 class="hbx-h2">A Growing Presence Across India.</h2>
-<p class="hbx-lead">25+ offices across India, serving customers nationwide \u2014 with regional hubs in Uttar Pradesh, Madhya Pradesh and Tamil Nadu.</p>
+<h2 class="hbx-h2">Solar Solutions Across India.</h2>
+<p class="hbx-lead">HBX Solar serves customers across Uttar Pradesh and supports solar projects in key cities and regions across India \u2014 through 25+ offices nationwide.</p>
 </div>
 <div class="hbx-offices">{offices}</div>
 </div>
 </section>
+{faq_section}
 
 <script>
 (function () {{
@@ -1320,7 +1534,10 @@ HOME_BODY = """
 """.format(
     img=IMG, brands=brands_html(), solutions=solutions_html(), diff=home_diff_html(),
     journey=journey_html(), form=FORM, check=CHECK,
-    arrow=ARROW, portfolio=portfolio_html(), offices=offices_html())
+    arrow=ARROW, portfolio=portfolio_html(), offices=offices_html(),
+    engineering_section=HOME_ENGINEERING_SECTION, aegis_section=HOME_AEGIS_SECTION,
+    calc_section=HOME_CALC_SECTION, install_section=HOME_INSTALL_SECTION,
+    faq_section=HOME_FAQ_SECTION)
 
 WHATSAPP = ('<a class="hbx-wa" href="https://wa.me/918608692218" target="_blank" rel="noopener" '
             'aria-label="Chat with HBX Solar on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" '
@@ -1354,6 +1571,37 @@ def replace_wp_body(html, new_body):
     return html, n
 
 
+# --- Homepage <head> SEO refresh -------------------------------------------
+TITLE_RE = re.compile(r"<title>.*?</title>", re.S)
+META_DESC_RE = re.compile(r'<meta name="description" content="[^"]*">')
+OG_TITLE_RE = re.compile(r'<meta property="og:title" content="[^"]*">')
+OG_DESC_RE = re.compile(r'<meta property="og:description" content="[^"]*">')
+TW_TITLE_RE = re.compile(r'<meta name="twitter:title" content="[^"]*">')
+TW_DESC_RE = re.compile(r'<meta name="twitter:description" content="[^"]*">')
+CANON_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
+RANKMATH_RE = re.compile(
+    r'<script type="application/ld\+json" class="rank-math-schema">.*?</script>', re.S)
+BREADCRUMB_RE = re.compile(
+    r'<script type="application/ld\+json">\s*\{\s*"@context":\s*"https://schema\.org/"\s*,'
+    r'\s*"@type":\s*"BreadcrumbList".*?</script>', re.S)
+
+
+def apply_home_seo(html):
+    """Refresh homepage SEO metadata + structured data (brand-led, index-safe)."""
+    html = TITLE_RE.sub("<title>" + HOME_TITLE + "</title>", html, count=1)
+    html = META_DESC_RE.sub('<meta name="description" content="' + HOME_META_DESC + '">', html, count=1)
+    html = OG_TITLE_RE.sub('<meta property="og:title" content="' + HOME_TITLE + '">', html, count=1)
+    html = OG_DESC_RE.sub('<meta property="og:description" content="' + HOME_META_DESC + '">', html, count=1)
+    html = TW_TITLE_RE.sub('<meta name="twitter:title" content="' + HOME_TITLE + '">', html, count=1)
+    html = TW_DESC_RE.sub('<meta name="twitter:description" content="' + HOME_META_DESC + '">', html, count=1)
+    html = CANON_RE.sub('<link rel="canonical" href="' + HOME_CANONICAL + '">', html, count=1)
+    # Swap the legacy Rank Math graph for the brand-aligned @graph.
+    html = RANKMATH_RE.sub(HOME_SCHEMA, html, count=1)
+    # The legacy breadcrumb block is now covered by HOME_SCHEMA.
+    html = BREADCRUMB_RE.sub("", html)
+    return html
+
+
 targets = sorted(set(glob.glob(os.path.join(ROOT, "**", "*.htm*"), recursive=True)))
 targets = [t for t in targets if "node_modules" not in t]
 
@@ -1371,6 +1619,8 @@ for path in targets:
         html, n = replace_wp_body(html, HOME_BODY)
         if n:
             notes.append("body")
+        html = apply_home_seo(html)
+        notes.append("seo")
 
     # Inner page bodies — rendered through the same home-page section system so
     # About / Customer Support read exactly like the homepage.
