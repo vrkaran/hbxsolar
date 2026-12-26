@@ -48,6 +48,12 @@
   --hbx-error:   #C62828;
   --hbx-warning: #B26A00;
 
+  /* ---- HBX Solar App band (product introduction) ---- */
+  --hbx-app-grad-a: #EDF1FB;
+  --hbx-app-grad-b: #E3EBFA;
+  --hbx-app-grad-c: #BDD2EC;
+  --hbx-app-ink:    #031341;
+
   /* ---- Back-compat aliases for earlier hand-written rules ---- */
   --hbx-green:      var(--hbx-royal);
   --hbx-green-dark: var(--hbx-navy);
@@ -774,6 +780,106 @@ h1, h2, h3, h4, h5, h6 { line-height: var(--hbx-lh-snug); letter-spacing: -0.02e
 @media (max-width: 560px) { .hbx-tech { grid-template-columns: 1fr; } }
 
 /* ==========================================================================
+   HBX SOLAR APP — product introduction
+   Full-bleed soft-blue gradient band; two columns (content | marketing PNG).
+   ========================================================================== */
+.hbx-app {
+  background: linear-gradient(135deg, var(--hbx-app-grad-a) 0%, var(--hbx-app-grad-b) 46%, var(--hbx-app-grad-c) 100%);
+  color: var(--hbx-app-ink);
+}
+.hbx-app__grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;   /* ≈ 52% content / 48% visual */
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: center;
+}
+.hbx-app__content { max-width: 40rem; }
+.hbx-app__intro {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hbx-app-ink);
+  opacity: 0.62;
+}
+.hbx-app__title {
+  margin: 0 0 0.35rem;
+  font-size: var(--hbx-fs-h2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--hbx-app-ink);
+}
+.hbx-app__tagline {
+  margin: 0 0 1.1rem;
+  font-size: var(--hbx-fs-h3);
+  font-weight: 700;
+  color: var(--hbx-royal);
+}
+.hbx-app__desc {
+  margin: 0 0 1.5rem;
+  font-size: var(--hbx-fs-body);
+  line-height: 1.65;
+  color: var(--hbx-app-ink);
+  opacity: 0.78;
+}
+.hbx-app__features {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1.6rem;
+}
+.hbx-app__features li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--hbx-app-ink);
+}
+.hbx-app__features svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--hbx-accent); }
+.hbx-app__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem 1.1rem; }
+.hbx-app__soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--hbx-radius-sm);
+  background: var(--hbx-app-ink);
+  color: #fff;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.hbx-app__soon::before {
+  content: "";
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--hbx-accent);
+}
+.hbx-app__soon-note { margin: 0; font-size: 0.86rem; color: var(--hbx-app-ink); opacity: 0.7; }
+.hbx-app__note { margin: 1.5rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--hbx-app-ink); opacity: 0.55; }
+.hbx-app__visual { display: flex; justify-content: center; }
+.hbx-app__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 520px;
+  max-height: 640px;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .hbx-app__grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hbx-app__content { max-width: none; }
+}
+@media (max-width: 560px) {
+  .hbx-app__features { grid-template-columns: 1fr; }
+  .hbx-app__soon { width: 100%; justify-content: center; }
+}
+
+/* ==========================================================================
    CUSTOMER JOURNEY — timeline
    ========================================================================== */
 .hbx-journey { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.75rem; }
@@ -982,16 +1088,21 @@ body { min-height: auto !important; }
   box-shadow: var(--hbx-shadow-lg);
   background: rgba(255, 255, 255, 0.06);
 }
-.hbx-pagehero__media img { display: block; width: 100%; height: 100%; max-height: 460px; object-fit: cover; }
+/* Show the full image at its natural aspect ratio — no fixed-height crop, so
+   subjects (faces, panels) are never cut off at any screen size. */
+.hbx-pagehero__media img { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
   .hbx-pagehero__inner { grid-template-columns: 1fr; gap: 1.6rem; }
   .hbx-pagehero__media { order: 2; }
-  .hbx-pagehero__media img { max-height: 320px; }
 }
 @media (max-width: 560px) {
   .hbx-pagehero__actions { flex-direction: column; }
   .hbx-pagehero__actions .hbx-btn { width: 100%; justify-content: center; }
 }
+
+/* Legacy Pixfort cookie notice — removed from the markup; hidden here too so
+   it can never reappear and cheapen the brand. */
+.pix-cookie-banner, .pix-cookie-inner { display: none !important; }
 
 /* Textareas + file inputs inside the shared form card */
 .hbx-field textarea {

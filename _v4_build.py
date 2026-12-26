@@ -15,7 +15,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-THEME_VER = "20261227v15"
+THEME_VER = "20261227v20"
 IMG = "/wp-content/uploads/2026/01/"
 
 # ---------------------------------------------------------------------------
@@ -53,9 +53,9 @@ FOOTER_LINKS = {
     ],
     "Technology": [
         ("HBX TitaniumMount\u2122", "/#technology"),
-        ("Solar Panel Technology", "/#tech-categories"),
-        ("Intelligent Inverters", "/#tech-categories"),
-        ("Battery Technology", "/#tech-categories"),
+        ("Solar Panel Technology", "/#hbx-app"),
+        ("Intelligent Inverters", "/#hbx-app"),
+        ("Battery Technology", "/#hbx-app"),
         ("Safety & Protection", "/#technology"),
     ],
     "Company": [
@@ -147,13 +147,6 @@ DIFF = [
     ("Long-Term Customer Support", "Dedicated assistance throughout the customer journey and after installation.", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v4l3 2"),
 ]
 
-TECH = [
-    ("High-Efficiency Solar Panels", "Tier-1 modules engineered for higher yield per square metre and stable long-term output.", "stock-photo-solar-cells-have-bee.jpg"),
-    ("Intelligent Solar Inverters", "Smart inverters with monitoring for efficient conversion and system visibility.", "5.jpg"),
-    ("Lithium Battery Energy Storage", "Safe, long-life lithium storage for backup and round-the-clock energy use.", "152488-xlpmzfrlql-1608903203.jpg"),
-    ("Premium Mounting & Safety Systems", "Engineered mounting structures, protection devices and surge safeguards.", "imgi_209_ELEVATED-1-1024x850.jpeg"),
-]
-
 JOURNEY = [
     ("Free Consultation", "We understand your requirement and energy goals."),
     ("Professional Site Survey", "On-site assessment of roof, load and orientation."),
@@ -187,17 +180,6 @@ def diff_html():
     for title, desc, path in DIFF:
         out.append('<div class="hbx-diff__card"><div class="hbx-diff__icon">%s</div>'
                    '<h3>%s</h3><p>%s</p></div>' % (_line(path), title, desc))
-    return "".join(out)
-
-
-def tech_html():
-    out = []
-    for title, desc, img in TECH:
-        out.append('<article class="hbx-tech__card">'
-                   '<div class="hbx-tech__media"><img src="%s%s" alt="%s" loading="lazy" decoding="async"></div>'
-                   '<div class="hbx-tech__body"><h3>%s</h3><p>%s</p>'
-                   '<a class="hbx-tech__link" href="/services/">Explore %s</a></div></article>'
-                   % (IMG, img, title, title, desc, ARROW))
     return "".join(out)
 
 
@@ -318,7 +300,7 @@ OFFICES_SECTION = """<section class="hbx-section hbx-section--deep" id="offices"
 <div class="hbx-section__head hbx-section__head--center">
 <p class="hbx-eyebrow">Corporate Presence</p>
 <h2 class="hbx-h2">A Growing Presence Across India.</h2>
-<p class="hbx-lead">Offices in Uttar Pradesh, Madhya Pradesh and Tamil Nadu, serving customers nationwide.</p>
+<p class="hbx-lead">25+ offices across India, serving customers nationwide \u2014 with regional hubs in Uttar Pradesh, Madhya Pradesh and Tamil Nadu.</p>
 </div>
 <div class="hbx-offices">{offices}</div>
 </div>
@@ -415,7 +397,7 @@ ABOUT_BODY = ("""
 <div class="hbx-metrics__cell"><div class="hbx-metrics__num">\u20b978,000</div><div class="hbx-metrics__label">Eligible residential solar subsidy</div></div>
 <div class="hbx-metrics__cell"><div class="hbx-metrics__num">25 yr</div><div class="hbx-metrics__label">Solar panel performance warranty</div></div>
 <div class="hbx-metrics__cell"><div class="hbx-metrics__num">90%</div><div class="hbx-metrics__label">Potential electricity bill savings</div></div>
-<div class="hbx-metrics__cell"><div class="hbx-metrics__num">3</div><div class="hbx-metrics__label">Office locations across India</div></div>
+<div class="hbx-metrics__cell"><div class="hbx-metrics__num">25+</div><div class="hbx-metrics__label">Pan-India Offices</div></div>
 </div>
 </div>
 </section>
@@ -738,7 +720,7 @@ HOME_BODY = """
 <li>Precision-engineered structural connections</li>
 <li>Advanced anchoring &amp; sealing systems</li>
 </ul>
-<div style="margin-top:2rem"><a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="#tech-categories">Discover TitaniumMount\u2122 Technology {arrow}</a></div>
+<div style="margin-top:2rem"><a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="#hbx-app">Discover TitaniumMount\u2122 Technology {arrow}</a></div>
 </div>
 </div>
 </div>
@@ -752,7 +734,7 @@ HOME_BODY = """
 <p class="hbx-lead">HBX Solar delivers professionally engineered solar energy solutions for residential, commercial and industrial applications. We combine advanced solar technologies, premium components and dedicated service to deliver reliable, long-term energy performance.</p>
 </div>
 <div class="hbx-metrics">
-<div class="hbx-metrics__cell"><div class="hbx-metrics__num">3</div><div class="hbx-metrics__label">Offices across India \u2014 UP \u00b7 MP \u00b7 TN</div></div>
+<div class="hbx-metrics__cell"><div class="hbx-metrics__num">25+</div><div class="hbx-metrics__label">Pan-India Offices</div></div>
 <div class="hbx-metrics__cell"><div class="hbx-metrics__num">25 yr</div><div class="hbx-metrics__label">Solar module performance warranty</div></div>
 <div class="hbx-metrics__cell"><div class="hbx-metrics__num">6</div><div class="hbx-metrics__label">Engineered solar solution categories</div></div>
 <div class="hbx-metrics__cell"><div class="hbx-metrics__num">7</div><div class="hbx-metrics__label">Steps from survey to after-sales support</div></div>
@@ -771,25 +753,7 @@ HOME_BODY = """
 </div>
 </section>
 
-<section class="hbx-section hbx-section--white" id="about">
-<div class="hbx-container">
-<div class="hbx-about">
-<div class="hbx-about__media">
-<img src="{img}imgi_209_ELEVATED-1.jpeg" alt="HBX Solar engineered solar installation" loading="lazy" decoding="async">
-</div>
-<div>
-<p class="hbx-eyebrow">About HBX Solar</p>
-<h2 class="hbx-h2">Engineering a Cleaner, Smarter and Brighter Energy Future.</h2>
-<p class="hbx-lead">HBX Solar is a technology-driven solar energy company delivering professionally engineered solar solutions for residential, commercial and industrial applications.</p>
-<p>With offices in Uttar Pradesh, Madhya Pradesh and Tamil Nadu, we are committed to making clean energy more reliable, efficient and accessible.</p>
-<p>We combine leading solar technologies, premium-quality components, advanced system design and professional installation to deliver sustainable energy solutions engineered for long-term performance.</p>
-<div class="hbx-statement">We don't just install solar. We engineer energy solutions.</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="hbx-section hbx-section--tint" id="difference">
+<section class="hbx-section hbx-section--white" id="difference">
 <div class="hbx-container">
 <div class="hbx-section__head hbx-section__head--center">
 <p class="hbx-eyebrow">Why HBX Solar</p>
@@ -800,14 +764,32 @@ HOME_BODY = """
 </div>
 </section>
 
-<section class="hbx-section hbx-section--white" id="tech-categories">
+<!-- HBX Solar App introduction. Pre-launch: "Coming Soon" badge. On launch,
+     swap the .hbx-app__soon badge for verified Google Play + App Store links. -->
+<section class="hbx-section hbx-app" id="hbx-app" aria-labelledby="hbx-app-title">
 <div class="hbx-container">
-<div class="hbx-section__head hbx-section__head--center">
-<p class="hbx-eyebrow">Product Technology</p>
-<h2 class="hbx-h2">Advanced Technology. Smarter Energy.</h2>
-<p class="hbx-lead">Premium components selected for efficiency, safety and long-term reliability.</p>
+<div class="hbx-app__grid">
+<div class="hbx-app__content">
+<p class="hbx-app__intro">Introducing</p>
+<h2 class="hbx-app__title" id="hbx-app-title">HBX Solar App</h2>
+<p class="hbx-app__tagline">Your solar. In your hands.</p>
+<p class="hbx-app__desc">Monitor your solar plant, track energy generation, check your HBX Solar Health Score and connect with our technical experts \u2014 all from one app.</p>
+<ul class="hbx-app__features">
+<li>{check}<span>Solar Plant Monitoring</span></li>
+<li>{check}<span>HBX Solar Health Score</span></li>
+<li>{check}<span>Energy &amp; Savings Analytics</span></li>
+<li>{check}<span>Free Remote Technical Support</span></li>
+</ul>
+<div class="hbx-app__cta">
+<span class="hbx-app__soon">Coming Soon</span>
+<p class="hbx-app__soon-note">Launching soon on Google Play and the App Store.</p>
 </div>
-<div class="hbx-tech">{tech}</div>
+<p class="hbx-app__note">Monitoring features subject to compatible inverter models and supported integrations.</p>
+</div>
+<div class="hbx-app__visual">
+<img src="{img}Full-length%20woman%20with%20HBX%20Solar%20phone.png" alt="HBX Solar brand ambassador using the HBX Solar mobile app" width="1122" height="1402" loading="lazy" decoding="async">
+</div>
+</div>
 </div>
 </section>
 
@@ -857,7 +839,7 @@ HOME_BODY = """
 <div class="hbx-section__head hbx-section__head--center">
 <p class="hbx-eyebrow">Corporate Presence</p>
 <h2 class="hbx-h2">A Growing Presence Across India.</h2>
-<p class="hbx-lead">Offices in Uttar Pradesh, Madhya Pradesh and Tamil Nadu, serving customers nationwide.</p>
+<p class="hbx-lead">25+ offices across India, serving customers nationwide \u2014 with regional hubs in Uttar Pradesh, Madhya Pradesh and Tamil Nadu.</p>
 </div>
 <div class="hbx-offices">{offices}</div>
 </div>
@@ -888,7 +870,7 @@ HOME_BODY = """
 <!-- =================== /HBX SOLAR V4.0 HOMEPAGE =================== -->
 """.format(
     img=IMG, brands=brands_html(), solutions=solutions_html(), diff=diff_html(),
-    tech=tech_html(), journey=journey_html(), form=FORM, check=CHECK,
+    journey=journey_html(), form=FORM, check=CHECK,
     arrow=ARROW, portfolio=portfolio_html(), offices=offices_html())
 
 WHATSAPP = ('<a class="hbx-wa" href="https://wa.me/918608692218" target="_blank" rel="noopener" '
@@ -907,6 +889,7 @@ FOOTER_RE = re.compile(
 VER_RE = re.compile(r'hbx-theme\.css\?v=[^"\'&]*')
 WP_RE = re.compile(r'(<div data-elementor-type="wp-page"[^>]*>).*?(?=<footer id="pix-page-footer")', re.S)
 MAIN_RE = re.compile(r'<main id="main">.*?</main>', re.S)
+COOKIE_RE = re.compile(r'<div class="pix-cookie-banner[\s\S]*?</div>\s*</div>\s*</div>', re.S)
 
 
 def replace_wp_body(html, new_body):
@@ -986,6 +969,12 @@ for path in targets:
         if anchor in html:
             html = html.replace(anchor, WHATSAPP + "\n" + anchor, 1)
             notes.append("whatsapp")
+
+    # Drop the legacy Pixfort cookie notice — it reads as generic/cheap and
+    # undercuts the premium brand.
+    html, n = COOKIE_RE.subn("", html)
+    if n:
+        notes.append("cookie-banner")
 
     # Cache-bust the central theme file everywhere
     html, n = VER_RE.subn('hbx-theme.css?v=' + THEME_VER, html)
