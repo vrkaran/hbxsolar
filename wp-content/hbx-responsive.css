@@ -256,7 +256,7 @@ body:not(.render) .pix-overlay-item {
   .elementor-element {
     max-width: 100%;
   }
-}
+
   .elementor-6739 .elementor-element.elementor-element-2d7b38b2 {
     --min-height: auto !important;
     min-height: auto !important;
@@ -626,8 +626,8 @@ body,
 .card.rounded-lg,
 .elementor-widget-image-box .elementor-image-box-wrapper {
   overflow: hidden;
-  border: 1px solid rgba(16, 36, 26, 0.08);
-  box-shadow: 0 10px 28px rgba(16, 36, 26, 0.07);
+  border: 1px solid rgba(6, 20, 58, 0.08);
+  box-shadow: 0 10px 28px rgba(6, 20, 58, 0.07);
 }
 
 .pix-card img,
@@ -657,7 +657,7 @@ body,
 .elementor-widget-button .elementor-button:hover {
   transform: translateY(-3px);
   filter: saturate(1.08);
-  box-shadow: 0 14px 30px rgba(22, 138, 66, 0.24) !important;
+  box-shadow: 0 14px 30px rgba(6, 20, 58, 0.22) !important;
 }
 
 /* Reliable touch targets across CTAs, including legacy Elementor buttons. */
@@ -677,7 +677,7 @@ a.btn:not(.btn-link) {
   min-height: 0 !important;
   overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(145deg, #e9f7eb, #f9fcf8) !important;
+  background: linear-gradient(145deg, #EDF2FA, #F9FBFE) !important;
   box-shadow: var(--hbx-shadow-sm);
 }
 
@@ -753,7 +753,7 @@ a.btn:not(.btn-link) {
     height: auto !important;
     margin: 0 !important;
     border-radius: 16px !important;
-    box-shadow: 0 14px 32px rgba(16, 36, 26, 0.12);
+    box-shadow: 0 14px 32px rgba(6, 20, 58, 0.12);
   }
 
   .elementor-3820 .elementor-element-f58b2e3 {
@@ -779,7 +779,7 @@ a.btn:not(.btn-link) {
 .elementor-4154,
 .elementor-4302,
 .elementor-6739 {
-  background: #f7faf7;
+  background: #F5F8FC;
 }
 
 /* Remove inherited spacer bands and align sections to a single scale. */
@@ -821,7 +821,7 @@ a.btn:not(.btn-link) {
 .elementor-4154 .elementor-widget-text-editor,
 .elementor-4302 .elementor-widget-text-editor,
 .elementor-6739 .elementor-widget-text-editor {
-  color: #626D7D;
+  color: #5A6B85;
   font-size: clamp(0.98rem, 1.2vw, 1.0625rem);
   line-height: 1.75;
 }
@@ -851,7 +851,7 @@ a.btn:not(.btn-link) {
 .elementor-4154 .elementor-icon-box-wrapper,
 .elementor-4302 .elementor-icon-box-wrapper,
 .elementor-6739 .elementor-icon-box-wrapper {
-  border: 1px solid rgba(16, 36, 26, 0.09);
+  border: 1px solid rgba(6, 20, 58, 0.09);
   border-radius: var(--hbx-radius-md);
   background: #fff;
 }
@@ -882,7 +882,7 @@ a.btn:not(.btn-link) {
 .elementor-4154 .elementor-widget-image img,
 .elementor-4302 .elementor-widget-image img,
 .elementor-6739 .elementor-widget-image img {
-  box-shadow: 0 18px 42px rgba(16, 36, 26, 0.12);
+  box-shadow: 0 18px 42px rgba(6, 20, 58, 0.12);
 }
 
 /* Contact and support controls feel composed, legible, and touch-friendly. */
@@ -896,7 +896,7 @@ a.btn:not(.btn-link) {
 .elementor .elementor-form textarea,
 .elementor .elementor-form select {
   min-height: 48px;
-  border: 1px solid rgba(16, 36, 26, 0.16) !important;
+  border: 1px solid rgba(6, 20, 58, 0.16) !important;
   border-radius: 10px !important;
   background: #fff !important;
   box-shadow: none !important;
@@ -911,7 +911,7 @@ a.btn:not(.btn-link) {
 .elementor .elementor-form textarea:focus,
 .elementor .elementor-form select:focus {
   border-color: var(--hbx-green-dark) !important;
-  box-shadow: 0 0 0 4px rgba(61, 189, 97, 0.14) !important;
+  box-shadow: 0 0 0 4px rgba(0, 213, 239, 0.14) !important;
   outline: 0;
 }
 
@@ -947,7 +947,7 @@ a.btn:not(.btn-link) {
 /* A clearer footer hierarchy helps the pages land with a corporate finish. */
 #pix-page-footer,
 .elementor-location-footer {
-  border-top: 1px solid rgba(16, 36, 26, 0.1);
+  border-top: 1px solid rgba(6, 20, 58, 0.1);
 }
 
 .elementor-location-footer .xpro-infolist-item a {
@@ -967,16 +967,16 @@ a.btn:not(.btn-link) {
   min-height: 112px;
   place-items: center;
   padding: 18px;
-  border: 1px solid rgba(16, 36, 26, 0.09);
+  border: 1px solid rgba(6, 20, 58, 0.09);
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 8px 22px rgba(16, 36, 26, 0.06);
+  box-shadow: 0 8px 22px rgba(6, 20, 58, 0.06);
   transition: transform 0.28s var(--hbx-ease), box-shadow 0.28s var(--hbx-ease);
 }
 
 .elementor-3513 .elementor-element-81e1434 .swiper-slide-inner:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(16, 36, 26, 0.12);
+  box-shadow: 0 14px 30px rgba(6, 20, 58, 0.12);
 }
 
 .elementor-3513 .elementor-element-81e1434 .swiper-slide-image {
@@ -1027,19 +1027,19 @@ a.btn:not(.btn-link) {
 
 /* ========== HBX PREMIUM INTERACTION LAYER ========== */
 :root {
-  --hbx-green: #0755A5;
-  --hbx-green-dark: #062452;
-  --hbx-ink: #182334;
-  --hbx-muted: #626D7D;
+  --hbx-green: var(--hbx-royal);
+  --hbx-green-dark: var(--hbx-navy);
+  --hbx-ink: #0B1B33;
+  --hbx-muted: #5A6B85;
   --hbx-surface: #ffffff;
-  --hbx-line: rgba(16, 36, 26, 0.1);
-  --hbx-shadow-sm: 0 8px 24px rgba(16, 36, 26, 0.08);
-  --hbx-shadow-lg: 0 20px 56px rgba(16, 36, 26, 0.16);
+  --hbx-line: rgba(6, 20, 58, 0.1);
+  --hbx-shadow-sm: 0 8px 24px rgba(6, 20, 58, 0.08);
+  --hbx-shadow-lg: 0 20px 56px rgba(6, 20, 58, 0.16);
   --hbx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
-  background: #f7faf7;
+  background: #F5F8FC;
   color: var(--hbx-ink);
 }
 
@@ -1057,7 +1057,7 @@ button,
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(61, 189, 97, 0.42) !important;
+  outline: 3px solid rgba(0, 213, 239, 0.42) !important;
   outline-offset: 3px;
 }
 
@@ -1083,7 +1083,7 @@ button:focus-visible {
 .btn:hover,
 .xpro-elementor-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(22, 138, 66, 0.22) !important;
+  box-shadow: 0 12px 28px rgba(6, 20, 58, 0.22) !important;
 }
 
 .btn:hover::after,
@@ -1124,7 +1124,7 @@ button:focus-visible {
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--hbx-line);
-  box-shadow: 0 8px 28px rgba(16, 36, 26, 0.05);
+  box-shadow: 0 8px 28px rgba(6, 20, 58, 0.05);
   transition: box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
@@ -1158,7 +1158,7 @@ button:focus-visible {
 .elementor-6964 .xpro-elementor-horizontal-navbar-nav > .active > a.xpro-elementor-nav-link,
 .elementor-6964 .xpro-elementor-horizontal-navbar-nav > .current-menu-item > a.xpro-elementor-nav-link {
   color: var(--hbx-green-dark);
-  background: rgba(61, 189, 97, 0.08);
+  background: rgba(7, 59, 131, 0.08);
 }
 
 .elementor-6964 .xpro-elementor-horizontal-navbar-nav > li > a.xpro-elementor-nav-link:hover::after,
@@ -1198,7 +1198,7 @@ button:focus-visible {
     border-radius: 12px;
     color: var(--hbx-ink);
     background: var(--hbx-surface);
-    box-shadow: 0 5px 16px rgba(16, 36, 26, 0.08);
+    box-shadow: 0 5px 16px rgba(6, 20, 58, 0.08);
     transition: transform 0.24s var(--hbx-ease), color 0.24s ease, background-color 0.24s ease;
   }
 
@@ -1219,7 +1219,7 @@ button:focus-visible {
     overflow-y: auto !important;
     visibility: visible !important;
     background: #fff !important;
-    box-shadow: -24px 0 60px rgba(16, 36, 26, 0.18) !important;
+    box-shadow: -24px 0 60px rgba(6, 20, 58, 0.18) !important;
     transform: translate3d(110%, 0, 0) !important;
     transition: transform 0.38s var(--hbx-ease) !important;
     z-index: 1002 !important;
@@ -1261,7 +1261,7 @@ button:focus-visible {
     display: block !important;
     visibility: hidden !important;
     opacity: 0 !important;
-    background: rgba(5, 18, 10, 0.42) !important;
+    background: rgba(6, 20, 58, 0.55) !important;
     -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
     transition: opacity 0.3s ease, visibility 0.3s ease !important;
@@ -1300,7 +1300,7 @@ button:focus-visible {
   .hbx-cursor.is-active {
     width: 34px;
     height: 34px;
-    background: rgba(61, 189, 97, 0.32);
+    background: rgba(0, 213, 239, 0.32);
   }
 
   .hbx-cursor.is-hidden {
@@ -1364,9 +1364,9 @@ button:focus-visible {
   overflow: hidden !important;
 }
 .elementor-3513 .elementor-element-d8479df {
-  background-image: linear-gradient(to right, #03152E, #062452, #0755A5) !important;
+  background-image: linear-gradient(to right, #06143A, #073B83, #55AEF4) !important;
   background-attachment: scroll !important;
-  background-color: #03152E !important;
+  background-color: #06143A !important;
 }
 .elementor-3513 .elementor-element-d8479df .pix-highlighted-text,
 .elementor-3513 .elementor-element-d8479df .pix-el-text,
@@ -1391,5 +1391,55 @@ button:focus-visible {
     font-size: clamp(1.4rem, 7vw, 2rem) !important;
     line-height: 1.25 !important;
     word-break: break-word;
+  }
+}
+
+/* ========== ABOUT PAGE (4222) — statistics row & layout responsiveness ========== */
+@media (max-width: 1024px) {
+  .elementor-4222 .elementor-element.elementor-element-bd144a1 {
+    flex-wrap: wrap !important;
+    row-gap: 6px !important;
+  }
+
+  .elementor-4222 .elementor-element.elementor-element-bd144a1 > .e-con-full {
+    flex: 0 0 calc(50% - 5px) !important;
+    width: calc(50% - 5px) !important;
+    max-width: calc(50% - 5px) !important;
+  }
+
+  .elementor-4222 .elementor-element.elementor-element-bd144a1 > .e-con-full:nth-child(2n) {
+    border-right-width: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .elementor-4222 .elementor-element.elementor-element-bd144a1 {
+    margin-top: 28px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    row-gap: 0 !important;
+  }
+
+  .elementor-4222 .elementor-element.elementor-element-bd144a1 > .e-con-full {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-block: 14px !important;
+    border-right-width: 0 !important;
+    border-bottom-width: 1px !important;
+  }
+
+  .elementor-4222 .elementor-element.elementor-element-bd144a1 > .e-con-full:last-child {
+    border-bottom-width: 0 !important;
+  }
+
+  .elementor-4222 .elementor-element-bd144a1 .display-4 {
+    font-size: clamp(1.9rem, 9vw, 2.6rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  .elementor-4222 .elementor-element-bd144a1 .number-content {
+    font-size: 0.9rem !important;
+    line-height: 1.35 !important;
   }
 }
