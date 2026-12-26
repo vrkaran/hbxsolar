@@ -739,7 +739,12 @@ h1, h2, h3, h4, h5, h6 { line-height: var(--hbx-lh-snug); letter-spacing: -0.02e
 .hbx-specs { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; }
 .hbx-specs li { position: relative; padding-left: 1.5rem; font-size: 0.95rem; color: var(--hbx-on-dark-muted); }
 .hbx-specs li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--hbx-cyan); transform: rotate(45deg); }
-@media (max-width: 900px) { .hbx-product { grid-template-columns: 1fr; } .hbx-specs { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .hbx-product { grid-template-columns: 1fr; }
+  .hbx-product__copy { order: 1; }
+  .hbx-product__visual { order: 2; }
+  .hbx-specs { grid-template-columns: 1fr; }
+}
 
 /* ==========================================================================
    DIFFERENTIATORS — The HBX Solar Difference
@@ -758,6 +763,10 @@ h1, h2, h3, h4, h5, h6 { line-height: var(--hbx-lh-snug); letter-spacing: -0.02e
   background: var(--hbx-primary-soft); color: var(--hbx-royal); margin-bottom: 1.1rem;
 }
 .hbx-diff__icon svg { width: 26px; height: 26px; }
+.hbx-diff__img {
+  display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  border-radius: 12px; margin-bottom: 1.1rem; background: var(--hbx-primary-soft);
+}
 .hbx-diff__card h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
 .hbx-diff__card p { margin: 0; color: var(--hbx-text-secondary); font-size: 0.96rem; }
 @media (max-width: 980px) { .hbx-diff { grid-template-columns: repeat(2, 1fr); } }
@@ -935,6 +944,31 @@ h1, h2, h3, h4, h5, h6 { line-height: var(--hbx-lh-snug); letter-spacing: -0.02e
 #consultation .hbx-field input, #consultation .hbx-field select { padding: 0.58rem 0.8rem; font-size: 0.92rem; }
 #consultation .hbx-form-card > div[style] { margin-top: 1rem !important; }
 #consultation .hbx-form-note { margin-top: 0.7rem; }
+
+/* Keep the Customer Support "Raise a Service Request." form compact so the
+   whole section (heading + form + button) fits comfortably in one view.
+   Scoped to the section only, so no other section's rhythm is affected. */
+#complaint-form { padding-block: clamp(1.9rem, 1.4rem + 1.4vw, 2.9rem); }
+#complaint-form .hbx-section__head { margin-bottom: clamp(1rem, 0.7rem + 1vw, 1.55rem); }
+#complaint-form .hbx-form-card { padding: clamp(1.15rem, 2vw, 1.8rem); }
+#complaint-form .hbx-form-grid { gap: 0.6rem 0.9rem; }
+#complaint-form .hbx-field { gap: 0.22rem; }
+#complaint-form .hbx-field label { font-size: 0.78rem; }
+#complaint-form .hbx-field input, #complaint-form .hbx-field select { padding: 0.55rem 0.8rem; font-size: 0.92rem; }
+#complaint-form .hbx-field textarea { padding: 0.55rem 0.8rem; font-size: 0.92rem; }
+#complaint-form .hbx-field input[type="file"] { padding: 0.42rem 0.6rem; }
+#complaint-form form > div[style] { margin-top: 1rem !important; }
+#complaint-form .hbx-form-note { margin-top: 0.7rem; }
+/* Three-column layout cuts the number of rows so the whole request form fits
+   in a single viewport. Address spans two columns so it can share a row with
+   the last short field; description stays full-width. */
+#complaint-form .hbx-form-grid--app { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#complaint-form .hbx-form-grid--app .hbx-field--span2 { grid-column: span 2; }
+@media (max-width: 900px) { #complaint-form .hbx-form-grid--app { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  #complaint-form .hbx-form-grid--app { grid-template-columns: 1fr; }
+  #complaint-form .hbx-form-grid--app .hbx-field--span2 { grid-column: auto; }
+}
 
 /* ==========================================================================
    ABOUT / STATEMENT
@@ -1136,3 +1170,85 @@ body { min-height: auto !important; }
 .hbx-faq summary::after { content: "+"; color: var(--hbx-royal); font-weight: 600; font-size: 1.3rem; line-height: 1; }
 .hbx-faq details[open] summary::after { content: "\2212"; }
 .hbx-faq details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--hbx-text-secondary); font-size: 0.95rem; line-height: 1.6; }
+
+/* ==========================================================================
+   SOLUTIONS PAGE — card link pair (Explore Solution / Calculate)
+   ========================================================================== */
+.hbx-sol__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 1.25rem; margin-top: 1rem; }
+.hbx-sol__links .hbx-sol__link { margin-top: 0; }
+.hbx-sol__link--alt { color: #fff; opacity: 0.82; }
+.hbx-sol__link--alt:hover { opacity: 1; }
+
+/* ==========================================================================
+   HBX SOLAR ENGINEERING PLATFORM — TitaniumMount™ X2 · Aegis 360™ · FutureScale
+   (sits on the navy .hbx-section--deep band)
+   ========================================================================== */
+.hbx-eng { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.4vw, 1.75rem); }
+.hbx-eng__card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--hbx-radius);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.3s var(--hbx-ease), border-color 0.3s var(--hbx-ease), background 0.3s var(--hbx-ease);
+}
+.hbx-eng__card:hover { transform: translateY(-4px); border-color: var(--hbx-accent); background: rgba(255, 255, 255, 0.07); }
+.hbx-eng__media { overflow: hidden; }
+.hbx-eng__media img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.7s var(--hbx-ease); }
+.hbx-eng__card:hover .hbx-eng__media img { transform: scale(1.05); }
+.hbx-eng__body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.3rem, 2.6vw, 1.9rem); }
+.hbx-eng__body h3 { color: #fff; font-size: 1.25rem; margin: 0 0 0.5rem; }
+.hbx-eng__body p { color: var(--hbx-on-dark-muted); font-size: 0.95rem; line-height: 1.6; margin: 0 0 1.1rem; }
+.hbx-eng__link { margin-top: auto; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; font-size: 0.92rem; color: var(--hbx-cyan); text-decoration: none; }
+.hbx-eng__link:hover { gap: 0.7rem; }
+.hbx-eng__link svg { width: 16px; height: 16px; }
+@media (max-width: 980px) { .hbx-eng { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .hbx-eng { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   HBX SOLAR CLEANING & MAINTENANCE
+   ========================================================================== */
+.hbx-maint { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.hbx-maint__media { border-radius: var(--hbx-radius); overflow: hidden; box-shadow: var(--hbx-shadow-sm); }
+.hbx-maint__media img { display: block; width: 100%; height: auto; }
+.hbx-maint__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; }
+.hbx-maint__list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.96rem; color: var(--hbx-ink); }
+.hbx-maint__list li svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; color: var(--hbx-royal); }
+.hbx-maint__cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.75rem; }
+@media (max-width: 900px) {
+  .hbx-maint { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hbx-maint__media { order: 2; }
+}
+@media (max-width: 560px) {
+  .hbx-maint__list { grid-template-columns: 1fr; }
+  .hbx-maint__cta { flex-direction: column; }
+  .hbx-maint__cta .hbx-btn { width: 100%; justify-content: center; }
+}
+
+/* ==========================================================================
+   PLANT CALCULATOR
+   ========================================================================== */
+.hbx-calc { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.hbx-calc__form .hbx-form-card { margin: 0; }
+.hbx-calc__result {
+  position: sticky; top: 96px;
+  background: var(--hbx-navy); color: var(--hbx-on-dark);
+  border-radius: var(--hbx-radius);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--hbx-shadow-lg);
+}
+.hbx-calc__result-head h3 { color: #fff; margin: 0 0 0.35rem; font-size: 1.35rem; }
+.hbx-calc__result-head p { color: var(--hbx-on-dark-muted); margin: 0 0 1.25rem; font-size: 0.92rem; }
+.hbx-calc__rows { list-style: none; margin: 0; padding: 0; }
+.hbx-calc__rows li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.hbx-calc__label { color: var(--hbx-on-dark-muted); font-size: 0.9rem; }
+.hbx-calc__value { color: #fff; font-weight: 600; font-size: 0.92rem; text-align: right; }
+.hbx-calc__rows li.hbx-calc__total { border-bottom: 0; border-top: 2px solid var(--hbx-cyan); margin-top: 0.4rem; padding-top: 1rem; }
+.hbx-calc__total .hbx-calc__label { color: #fff; font-weight: 700; }
+.hbx-calc__total .hbx-calc__value { color: var(--hbx-cyan); font-size: 1.15rem; font-weight: 800; }
+.hbx-calc__disclaimer { margin: 1.25rem 0 0; font-size: 0.8rem; line-height: 1.55; color: var(--hbx-on-dark-muted); }
+.hbx-calc__cta { margin-top: 1.35rem; }
+.hbx-calc__cta .hbx-btn { width: 100%; justify-content: center; }
+@media (max-width: 900px) {
+  .hbx-calc { grid-template-columns: 1fr; }
+  .hbx-calc__result { position: static; }
+}

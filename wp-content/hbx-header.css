@@ -78,6 +78,25 @@
 .hbx-header__links > li.hbx-has-mega:hover > a svg,
 .hbx-header__links > li.hbx-has-mega:focus-within > a svg { transform: rotate(180deg); }
 
+/* ---- Highlighted action: Plant Calculator ---- */
+.hbx-header__links > li > a.hbx-nav-cta {
+  align-self: center;
+  margin: 0 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--hbx-accent-soft, rgba(0, 213, 239, 0.16));
+  border: 1px solid var(--hbx-accent, #00D5EF);
+  color: var(--hbx-royal, #073B83);
+  font-weight: 700;
+}
+.hbx-header__links > li > a.hbx-nav-cta::after { display: none; }
+.hbx-header__links > li > a.hbx-nav-cta:hover,
+.hbx-header__links > li > a.hbx-nav-cta[aria-current] {
+  background: var(--hbx-royal, #073B83);
+  border-color: var(--hbx-royal, #073B83);
+  color: #fff;
+}
+
 /* ---- Mega-menu ---- */
 .hbx-mega {
   position: absolute;
@@ -195,6 +214,14 @@
   .hbx-header__links > li > a::after { left: 12px; top: 14px; bottom: 14px; width: 3px; height: auto; right: auto; transform: scaleY(0); transform-origin: top; }
   .hbx-header__links > li > a[aria-current]::after { transform: scaleY(1); }
   .hbx-header__links > li > a svg { margin-left: auto; }
+
+  .hbx-header__links > li > a.hbx-nav-cta {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+    padding: 14px 12px;
+    border-radius: 10px;
+  }
 
   /* Mega becomes an in-flow accordion */
   .hbx-mega {

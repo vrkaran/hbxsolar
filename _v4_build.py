@@ -15,7 +15,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-THEME_VER = "20261227v20"
+THEME_VER = "20261227v25"
 IMG = "/wp-content/uploads/2026/01/"
 
 # ---------------------------------------------------------------------------
@@ -44,25 +44,27 @@ def _line(path):
 # ---------------------------------------------------------------------------
 FOOTER_LINKS = {
     "Solar Solutions": [
-        ("Residential Solar", "/services/"),
-        ("Commercial Solar", "/services/"),
-        ("Industrial Solar", "/services/"),
-        ("Hybrid Solar", "/services/"),
-        ("Off-Grid Solar", "/services/"),
-        ("Energy Storage", "/services/"),
+        ("Residential Solar", "/services/#residential-solar"),
+        ("Commercial Solar", "/services/#commercial-solar"),
+        ("Industrial Solar", "/services/#industrial-solar"),
+        ("On-Grid Solar", "/services/#on-grid-solar"),
+        ("Hybrid Solar", "/services/#hybrid-solar"),
+        ("Off-Grid Solar", "/services/#off-grid-solar"),
+        ("Solar for Atta Chakki", "/services/#atta-chakki-solar"),
+        ("Battery Energy Storage", "/services/#battery-energy-storage"),
     ],
     "Technology": [
-        ("HBX TitaniumMount\u2122", "/#technology"),
-        ("Solar Panel Technology", "/#hbx-app"),
-        ("Intelligent Inverters", "/#hbx-app"),
-        ("Battery Technology", "/#hbx-app"),
-        ("Safety & Protection", "/#technology"),
+        ("HBX TitaniumMount\u2122 X2", "/services/#titaniummount-x2"),
+        ("HBX Aegis 360\u2122", "/services/#aegis-360"),
+        ("HBX FutureScale", "/services/#futurescale"),
+        ("Cleaning & Maintenance", "/services/#maintenance"),
     ],
     "Company": [
-        ("About HBX Solar", "/about/"),
-        ("Careers", "/join-hbx-solar/"),
-        ("Contact Us", "/contact/"),
+        ("Home", "/"),
+        ("Plant Calculator", "/plant-calculator/"),
         ("Customer Support", "/support/"),
+        ("Careers", "/join-hbx-solar/"),
+        ("Get Free Consultation", "/contact/"),
     ],
 }
 
@@ -91,7 +93,8 @@ FOOTER = """<footer id="pix-page-footer" class="hbx-footer">
 {cols}
 <div class="hbx-footer__col hbx-footer__contact">
 <h4>Contact</h4>
-<p><a href="tel:+918608692218">+91 86086 92218</a><br>
+<p><a href="tel:+918608692978">+91 86086 92978</a><br>
+<a href="tel:+918608692218">+91 86086 92218</a><br>
 <a href="mailto:contact@hbxsolar.in">contact@hbxsolar.in</a><br>
 <a href="/">www.hbxsolar.in</a></p>
 </div>
@@ -113,6 +116,67 @@ YEAR_SCRIPT = ("<script>document.querySelectorAll('.hbx-year').forEach("
 
 
 # ---------------------------------------------------------------------------
+# Header / navigation (single source of truth for every page)
+# ---------------------------------------------------------------------------
+MEGA_ARROW = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+              'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<path d="M4 12h10M10 6l6 6-6 6"/></svg>')
+
+CHEV = ('<svg class="hbx-chev" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" '
+        'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M4 6l4 4 4-4"/></svg>')
+
+MEGA_SEGMENT = [
+    ("/services/#residential-solar", "Residential Solar", "Rooftop systems engineered for modern homes"),
+    ("/services/#commercial-solar", "Commercial Solar", "Scalable solar systems for business electricity requirements"),
+    ("/services/#industrial-solar", "Industrial Solar", "High-capacity systems for manufacturing and industrial operations"),
+]
+MEGA_SYSTEM = [
+    ("/services/#on-grid-solar", "On-Grid Solar", "Grid-connected systems designed for electricity savings"),
+    ("/services/#hybrid-solar", "Hybrid Solar", "Solar power with battery backup and grid connectivity"),
+    ("/services/#off-grid-solar", "Off-Grid Solar", "Independent solar systems for reliable standalone power"),
+    ("/services/#atta-chakki-solar", "Solar for Atta Chakki", "Purpose-built solar systems for flour mill operations"),
+    ("/services/#battery-energy-storage", "Battery Energy Storage", "Lithium energy storage for backup and energy independence"),
+]
+
+
+def _mega_item(href, title, desc):
+    return ('<a href="%s">%s<span>%s<small>%s</small></span></a>'
+            % (href, MEGA_ARROW, title, desc))
+
+
+HEADER = ("""<header class="hbx-header" aria-label="Site header">
+<link rel="stylesheet" href="/wp-content/hbx-header.css?v=20261227v7">
+<div class="hbx-header__inner">
+<a class="hbx-header__brand" href="/" aria-label="HBX Solar home"><img src="/wp-content/uploads/2026/01/hbxsolar-navyblue-silver-logo-png.png" width="128" height="64" alt="HBX Solar" fetchpriority="high"></a>
+<button class="hbx-header__toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="hbx-header-menu"><span></span><span></span></button>
+<nav class="hbx-header__nav" id="hbx-header-menu" aria-label="Main navigation">
+<ul class="hbx-header__links">
+<li><a href="/">Home</a></li>
+<li class="hbx-has-mega"><a href="/services/">Solar Solutions __CHEV__</a>
+<div class="hbx-mega" role="region" aria-label="Solar Solutions">
+<div class="hbx-mega__grid">
+<div class="hbx-mega__col"><h5>By Segment</h5>__SEGMENT__</div>
+<div class="hbx-mega__col"><h5>By System</h5>__SYSTEM__</div>
+</div>
+</div>
+</li>
+<li><a class="hbx-nav-cta" href="/plant-calculator/">Plant Calculator</a></li>
+<li><a href="/support/">Customer Support</a></li>
+<li><a href="/join-hbx-solar/">Careers</a></li>
+</ul>
+<div class="hbx-header__cta">
+<a class="hbx-header__call" href="/contact/">Get Free Consultation</a>
+</div>
+</nav>
+</div>
+<script src="/wp-content/hbx-header.js?v=20261227v7" defer></script>
+</header>""").replace("__CHEV__", CHEV)\
+    .replace("__SEGMENT__", "".join(_mega_item(*i) for i in MEGA_SEGMENT))\
+    .replace("__SYSTEM__", "".join(_mega_item(*i) for i in MEGA_SYSTEM))
+
+
+# ---------------------------------------------------------------------------
 # Homepage sections
 # ---------------------------------------------------------------------------
 BRANDS = [
@@ -120,7 +184,7 @@ BRANDS = [
     ("sungrow-solar.png", "Sungrow"),
     ("deye-solar.webp", "Deye"),
     ("premier-energies-solar.webp", "Premier Energies"),
-    ("avaada-solar.webp", "Avaada"),
+    ("avaada-solar.jpg", "Avaada"),
     ("tata-solarroof.webp", "Tata Solar"),
     ("adani-solar.webp", "Adani Solar"),
     ("warree-solar.jpeg", "Waaree"),
@@ -130,12 +194,12 @@ BRANDS = [
 ]
 
 SOLUTIONS = [
-    ("Residential Solar", "Professionally engineered rooftop solar solutions for modern homes.", "1.jpg"),
-    ("Commercial Solar", "Energy solutions designed around business electricity requirements.", "2.jpg"),
-    ("Industrial Solar", "Scalable solar systems for industrial operations and manufacturing.", "solar-panal-1.jpg"),
-    ("Hybrid Solar & Energy Storage", "Solar combined with grid connectivity and battery backup.", "off-grid.jpeg"),
-    ("Off-Grid Solar", "Independent solar energy solutions for reliable standalone power.", "7.jpg"),
-    ("Solar for Atta Chakki", "Specialised solar energy solutions for flour mill operating loads.", "6.jpg"),
+    ("Residential Solar", "Professionally engineered rooftop solar solutions for modern homes.", "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.png"),
+    ("Commercial Solar", "Energy solutions designed around business electricity requirements.", "Modern%20Indian%20Commercial%20Rooftop%20Solar-5.png"),
+    ("Industrial Solar", "Scalable solar systems for industrial operations and manufacturing.", "Industrial%20solar%20campus%20in%20India-6.png"),
+    ("Hybrid Solar & Energy Storage", "Solar combined with grid connectivity and battery backup.", "Hybrid%20solar%20system%20on%20an%20Indian%20terrace-1.png"),
+    ("Off-Grid Solar", "Independent solar energy solutions for reliable standalone power.", "Remote%20Indian%20Home%20Powered%20by%20Solar-4.png"),
+    ("Solar for Atta Chakki", "Specialised solar energy solutions for flour mill operating loads.", "Solar-Powered%20Indian%20Flour%20Mill-3.png"),
 ]
 
 DIFF = [
@@ -145,6 +209,62 @@ DIFF = [
     ("Transparent Consultation", "Clear system recommendations, product choices and pricing.", "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"),
     ("Installation Excellence", "Structured installation procedures with attention to workmanship and safety.", "M14 7l3 3-8 8H6v-3zM3 21h18"),
     ("Long-Term Customer Support", "Dedicated assistance throughout the customer journey and after installation.", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v4l3 2"),
+]
+
+DIFF_IMG = [
+    "Engineers%20Planning%20a%20Solar%20Canopy%20Design-5.png",
+    "Premium%20Solar%20Power%20Equipment-1.png",
+    "Precision%20Solar%20Canopy%20Mounting%20System-3.png",
+    "Solar%20proposal%20consultation%20in%20a%20sunlit%20home-4.png",
+    "Precision%20Rooftop%20Solar%20Installation-6.png",
+    "Solar%20Customer%20Support%20in%20Action-2.png",
+]
+
+# Solar Solutions page \u2014 eight solution cards (By Segment + By System)
+SOLUTIONS8 = [
+    ("Residential Solar", "Rooftop systems engineered for modern homes", "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.png", "residential-solar"),
+    ("Commercial Solar", "Scalable solar systems for business electricity requirements", "Modern%20Indian%20Commercial%20Rooftop%20Solar-5.png", "commercial-solar"),
+    ("Industrial Solar", "High-capacity systems for manufacturing and industrial operations", "Industrial%20solar%20campus%20in%20India-6.png", "industrial-solar"),
+    ("On-Grid Solar", "Grid-connected systems designed for electricity savings", "solar-1.png", "on-grid-solar"),
+    ("Hybrid Solar", "Solar power with battery backup and grid connectivity", "Hybrid%20solar%20system%20on%20an%20Indian%20terrace-1.png", "hybrid-solar"),
+    ("Off-Grid Solar", "Independent solar systems for reliable standalone power", "Remote%20Indian%20Home%20Powered%20by%20Solar-4.png", "off-grid-solar"),
+    ("Solar for Atta Chakki", "Purpose-built solar systems for flour mill operations", "Solar-Powered%20Indian%20Flour%20Mill-3.png", "atta-chakki-solar"),
+    ("Battery Energy Storage", "Lithium energy storage for backup and energy independence", "Premium%20Solar%20Power%20Equipment-1.png", "battery-energy-storage"),
+]
+
+# HBX Solar Engineering Platform (Solar Solutions page)
+ENG_ITEMS = [
+    ("HBX TitaniumMount\u2122 X2", "Precision-engineered solar mounting architecture designed for strength, durability, clean installation and long-term rooftop performance.", "HBX-titanium-mountX2.png", "Explore TitaniumMount\u2122 X2", "titaniummount-x2"),
+    ("HBX Aegis 360\u2122", "A complete solar safety and protection system covering electrical protection, grounding, surge safeguards, cable management and installation safety.", "Premium%20Solar%20Power%20Equipment-1.png", "Explore Aegis 360\u2122", "aegis-360"),
+    ("HBX FutureScale", "A planned solar upgradation framework that helps customers prepare their system for future capacity expansion, higher energy demand and battery integration.", "Precision%20Solar%20Canopy%20Mounting%20System-3.png", "Plan Future Expansion", "futurescale"),
+]
+
+# Cleaning & Maintenance checklist
+MAINT_ITEMS = [
+    "Solar panel cleaning",
+    "Mounting structure inspection",
+    "Cable and connector inspection",
+    "Inverter health check",
+    "Battery system inspection",
+    "Generation performance review",
+    "Preventive maintenance plans",
+    "Post-installation service support",
+]
+
+INSTALL_FEATURES = [
+    ("Solar PV Installation", "Professionally engineered solar photovoltaic systems for every roof type.", "M4 20V4m0 16h17M8 20l3-8 3 5 2-3 3 6M7 9l4-2 4 3 3-4"),
+    ("Rooftop System Design", "Systems sized precisely to your roof, consumption and budget.", "M3 11l9-7 9 7M5 10v10h14V10M9 20v-6h6v6"),
+    ("Energy Consulting", "Honest guidance on capacity, subsidy eligibility and real savings.", "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"),
+    ("Monitoring Services", "Performance monitoring and preventive maintenance support.", "M3 12h4l3 8 4-16 3 8h4"),
+    ("Commercial Energy Projects", "Scalable solar systems for businesses, shops and factories.", "M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 11h.01M15 11h.01"),
+    ("Subsidy Assistance", "End-to-end help with documentation and subsidy processing.", "M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"),
+]
+
+INSTALL_STATS = [
+    ("98%", "Customer Satisfaction \u2014 our clients recommend us to family and friends"),
+    ("120+", "Total Installations \u2014 homes, shops and factories across Varanasi and Uttar Pradesh"),
+    ("5+", "Years of Combined Expertise \u2014 our team has solved every challenge"),
+    ("100+", "Kilowatts of Clean Power \u2014 generated and counting every single day"),
 ]
 
 JOURNEY = [
@@ -175,11 +295,56 @@ def solutions_html():
     return "".join(out)
 
 
+def solutions_page_html():
+    """Eight solution cards for the dedicated Solar Solutions page."""
+    out = []
+    for title, desc, img, slug in SOLUTIONS8:
+        out.append(
+            '<div class="hbx-sol" id="%s">'
+            '<img src="%s%s" alt="%s" loading="lazy" decoding="async">'
+            '<div class="hbx-sol__body"><h3>%s</h3><p>%s</p>'
+            '<div class="hbx-sol__links">'
+            '<a class="hbx-sol__link" href="/contact/">Explore Solution %s</a>'
+            '<a class="hbx-sol__link hbx-sol__link--alt" href="/plant-calculator/">Calculate %s</a>'
+            '</div></div></div>'
+            % (slug, IMG, img, title, title, desc, ARROW, ARROW))
+    return "".join(out)
+
+
+def eng_cards():
+    """HBX Solar Engineering Platform cards (TitaniumMount / Aegis / FutureScale)."""
+    out = []
+    for title, desc, img, cta, slug in ENG_ITEMS:
+        out.append(
+            '<article class="hbx-eng__card" id="%s">'
+            '<div class="hbx-eng__media"><img src="%s%s" alt="%s" loading="lazy" decoding="async"></div>'
+            '<div class="hbx-eng__body"><h3>%s</h3><p>%s</p>'
+            '<a class="hbx-eng__link" href="/contact/">%s %s</a></div></article>'
+            % (slug, IMG, img, title, title, desc, cta, ARROW))
+    return "".join(out)
+
+
+def maint_html():
+    """Cleaning & Maintenance checklist with check icons."""
+    return "".join('<li>%s<span>%s</span></li>' % (CHECK, t) for t in MAINT_ITEMS)
+
+
 def diff_html():
     out = []
     for title, desc, path in DIFF:
         out.append('<div class="hbx-diff__card"><div class="hbx-diff__icon">%s</div>'
                    '<h3>%s</h3><p>%s</p></div>' % (_line(path), title, desc))
+    return "".join(out)
+
+
+def home_diff_html():
+    """Homepage-only variant: replace the icon with a lead photo per card."""
+    out = []
+    for (title, desc, _), img in zip(DIFF, DIFF_IMG):
+        out.append(
+            '<div class="hbx-diff__card">'
+            '<img class="hbx-diff__img" src="%s%s" alt="%s" loading="lazy" decoding="async">'
+            '<h3>%s</h3><p>%s</p></div>' % (IMG, img, title, title, desc))
     return "".join(out)
 
 
@@ -401,18 +566,302 @@ ABOUT_BODY = ("""
 </div>
 </div>
 </section>
+""" + OFFICES_SECTION + CONSULT_SECTION).format(img=IMG)
 
-<section class="hbx-section hbx-section--white" id="philosophy">
+ENGINEERING_SECTION = ("""
+<section class="hbx-section hbx-section--deep" id="engineering">
 <div class="hbx-container">
 <div class="hbx-section__head hbx-section__head--center">
-<p class="hbx-eyebrow">Our Brand Philosophy</p>
-<h2 class="hbx-h2">The HBX Solar Difference.</h2>
-<p class="hbx-lead">Six commitments that define how we design, build and support every solar system.</p>
+<p class="hbx-eyebrow">HBX Solar Engineering Platform</p>
+<h2 class="hbx-h2">Engineered to Perform. Built to Outlast.</h2>
+<p class="hbx-lead">A complete engineering stack \u2014 mounting architecture, system protection and future-ready upgradation \u2014 built into every HBX Solar installation.</p>
 </div>
-<div class="hbx-diff">{diff}</div>
+<div class="hbx-eng">__ENG__</div>
+</div>
+</section>""").replace("__ENG__", eng_cards())
+
+MAINTENANCE_SECTION = ("""
+<section class="hbx-section hbx-section--white" id="maintenance">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Service &amp; Care</p>
+<h2 class="hbx-h2">HBX Solar Cleaning &amp; Maintenance.</h2>
+<p class="hbx-lead">Protect your system\u2019s performance with professional solar cleaning, inspection and maintenance support.</p>
+</div>
+<div class="hbx-maint">
+<div class="hbx-maint__media"><img src="__IMG__Precision%20Rooftop%20Solar%20Installation-6.png" alt="HBX Solar cleaning and maintenance service" loading="lazy" decoding="async"></div>
+<div>
+<ul class="hbx-maint__list">__MAINT__</ul>
+<div class="hbx-maint__cta">
+<a class="hbx-btn hbx-btn--primary hbx-btn--lg" href="/contact/">Book Maintenance Service</a>
+<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="/support/">Contact Customer Support</a>
+</div>
+</div>
+</div>
+</div>
+</section>""").replace("__IMG__", IMG).replace("__MAINT__", maint_html())
+
+SERVICES_BODY = ("""
+<!-- ===================== HBX SOLAR \u2014 SOLAR SOLUTIONS PAGE ===================== -->
+<section class="hbx-pagehero" aria-label="HBX Solar solar solutions">
+<div class="hbx-container hbx-pagehero__inner">
+<div>
+<p class="hbx-eyebrow">Solar Solutions</p>
+<h1 class="hbx-pagehero__title">Intelligent Energy Solutions for Every Requirement.</h1>
+<p class="hbx-pagehero__lead">Professionally engineered solar systems designed around your energy profile, site conditions and long-term performance goals.</p>
+<div class="hbx-pagehero__actions">
+<a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="/contact/">Book FREE Site Survey</a>
+<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="/plant-calculator/">Calculate Your Plant</a>
+</div>
+</div>
+<div class="hbx-pagehero__media">
+<img src="__IMG__solar-service-630-x-395-px.jpg" alt="HBX Solar professionally engineered solar solutions" width="630" height="395" loading="eager" decoding="async">
+</div>
 </div>
 </section>
-""" + OFFICES_SECTION + CONSULT_SECTION).format(img=IMG, diff=diff_html())
+
+<section class="hbx-section hbx-section--white" id="solutions">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Our Solar Solutions</p>
+<h2 class="hbx-h2">Built for Every Segment and System.</h2>
+<p class="hbx-lead">Explore residential, commercial and industrial systems across on-grid, hybrid and off-grid configurations \u2014 each designed, installed and supported by HBX Solar.</p>
+</div>
+<div class="hbx-solutions">__SOLUTIONS__</div>
+</div>
+</section>
+""" + ENGINEERING_SECTION + MAINTENANCE_SECTION + CONSULT_SECTION + OFFICES_SECTION)\
+    .replace("__IMG__", IMG).replace("__SOLUTIONS__", solutions_page_html())
+
+CONTACT_BODY = ("""
+<!-- ===================== HBX SOLAR \u2014 CONTACT PAGE ===================== -->
+<section class="hbx-pagehero" aria-label="Contact HBX Solar">
+<div class="hbx-container hbx-pagehero__inner">
+<div>
+<p class="hbx-eyebrow">Contact HBX Solar</p>
+<h1 class="hbx-pagehero__title">Let\u2019s Engineer Your Solar Solution.</h1>
+<p class="hbx-pagehero__lead">Have questions about solar energy or planning to install solar panels for your home or business? Get in touch with HBX Solar for expert guidance, honest advice and a free solar consultation.</p>
+<div class="hbx-pagehero__actions">
+<a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="#contact-form">Book FREE Solar Consultation</a>
+<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="tel:+918608692218">Call +91 86086 92218</a>
+</div>
+</div>
+<div class="hbx-pagehero__media">
+<img src="{img}solar-service-630-x-395-px.jpg" alt="HBX Solar consultation and site survey" width="630" height="395" loading="eager" decoding="async">
+</div>
+</div>
+</section>
+""" + TRUSTSTRIP + """
+<section class="hbx-section hbx-section--white" id="contact-methods">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Reach Us</p>
+<h2 class="hbx-h2">Talk to the HBX Solar Team.</h2>
+<p class="hbx-lead">Speak with our solar experts, visit a regional office or send us a message \u2014 we respond during working hours.</p>
+</div>
+<div class="hbx-diff">
+<div class="hbx-diff__card"><div class="hbx-diff__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Corporate Address</h3><p><strong>Chennai Office</strong><br>5/2, Lake View Street, Tharamani, Chennai, Tamil Nadu, India<br><br><strong>Bhopal Office</strong><br>A-5101, LIG A-5, Bhanpur Bridge, Ayodhya Bypass Road, Bhopal, Madhya Pradesh \u2013 462037<br><br><strong>Azamgarh Office</strong><br>1012, Mau Road, Sidhari, Azamgarh, Uttar Pradesh \u2013 276001</p></div>
+<div class="hbx-diff__card"><div class="hbx-diff__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg></div><h3>Phone</h3><p><a href="tel:+918608692978">+91 86086 92978</a><br><a href="tel:+918608692218">+91 86086 92218</a></p></div>
+<div class="hbx-diff__card"><div class="hbx-diff__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Email</h3><p><a href="mailto:contact@hbxsolar.in">contact@hbxsolar.in</a></p></div>
+</div>
+</div>
+</section>
+
+<section class="hbx-section hbx-section--tint" id="contact-form">
+<div class="hbx-container hbx-container--narrow">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Request a Callback</p>
+<h2 class="hbx-h2">Let\u2019s Talk About Your Solar Needs.</h2>
+<p class="hbx-lead">Fill in the details below and our solar expert will contact you shortly.</p>
+</div>
+{form}
+</div>
+</section>
+""" + OFFICES_SECTION).format(img=IMG, form=FORM)
+
+SOLAR_INSTALL_BODY = ("""
+<!-- ===================== HBX SOLAR \u2014 SOLAR PANEL INSTALLATION (LANDING) ===================== -->
+<section class="hbx-pagehero" aria-label="Solar panel installation by HBX Solar">
+<div class="hbx-container hbx-pagehero__inner">
+<div>
+<p class="hbx-eyebrow">Solar Panel Installation</p>
+<h1 class="hbx-pagehero__title">Solar Panel Installation in <span id="hbx-city-rotator" class="hbx-city-rotator" aria-live="polite">Varanasi</span></h1>
+<p class="hbx-pagehero__lead">Tired of rising power bills? Switch to clean, affordable energy with HBX Solar. We design professional rooftop solar systems for homes, shops and industries \u2014 engineered to fit your roof, budget and energy needs.</p>
+<div class="hbx-pagehero__actions">
+<a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="/contact/">Get a Free Solar Estimate</a>
+<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="#solutions">Explore Solar Solutions</a>
+</div>
+</div>
+<div class="hbx-pagehero__media">
+<img src="{img}solar-panal-1.jpg" alt="Solar panel installation in Varanasi by HBX Solar" width="630" height="395" loading="eager" decoding="async">
+</div>
+</div>
+</section>
+""" + TRUSTSTRIP + """
+<section class="hbx-section hbx-section--white" id="under-one-roof">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Solar Installation, Done Right</p>
+<h2 class="hbx-h2">Everything You Need Under One Roof.</h2>
+<p class="hbx-lead">Choosing the wrong installer can cost you lakhs over the life of your system. As certified solar installers, our proven process protects your investment and maximises your output.</p>
+</div>
+<div class="hbx-diff">{features}</div>
+</div>
+</section>
+
+<section class="hbx-section hbx-section--tint" id="numbers">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Powering a Cleaner Future</p>
+<h2 class="hbx-h2">The Numbers Speak for Themselves.</h2>
+</div>
+<div class="hbx-metrics">{stats}</div>
+</div>
+</section>
+
+<section class="hbx-section hbx-section--white" id="solutions">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Smart Energy Solutions</p>
+<h2 class="hbx-h2">Smart Energy Solutions That Actually Work for You.</h2>
+<p class="hbx-lead">An affordable solar installation that delivers real, measurable savings from day one \u2014 from first consultation through commissioning and after-sales support.</p>
+</div>
+<div class="hbx-solutions">{solutions}</div>
+</div>
+</section>
+
+<section class="hbx-section hbx-section--tint" id="process">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Our Process</p>
+<h2 class="hbx-h2">Your Journey to Smarter Energy.</h2>
+<p class="hbx-lead">A structured, transparent process from first consultation to long-term support.</p>
+</div>
+<div class="hbx-journey">{journey}</div>
+</div>
+</section>
+""" + CONSULT_SECTION + OFFICES_SECTION).format(
+    img=IMG, features=diff_cards(INSTALL_FEATURES),
+    stats="".join('<div class="hbx-metrics__cell"><div class="hbx-metrics__num">%s</div><div class="hbx-metrics__label">%s</div></div>' % (n, l) for n, l in INSTALL_STATS),
+    solutions=solutions_html(), journey=journey_html())
+
+PLANT_CALC_BODY = ("""
+<!-- ===================== HBX SOLAR \u2014 PLANT CALCULATOR ===================== -->
+<section class="hbx-pagehero" aria-label="HBX Solar plant calculator">
+<div class="hbx-container hbx-pagehero__inner">
+<div>
+<p class="hbx-eyebrow">Plant Calculator</p>
+<h1 class="hbx-pagehero__title">Plan Your Solar Plant with Confidence.</h1>
+<p class="hbx-pagehero__lead">Select your plant type, capacity, configuration and components to receive an indicative system recommendation, expected generation, backup information, estimated savings and a preliminary project estimate.</p>
+<div class="hbx-pagehero__actions">
+<a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="#calculator">Start Calculating</a>
+<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="/contact/">Book FREE Site Survey</a>
+</div>
+</div>
+<div class="hbx-pagehero__media">
+<img src="__IMG__solar-service-630-x-395-px.jpg" alt="HBX Solar plant calculator" width="630" height="395" loading="eager" decoding="async">
+</div>
+</div>
+</section>
+
+<section class="hbx-section hbx-section--white" id="calculator">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Solar Plant Calculator</p>
+<h2 class="hbx-h2">Design an Indicative Solar Plant.</h2>
+<p class="hbx-lead">Adjust the options below to see an indicative recommendation. Every figure is an estimate; your final system design and quotation are confirmed after a site survey.</p>
+</div>
+<div class="hbx-calc">
+<div class="hbx-calc__form">
+<form id="hbx-plant-form" class="hbx-form-card" novalidate>
+<div class="hbx-form-grid">
+<div class="hbx-field"><label for="pc-plant">Plant type</label><select id="pc-plant" name="plant"><option>Residential</option><option>Commercial</option><option>Industrial</option></select></div>
+<div class="hbx-field"><label for="pc-cap">System capacity (kW)</label><input id="pc-cap" name="capacity" type="number" min="1" step="0.5" value="5"></div>
+<div class="hbx-field"><label for="pc-config">Configuration</label><select id="pc-config" name="config"><option>On-Grid</option><option>Hybrid</option><option>Off-Grid</option></select></div>
+<div class="hbx-field"><label for="pc-panel">Solar panel category</label><select id="pc-panel" name="panel"><option>Standard</option><option>Premium</option><option>High-Efficiency</option></select></div>
+<div class="hbx-field"><label for="pc-inverter">Inverter category</label><select id="pc-inverter" name="inverter"><option>String Inverter</option><option>Hybrid Inverter</option><option>Micro Inverter</option></select></div>
+<div class="hbx-field"><label for="pc-batt">Battery type</label><select id="pc-batt" name="battery"><option>None</option><option>Lithium</option><option>Tubular</option></select></div>
+<div class="hbx-field"><label for="pc-battcap">Battery capacity (kWh)</label><input id="pc-battcap" name="battery_capacity" type="number" min="0" step="0.5" value="0"></div>
+<div class="hbx-field"><label for="pc-mount">Mounting structure</label><select id="pc-mount" name="mounting"><option>RCC Rooftop</option><option>Metal Sheet</option><option>Ground Mount</option><option>Elevated Structure</option></select></div>
+<div class="hbx-field"><label for="pc-backup">Backup requirement</label><select id="pc-backup" name="backup"><option>Essential Loads</option><option>Partial Backup</option><option>Full Backup</option></select></div>
+<div class="hbx-field"><label for="pc-future">Future expansion</label><select id="pc-future" name="future"><option>Not Required</option><option>Planned</option></select></div>
+</div>
+<div style="margin-top:1.35rem"><button class="hbx-btn hbx-btn--primary hbx-btn--lg hbx-btn--block" type="submit">Calculate Indicative Estimate</button></div>
+</form>
+</div>
+<div class="hbx-calc__result" aria-live="polite">
+<div class="hbx-calc__result-head"><h3>Indicative Estimate</h3><p>Based on the options you selected.</p></div>
+<ul class="hbx-calc__rows">
+<li><span class="hbx-calc__label">Recommended system</span><span class="hbx-calc__value" id="r-rec">\u2014</span></li>
+<li><span class="hbx-calc__label">Estimated generation</span><span class="hbx-calc__value" id="r-gen">\u2014</span></li>
+<li><span class="hbx-calc__label">Battery backup</span><span class="hbx-calc__value" id="r-batt">\u2014</span></li>
+<li><span class="hbx-calc__label">Estimated annual savings</span><span class="hbx-calc__value" id="r-save">\u2014</span></li>
+<li class="hbx-calc__total"><span class="hbx-calc__label">Indicative project estimate</span><span class="hbx-calc__value" id="r-cost">\u2014</span></li>
+</ul>
+<p class="hbx-calc__disclaimer">Final system design and quotation will be confirmed after site survey and technical evaluation.</p>
+<div class="hbx-calc__cta"><a class="hbx-btn hbx-btn--primary hbx-btn--lg" href="/contact/">Book FREE Site Survey</a></div>
+</div>
+</div>
+</div>
+</section>
+<script>
+(function () {
+  var RATE = 8;
+  var base = {"Residential": 52000, "Commercial": 48000, "Industrial": 45000};
+  var panelAdd = {"Standard": 0, "Premium": 3000, "High-Efficiency": 6000};
+  var invAdd = {"String Inverter": 0, "Hybrid Inverter": 4000, "Micro Inverter": 8000};
+  var mountAdd = {"RCC Rooftop": 0, "Metal Sheet": 2000, "Ground Mount": 5000, "Elevated Structure": 4000};
+  var battAdd = {"None": 0, "Lithium": 12000, "Tubular": 9000};
+  var form = document.getElementById("hbx-plant-form");
+  if (!form) { return; }
+  function val(id) { var e = document.getElementById(id); return e ? e.value : ""; }
+  function num(id) { var n = parseFloat(val(id)); return isNaN(n) ? 0 : n; }
+  function inr(n) { return "\u20b9" + Math.round(n).toLocaleString("en-IN"); }
+  function set(id, t) { var e = document.getElementById(id); if (e) { e.textContent = t; } }
+  function calc() {
+    var plant = val("pc-plant") || "Residential";
+    var cap = num("pc-cap"); if (cap <= 0) { cap = 1; }
+    var cfg = val("pc-config") || "On-Grid";
+    var panel = val("pc-panel") || "Standard";
+    var inv = val("pc-inverter") || "String Inverter";
+    var batt = val("pc-batt") || "None";
+    var bcap = num("pc-battcap");
+    var mount = val("pc-mount") || "RCC Rooftop";
+    var backup = val("pc-backup") || "Essential Loads";
+    var future = val("pc-future") || "Not Required";
+
+    var perKw = (base[plant] || 52000) + (panelAdd[panel] || 0) + (invAdd[inv] || 0) + (mountAdd[mount] || 0);
+    var battNeeded = (cfg !== "On-Grid");
+    if (battNeeded && batt === "None") { batt = "Lithium"; }
+    var effBcap = battNeeded ? bcap : 0;
+    if (battNeeded && effBcap <= 0) {
+      effBcap = backup === "Full Backup" ? 12 : (backup === "Partial Backup" ? 6 : 3);
+    }
+    var battCost = (battAdd[batt] || 0) * effBcap;
+    var total = cap * perKw + battCost;
+
+    var unitsDay = cap * 4;
+    var unitsMonth = Math.round(unitsDay * 30);
+    var unitsYear = Math.round(unitsDay * 365);
+    var savings = unitsYear * RATE;
+
+    var rec = cap + " kW " + cfg + " system \u2014 " + panel + " panels, " + inv + ", " + mount;
+    if (battNeeded) { rec += ", " + batt + " battery (" + effBcap + " kWh)"; }
+    if (future === "Planned") { rec += ", future-expansion ready"; }
+
+    set("r-rec", rec);
+    set("r-gen", "~" + unitsMonth.toLocaleString("en-IN") + " units / month (" + unitsYear.toLocaleString("en-IN") + " units / year)");
+    set("r-batt", battNeeded ? (batt + " \u2014 " + effBcap + " kWh usable backup") : "Not applicable for on-grid systems");
+    set("r-save", "~" + inr(savings) + " per year");
+    set("r-cost", inr(total * 0.9) + " \u2013 " + inr(total * 1.1));
+  }
+  form.addEventListener("input", calc);
+  form.addEventListener("change", calc);
+  form.addEventListener("submit", function (e) { e.preventDefault(); calc(); });
+  calc();
+})();
+</script>
+""" + CONSULT_SECTION + OFFICES_SECTION).replace("__IMG__", IMG)
 
 SUPPORT_BODY = """
 <!-- ===================== HBX SOLAR \u2014 CUSTOMER SUPPORT ===================== -->
@@ -452,19 +901,19 @@ SUPPORT_BODY = """
 <p class="hbx-lead">Share your system details and issue below. Our support team will review your request and get in touch with you.</p>
 </div>
 <form class="hbx-form-card" name="customer-complaint" method="post" novalidate>
-<div class="hbx-form-grid">
+<div class="hbx-form-grid hbx-form-grid--app">
 <div class="hbx-field"><label for="c-name">Customer Name *</label><input id="c-name" name="customer_name" type="text" autocomplete="name" required></div>
 <div class="hbx-field"><label for="c-mobile">Mobile Number *</label><input id="c-mobile" name="mobile_number" type="tel" inputmode="tel" autocomplete="tel" required></div>
 <div class="hbx-field"><label for="c-email">Email Address</label><input id="c-email" name="email_address" type="email" autocomplete="email"></div>
 <div class="hbx-field"><label for="c-product">Product Type</label><select id="c-product" name="product_type"><option>Solar Panel</option><option>Solar Inverter</option><option>Battery</option><option>Inverter</option><option>Solar + Battery Combo</option></select></div>
-<div class="hbx-field hbx-field--full"><label for="c-address">Complete Address</label><textarea id="c-address" name="address" rows="2"></textarea></div>
 <div class="hbx-field"><label for="c-brand">Brand / Company</label><select id="c-brand" name="brand"><option>Waaree</option><option>Adani Solars</option><option>Luminous</option><option>Polycab</option><option>Solar Gold</option><option>Su-Kam Solars</option><option>Okaya</option><option>Vikram Solars</option><option>Tata Power Solars</option></select></div>
 <div class="hbx-field"><label for="c-model">Model Name</label><input id="c-model" name="model" type="text"></div>
 <div class="hbx-field"><label for="c-serial">Serial Number</label><input id="c-serial" name="serial" type="text"></div>
 <div class="hbx-field"><label for="c-complaint">Complaint Type</label><select id="c-complaint" name="complaint_type"><option>Not Working</option><option>Low Power Output</option><option>Physical Damage</option><option>Performance Issue</option><option>Warranty Claim</option><option>Other</option></select></div>
 <div class="hbx-field"><label for="c-invoice">Upload Purchase Invoice</label><input id="c-invoice" name="invoice" type="file" multiple accept="image/*,.pdf"></div>
 <div class="hbx-field"><label for="c-warranty">Upload Warranty Card</label><input id="c-warranty" name="warranty" type="file" multiple accept="image/*,.pdf"></div>
-<div class="hbx-field hbx-field--full"><label for="c-desc">Complaint Description</label><textarea id="c-desc" name="description" rows="3"></textarea></div>
+<div class="hbx-field hbx-field--span2"><label for="c-address">Complete Address</label><textarea id="c-address" name="address" rows="2"></textarea></div>
+<div class="hbx-field hbx-field--full"><label for="c-desc">Complaint Description</label><textarea id="c-desc" name="description" rows="2"></textarea></div>
 </div>
 <div style="margin-top:1.35rem"><button class="hbx-btn hbx-btn--primary hbx-btn--lg hbx-btn--block" type="submit">Raise Service Request {arrow}</button></div>
 <p class="hbx-form-note">Please keep your purchase invoice and warranty card ready. Our team responds to service requests during working hours.</p>
@@ -869,7 +1318,7 @@ HOME_BODY = """
 </script>
 <!-- =================== /HBX SOLAR V4.0 HOMEPAGE =================== -->
 """.format(
-    img=IMG, brands=brands_html(), solutions=solutions_html(), diff=diff_html(),
+    img=IMG, brands=brands_html(), solutions=solutions_html(), diff=home_diff_html(),
     journey=journey_html(), form=FORM, check=CHECK,
     arrow=ARROW, portfolio=portfolio_html(), offices=offices_html())
 
@@ -887,6 +1336,7 @@ FOOTER_RE = re.compile(
     r'(?:\s*<script[^>]*>document\.querySelectorAll\([^)]*hbx-year[^)]*\)[^<]*</script>)?',
     re.S)
 VER_RE = re.compile(r'hbx-theme\.css\?v=[^"\'&]*')
+HEADER_RE = re.compile(r'<header class="hbx-header".*?</header>', re.S)
 WP_RE = re.compile(r'(<div data-elementor-type="wp-page"[^>]*>).*?(?=<footer id="pix-page-footer")', re.S)
 MAIN_RE = re.compile(r'<main id="main">.*?</main>', re.S)
 COOKIE_RE = re.compile(r'<div class="pix-cookie-banner[\s\S]*?</div>\s*</div>\s*</div>', re.S)
@@ -932,6 +1382,24 @@ for path in targets:
         html, n = replace_wp_body(html, SUPPORT_BODY)
         if n:
             notes.append("body")
+    if rel in ("services/index.htm", "services/index.html"):
+        html, n = replace_wp_body(html, SERVICES_BODY)
+        if n:
+            notes.append("body")
+    if rel in ("plant-calculator/index.htm", "plant-calculator/index.html"):
+        html, n = replace_wp_body(html, PLANT_CALC_BODY)
+        if n:
+            notes.append("body")
+    if rel in ("contact/index.htm", "contact/index.html"):
+        html, n = replace_wp_body(html, CONTACT_BODY)
+        if n:
+            notes.append("body")
+    if rel in ("solar-panel-installation-in-varanasi/index.htm",
+               "solar-panel-installation-in-varanasi/index.html",
+               "solar-panel-installation-in-varanasi/index-1.htm"):
+        html, n = replace_wp_body(html, SOLAR_INSTALL_BODY)
+        if n:
+            notes.append("body")
 
     # Careers is a standalone document — drop its bespoke shell and render the
     # shared home-page system instead, so it no longer breaks the site layout.
@@ -956,6 +1424,12 @@ for path in targets:
         html, n = MAIN_RE.subn(lambda m: '<main id="main">' + CAREERS_BODY + "</main>", html, count=1)
         if n:
             notes.append("body")
+
+    # Shared premium navbar — single source of truth for every page.
+    if HEADER_RE.search(html):
+        html, n = HEADER_RE.subn(lambda m: HEADER, html, count=1)
+        if n:
+            notes.append("header")
 
     # Shared corporate footer (legacy Elementor footer, or already migrated)
     if FOOTER_RE.search(html):
