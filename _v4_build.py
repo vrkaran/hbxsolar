@@ -15,7 +15,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-THEME_VER = "20261227v28"
+THEME_VER = "20261228v32"
 IMG = "/wp-content/uploads/2026/01/"
 
 # ---------------------------------------------------------------------------
@@ -95,8 +95,7 @@ FOOTER = """<footer id="pix-page-footer" class="hbx-footer">
 <h4>Contact</h4>
 <p><a href="tel:+918608692978">+91 86086 92978</a><br>
 <a href="tel:+918608692218">+91 86086 92218</a><br>
-<a href="mailto:contact@hbxsolar.in">contact@hbxsolar.in</a><br>
-<a href="/">www.hbxsolar.in</a></p>
+<a href="mailto:contact@hbxsolar.in">contact@hbxsolar.in</a></p>
 </div>
 </div>
 <div class="hbx-footer__legal">
@@ -105,7 +104,7 @@ FOOTER = """<footer id="pix-page-footer" class="hbx-footer">
 <a href="/terms-and-conditions/">Terms &amp; Conditions</a>
 <a href="/cookie-policy/">Cookie Policy</a>
 </nav>
-<span>&copy; <span class="hbx-year">2025</span> HBX Solar. All rights reserved.</span>
+<span>&copy; <span class="hbx-year">2025</span> HBX Private Limited. All rights reserved.</span>
 </div>
 </div>
 </footer>""".format(
@@ -146,7 +145,7 @@ def _mega_item(href, title, desc):
 
 
 HEADER = ("""<header class="hbx-header" aria-label="Site header">
-<link rel="stylesheet" href="/wp-content/hbx-header.css?v=20261227v7">
+<link rel="stylesheet" href="/wp-content/hbx-header.css?v=20261228v8">
 <div class="hbx-header__inner">
 <a class="hbx-header__brand" href="/" aria-label="HBX Solar home"><img src="/wp-content/uploads/2026/01/hbxsolar-navyblue-silver-logo-png.png?v=20261227img" width="128" height="64" alt="HBX Solar" fetchpriority="high"></a>
 <button class="hbx-header__toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="hbx-header-menu"><span></span><span></span></button>
@@ -170,7 +169,7 @@ HEADER = ("""<header class="hbx-header" aria-label="Site header">
 </div>
 </nav>
 </div>
-<script src="/wp-content/hbx-header.js?v=20261227v7" defer></script>
+<script src="/wp-content/hbx-header.js?v=20261228v8" defer></script>
 </header>""").replace("__CHEV__", CHEV)\
     .replace("__SEGMENT__", "".join(_mega_item(*i) for i in MEGA_SEGMENT))\
     .replace("__SYSTEM__", "".join(_mega_item(*i) for i in MEGA_SYSTEM))
@@ -1121,7 +1120,6 @@ HOME_AEGIS_SECTION = ("""
 </div>
 <div class="hbx-product__visual">
 <img src="{img}Premium%20Solar%20Power%20Equipment-1.webp" alt="HBX Solar Aegis 360 solar safety and protection system" loading="lazy" decoding="async">
-<span class="hbx-product__badge">HBX Aegis 360\u2122</span>
 </div>
 </div>
 </div>
@@ -1183,14 +1181,14 @@ HOME_BODY = """
 <!-- ===================== HBX SOLAR V4.0 HOMEPAGE ===================== -->
 <section class="hbx-hero4" id="hbx-home-hero" aria-label="HBX Solar \u2014 professional solar engineering">
 <div class="hbx-hero4__bg" aria-hidden="true">
-<img src="{img}hero%20section%20hbx%20solar.webp" alt="" width="1020" height="408" fetchpriority="high" decoding="async">
+<img src="{img}hero%20section%20hbx%20solar.webp?v=20261228hero" alt="" width="1440" height="600" fetchpriority="high" decoding="async">
 </div>
 <div class="hbx-hero4__scrim" aria-hidden="true"></div>
-<div class="hbx-container hbx-hero4__inner">
+<div class="hbx-hero4__inner">
 <div class="hbx-hero4__copy">
+<p class="hbx-eyebrow hbx-hero4__eyebrow">HBX Solar \u00b7 Solar Energy &amp; Engineering</p>
 <h1 class="hbx-hero4__title">Bharat Ki <span>#1</span><br>Home Solar Company</h1>
 <p class="hbx-hero4__subhead">World-Class Technology. Professional Engineering.</p>
-<p class="hbx-hero4__lead">Premium solar solutions engineered for homes, businesses and industries\u2014with reliable performance, professional installation and long-term energy savings.</p>
 <ul class="hbx-hero4__benefits">
 <li>{check}<span>Leading Global Solar Brands</span></li>
 <li>{check}<span>Premium Engineering &amp; Installation</span></li>
@@ -1203,12 +1201,19 @@ HOME_BODY = """
 </div>
 </div>
 <div class="hbx-hero4__visual" aria-hidden="true">
-<picture>
-<source media="(max-width: 640px)" srcset="{img}hbx-hero-mobile.webp?v=20261227img" type="image/webp">
-<source media="(max-width: 1279px)" srcset="{img}hbx-hero-tablet.webp?v=20261227img" type="image/webp">
-<img class="hbx-hero4__photo" src="{img}hbx-hero-tablet.webp?v=20261227img" alt="" width="1400" height="824" loading="lazy" decoding="async">
-</picture>
+<img class="hbx-hero4__photo" src="{img}hbx-hero-mobile.webp?v=20261228hero" alt="" width="1080" height="1350" loading="lazy" decoding="async">
 </div>
+</div>
+</section>
+
+<section class="hbx-section hbx-section--tint" id="difference">
+<div class="hbx-container">
+<div class="hbx-section__head hbx-section__head--center">
+<p class="hbx-eyebrow">Why HBX Solar</p>
+<h2 class="hbx-h2">The HBX Solar Difference.</h2>
+<p class="hbx-lead">Six commitments that define how we design, build and support every solar system.</p>
+</div>
+<div class="hbx-diff">{diff}</div>
 </div>
 </section>
 
@@ -1291,17 +1296,6 @@ HOME_BODY = """
 </section>
 
 {aegis_section}
-
-<section class="hbx-section hbx-section--white" id="difference">
-<div class="hbx-container">
-<div class="hbx-section__head hbx-section__head--center">
-<p class="hbx-eyebrow">Why HBX Solar</p>
-<h2 class="hbx-h2">The HBX Solar Difference.</h2>
-<p class="hbx-lead">Six commitments that define how we design, build and support every solar system.</p>
-</div>
-<div class="hbx-diff">{diff}</div>
-</div>
-</section>
 
 {calc_section}
 
