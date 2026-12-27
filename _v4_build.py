@@ -81,7 +81,7 @@ FOOTER = """<footer id="pix-page-footer" class="hbx-footer">
 <div class="hbx-container">
 <div class="hbx-footer__grid">
 <div class="hbx-footer__brand">
-<img src="{img}hbxsolar-whitelogo-png.jpg" width="500" height="316" alt="HBX Solar" loading="lazy" decoding="async">
+<img src="{img}hbxsolar-whitelogo-png.png" width="500" height="316" alt="HBX Solar" loading="lazy" decoding="async">
 <p>HBX Solar is a technology-driven solar energy company delivering professionally engineered solar solutions for residential, commercial and industrial applications across India.</p>
 <div class="hbx-social">
 <a href="https://www.facebook.com/profile.php?id=61594111736429" target="_blank" rel="noopener" aria-label="HBX Solar on Facebook">{fb}</a>
@@ -148,7 +148,7 @@ def _mega_item(href, title, desc):
 HEADER = ("""<header class="hbx-header" aria-label="Site header">
 <link rel="stylesheet" href="/wp-content/hbx-header.css?v=20261227v7">
 <div class="hbx-header__inner">
-<a class="hbx-header__brand" href="/" aria-label="HBX Solar home"><img src="/wp-content/uploads/2026/01/hbxsolar-navyblue-silver-logo-png.png" width="128" height="64" alt="HBX Solar" fetchpriority="high"></a>
+<a class="hbx-header__brand" href="/" aria-label="HBX Solar home"><img src="/wp-content/uploads/2026/01/hbxsolar-navyblue-silver-logo-png.png?v=20261227img" width="128" height="64" alt="HBX Solar" fetchpriority="high"></a>
 <button class="hbx-header__toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="hbx-header-menu"><span></span><span></span></button>
 <nav class="hbx-header__nav" id="hbx-header-menu" aria-label="Main navigation">
 <ul class="hbx-header__links">
@@ -194,12 +194,12 @@ BRANDS = [
 ]
 
 SOLUTIONS = [
-    ("Residential Solar", "Professionally engineered rooftop solar solutions for modern homes.", "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.png"),
-    ("Commercial Solar", "Energy solutions designed around business electricity requirements.", "Modern%20Indian%20Commercial%20Rooftop%20Solar-5.png"),
-    ("Industrial Solar", "Scalable solar systems for industrial operations and manufacturing.", "Industrial%20solar%20campus%20in%20India-6.png"),
-    ("Hybrid Solar & Energy Storage", "Solar combined with grid connectivity and battery backup.", "Hybrid%20solar%20system%20on%20an%20Indian%20terrace-1.png"),
-    ("Off-Grid Solar", "Independent solar energy solutions for reliable standalone power.", "Remote%20Indian%20Home%20Powered%20by%20Solar-4.png"),
-    ("Solar for Atta Chakki", "Specialised solar energy solutions for flour mill operating loads.", "Solar-Powered%20Indian%20Flour%20Mill-3.png"),
+    ("Residential Solar", "Professionally engineered rooftop solar solutions for modern homes.", "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.webp"),
+    ("Commercial Solar", "Energy solutions designed around business electricity requirements.", "Modern%20Indian%20Commercial%20Rooftop%20Solar-5.webp"),
+    ("Industrial Solar", "Scalable solar systems for industrial operations and manufacturing.", "Industrial%20solar%20campus%20in%20India-6.webp"),
+    ("Hybrid Solar & Energy Storage", "Solar combined with grid connectivity and battery backup.", "Hybrid%20solar%20system%20on%20an%20Indian%20terrace-1.webp"),
+    ("Off-Grid Solar", "Independent solar energy solutions for reliable standalone power.", "Remote%20Indian%20Home%20Powered%20by%20Solar-4.webp"),
+    ("Solar for Atta Chakki", "Specialised solar energy solutions for flour mill operating loads.", "Solar-Powered%20Indian%20Flour%20Mill-3.webp"),
 ]
 
 DIFF = [
@@ -212,31 +212,31 @@ DIFF = [
 ]
 
 DIFF_IMG = [
-    "Engineers%20Planning%20a%20Solar%20Canopy%20Design-5.png",
-    "Premium%20Solar%20Power%20Equipment-1.png",
-    "Precision%20Solar%20Canopy%20Mounting%20System-3.png",
-    "Solar%20proposal%20consultation%20in%20a%20sunlit%20home-4.png",
-    "Precision%20Rooftop%20Solar%20Installation-6.png",
-    "Solar%20Customer%20Support%20in%20Action-2.png",
+    "Engineers%20Planning%20a%20Solar%20Canopy%20Design-5.webp",
+    "Premium%20Solar%20Power%20Equipment-1.webp",
+    "Precision%20Solar%20Canopy%20Mounting%20System-3.webp",
+    "Solar%20proposal%20consultation%20in%20a%20sunlit%20home-4.webp",
+    "Precision%20Rooftop%20Solar%20Installation-6.webp",
+    "Solar%20Customer%20Support%20in%20Action-2.webp",
 ]
 
 # Solar Solutions page \u2014 eight solution cards (By Segment + By System)
 SOLUTIONS8 = [
-    ("Residential Solar", "Rooftop systems engineered for modern homes", "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.png", "residential-solar"),
-    ("Commercial Solar", "Scalable solar systems for business electricity requirements", "Modern%20Indian%20Commercial%20Rooftop%20Solar-5.png", "commercial-solar"),
-    ("Industrial Solar", "High-capacity systems for manufacturing and industrial operations", "Industrial%20solar%20campus%20in%20India-6.png", "industrial-solar"),
-    ("On-Grid Solar", "Grid-connected systems designed for electricity savings", "On-grid%20rooftop%20solar,%20built%20for%20savings.png", "on-grid-solar"),
-    ("Hybrid Solar", "Solar power with battery backup and grid connectivity", "Hybrid%20solar%20system%20on%20an%20Indian%20terrace-1.png", "hybrid-solar"),
-    ("Off-Grid Solar", "Independent solar systems for reliable standalone power", "Remote%20Indian%20Home%20Powered%20by%20Solar-4.png", "off-grid-solar"),
-    ("Solar for Atta Chakki", "Purpose-built solar systems for flour mill operations", "Solar-Powered%20Indian%20Flour%20Mill-3.png", "atta-chakki-solar"),
-    ("Battery Energy Storage", "Lithium energy storage for backup and energy independence", "Premium%20Solar%20Power%20Equipment-1.png", "battery-energy-storage"),
+    ("Residential Solar", "Rooftop systems engineered for modern homes", "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.webp", "residential-solar"),
+    ("Commercial Solar", "Scalable solar systems for business electricity requirements", "Modern%20Indian%20Commercial%20Rooftop%20Solar-5.webp", "commercial-solar"),
+    ("Industrial Solar", "High-capacity systems for manufacturing and industrial operations", "Industrial%20solar%20campus%20in%20India-6.webp", "industrial-solar"),
+    ("On-Grid Solar", "Grid-connected systems designed for electricity savings", "On-grid%20rooftop%20solar,%20built%20for%20savings.webp", "on-grid-solar"),
+    ("Hybrid Solar", "Solar power with battery backup and grid connectivity", "Hybrid%20solar%20system%20on%20an%20Indian%20terrace-1.webp", "hybrid-solar"),
+    ("Off-Grid Solar", "Independent solar systems for reliable standalone power", "Remote%20Indian%20Home%20Powered%20by%20Solar-4.webp", "off-grid-solar"),
+    ("Solar for Atta Chakki", "Purpose-built solar systems for flour mill operations", "Solar-Powered%20Indian%20Flour%20Mill-3.webp", "atta-chakki-solar"),
+    ("Battery Energy Storage", "Lithium energy storage for backup and energy independence", "Premium%20Solar%20Power%20Equipment-1.webp", "battery-energy-storage"),
 ]
 
 # HBX Solar Engineering Platform (Solar Solutions page)
 ENG_ITEMS = [
-    ("HBX TitaniumMount\u2122 X2", "Precision-engineered solar mounting architecture designed for strength, durability, clean installation and long-term rooftop performance.", "HBX-titanium-mountX2.png", "Explore TitaniumMount\u2122 X2", "titaniummount-x2"),
-    ("HBX Aegis 360\u2122", "A complete solar safety and protection system covering electrical protection, grounding, surge safeguards, cable management and installation safety.", "Premium%20Solar%20Power%20Equipment-1.png", "Explore Aegis 360\u2122", "aegis-360"),
-    ("HBX FutureScale", "A planned solar upgradation framework that helps customers prepare their system for future capacity expansion, higher energy demand and battery integration.", "Precision%20Solar%20Canopy%20Mounting%20System-3.png", "Plan Future Expansion", "futurescale"),
+    ("HBX TitaniumMount\u2122 X2", "Precision-engineered solar mounting architecture designed for strength, durability, clean installation and long-term rooftop performance.", "HBX-titanium-mountX2.webp", "Explore TitaniumMount\u2122 X2", "titaniummount-x2"),
+    ("HBX Aegis 360\u2122", "A complete solar safety and protection system covering electrical protection, grounding, surge safeguards, cable management and installation safety.", "Premium%20Solar%20Power%20Equipment-1.webp", "Explore Aegis 360\u2122", "aegis-360"),
+    ("HBX FutureScale", "A planned solar upgradation framework that helps customers prepare their system for future capacity expansion, higher energy demand and battery integration.", "Precision%20Solar%20Canopy%20Mounting%20System-3.webp", "Plan Future Expansion", "futurescale"),
 ]
 
 # Cleaning & Maintenance checklist
@@ -589,7 +589,7 @@ MAINTENANCE_SECTION = ("""
 <p class="hbx-lead">Protect your system\u2019s performance with professional solar cleaning, inspection and maintenance support.</p>
 </div>
 <div class="hbx-maint">
-<div class="hbx-maint__media"><img src="__IMG__Precision%20Rooftop%20Solar%20Installation-6.png" alt="HBX Solar cleaning and maintenance service" loading="lazy" decoding="async"></div>
+<div class="hbx-maint__media"><img src="__IMG__Precision%20Rooftop%20Solar%20Installation-6.webp" alt="HBX Solar cleaning and maintenance service" loading="lazy" decoding="async"></div>
 <div>
 <ul class="hbx-maint__list">__MAINT__</ul>
 <div class="hbx-maint__cta">
@@ -615,7 +615,7 @@ SERVICES_BODY = ("""
 </div>
 </div>
 <div class="hbx-pagehero__media">
-<img src="__IMG__Modern%20villa%20solar%20canopy%20with%20engineer.png" alt="HBX Solar professional engineering team inspecting a residential solar installation" width="630" height="395" loading="eager" decoding="async">
+<img src="__IMG__Modern%20villa%20solar%20canopy%20with%20engineer.webp" alt="HBX Solar professional engineering team inspecting a residential solar installation" width="630" height="395" loading="eager" decoding="async">
 </div>
 </div>
 </section>
@@ -759,7 +759,7 @@ SUPPORT_BODY = """
 </div>
 </div>
 <div class="hbx-pagehero__media">
-<img src="/wp-content/uploads/2026/01/Professional%20solar%20customer%20care%20specialist.png" alt="HBX Solar customer care specialist assisting a customer" width="1024" height="1024" loading="eager" decoding="async">
+<img src="/wp-content/uploads/2026/01/Professional%20solar%20customer%20care%20specialist.webp" alt="HBX Solar customer care specialist assisting a customer" width="1024" height="1024" loading="eager" decoding="async">
 </div>
 </div>
 </section>
@@ -1081,7 +1081,7 @@ HOME_ENGINEERING_SECTION = ("""
 <p class="hbx-lead">Every HBX Solar system is engineered around your site rather than assembled from a catalogue. We assess roof structure, shading, energy load and backup requirements before a single panel is mounted.</p>
 </div>
 <div class="hbx-maint">
-<div class="hbx-maint__media"><img src="{img}Engineers%20Planning%20a%20Solar%20Canopy%20Design-5.png" alt="HBX Solar professional engineering team inspecting a solar installation" loading="lazy" decoding="async"></div>
+<div class="hbx-maint__media"><img src="{img}Engineers%20Planning%20a%20Solar%20Canopy%20Design-5.webp" alt="HBX Solar professional engineering team inspecting a solar installation" loading="lazy" decoding="async"></div>
 <div>
 <ul class="hbx-maint__list">
 <li>{check}<span>Site survey and shadow analysis</span></li>
@@ -1120,7 +1120,7 @@ HOME_AEGIS_SECTION = ("""
 <div style="margin-top:2rem"><a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="/services/#aegis-360">Explore Aegis 360\u2122 {arrow}</a></div>
 </div>
 <div class="hbx-product__visual">
-<img src="{img}Premium%20Solar%20Power%20Equipment-1.png" alt="HBX Solar Aegis 360 solar safety and protection system" loading="lazy" decoding="async">
+<img src="{img}Premium%20Solar%20Power%20Equipment-1.webp" alt="HBX Solar Aegis 360 solar safety and protection system" loading="lazy" decoding="async">
 <span class="hbx-product__badge">HBX Aegis 360\u2122</span>
 </div>
 </div>
@@ -1144,7 +1144,7 @@ HOME_INSTALL_SECTION = ("""
 <div class="hbx-container">
 <div class="hbx-product">
 <div class="hbx-product__visual">
-<img src="{img}Precision%20Rooftop%20Solar%20Installation-6.png" alt="HBX Solar professional installation and service team on site" loading="lazy" decoding="async">
+<img src="{img}Precision%20Rooftop%20Solar%20Installation-6.webp" alt="HBX Solar professional installation and service team on site" loading="lazy" decoding="async">
 <span class="hbx-product__badge">Installation &amp; Service</span>
 </div>
 <div class="hbx-product__copy">
@@ -1183,7 +1183,7 @@ HOME_BODY = """
 <!-- ===================== HBX SOLAR V4.0 HOMEPAGE ===================== -->
 <section class="hbx-hero4" id="hbx-home-hero" aria-label="HBX Solar \u2014 professional solar engineering">
 <div class="hbx-hero4__bg" aria-hidden="true">
-<img src="{img}hero%20section%20hbx%20solar.png" alt="" width="1020" height="408" fetchpriority="high" decoding="async">
+<img src="{img}hero%20section%20hbx%20solar.webp" alt="" width="1020" height="408" fetchpriority="high" decoding="async">
 </div>
 <div class="hbx-hero4__scrim" aria-hidden="true"></div>
 <div class="hbx-container hbx-hero4__inner">
@@ -1204,9 +1204,9 @@ HOME_BODY = """
 </div>
 <div class="hbx-hero4__visual" aria-hidden="true">
 <picture>
-<source media="(max-width: 640px)" srcset="{img}hbx-hero-mobile.webp" type="image/webp">
-<source media="(max-width: 1279px)" srcset="{img}hbx-hero-tablet.webp" type="image/webp">
-<img class="hbx-hero4__photo" src="{img}hbx-hero-tablet.webp" alt="" width="1400" height="824" loading="lazy" decoding="async">
+<source media="(max-width: 640px)" srcset="{img}hbx-hero-mobile.webp?v=20261227img" type="image/webp">
+<source media="(max-width: 1279px)" srcset="{img}hbx-hero-tablet.webp?v=20261227img" type="image/webp">
+<img class="hbx-hero4__photo" src="{img}hbx-hero-tablet.webp?v=20261227img" alt="" width="1400" height="824" loading="lazy" decoding="async">
 </picture>
 </div>
 </div>
@@ -1240,7 +1240,7 @@ HOME_BODY = """
 <div class="hbx-container">
 <div class="hbx-product">
 <div class="hbx-product__visual">
-<img src="{img}HBX-titanium-mountX2.png" alt="HBX TitaniumMount X2 precision-engineered solar mounting structure" loading="lazy" decoding="async">
+<img src="{img}HBX-titanium-mountX2.webp" alt="HBX TitaniumMount X2 precision-engineered solar mounting structure" loading="lazy" decoding="async">
 </div>
 <div class="hbx-product__copy">
 <p class="hbx-eyebrow">HBX Solar Engineering Platform</p>
@@ -1328,7 +1328,7 @@ HOME_BODY = """
 <p class="hbx-app__note">Monitoring features subject to compatible inverter models and supported integrations.</p>
 </div>
 <div class="hbx-app__visual">
-<img src="{img}Full-length%20woman%20with%20HBX%20Solar%20phone.png" alt="HBX Solar brand ambassador using the HBX Solar mobile app" width="1122" height="1402" loading="lazy" decoding="async">
+<img src="{img}Full-length%20woman%20with%20HBX%20Solar%20phone.webp" alt="HBX Solar brand ambassador using the HBX Solar mobile app" width="1122" height="1402" loading="lazy" decoding="async">
 </div>
 </div>
 </div>
@@ -1491,7 +1491,7 @@ def apply_home_seo(html):
 # pages, plus a clean JSON-LD graph. Section key -> (title, description, path).
 SITE = "https://hbxsolar.in"
 DEFAULT_OG_IMAGE = (SITE + "/wp-content/uploads/2026/01/"
-                    "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.png")
+                    "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.webp")
 
 PAGE_SEO = {
     "about": (

@@ -699,7 +699,7 @@ a.btn:not(.btn-link) {
    breakpoint resolves to the local PNG instead. */
 .elementor-3820 .elementor-element-f58b2e3:not(.elementor-motion-effects-element-type-background),
 .elementor-3820 .elementor-element-f58b2e3 > .elementor-motion-effects-container > .elementor-motion-effects-layer {
-  background-image: url("/wp-content/uploads/2026/01/solar-2-1.png") !important;
+  background-image: url("/wp-content/uploads/2026/01/solar-2-1.webp") !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
