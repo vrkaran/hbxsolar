@@ -16,6 +16,15 @@
   --hbx-white:  #FFFFFF;
   --hbx-cyan:   #00D5EF;
 
+  /* ---- Official brand display typography (Cinzel) ---- */
+  --hbx-brand-display-font: 'Cinzel', serif;
+  --hbx-brand-display-weight: 700;
+  --hbx-brand-display-spacing: 0.03em;
+  /* back-compat aliases */
+  --hbx-brand-font: var(--hbx-brand-display-font);
+  --hbx-brand-weight: var(--hbx-brand-display-weight);
+  --hbx-brand-letter-spacing: var(--hbx-brand-display-spacing);
+
   /* ---- Semantic roles (use these in components) ---- */
   --hbx-primary:        var(--hbx-royal);   /* actions, links, emphasis   */
   --hbx-primary-strong: var(--hbx-navy);    /* deep headings / dark bands */
@@ -129,9 +138,33 @@ textarea {
 h1, h2, h3, h4, h5, h6,
 .elementor-heading-title,
 .xpro-heading-title,
-.hbx-hero__title,
-.hbx-brand-heading {
+.hbx-hero__title {
   font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+/* ---- Official HBX brand display typography (Cinzel) ---------------------
+   Cinzel is the exclusive brand display font. It is applied selectively to
+   prominent HBX-branded headings (.hbx-brand-heading), proprietary system
+   names (.hbx-system-name) and the brand portion of mixed headlines
+   (.hbx-brand-highlight). It is never applied to body copy, navigation,
+   buttons, forms, pricing, tables or footer content. The approved logo asset
+   is always used for the image logo; it is never recreated with these. */
+.hbx-brand-heading {
+  font-family: var(--hbx-brand-display-font);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+.hbx-system-name {
+  font-family: var(--hbx-brand-display-font);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+.hbx-brand-highlight {
+  font-family: var(--hbx-brand-display-font);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 body {
@@ -198,17 +231,6 @@ textarea:focus-visible {
    TECHNOLOGY BRAND SECTION — seamless logo marquee
    (markup: .hbx-brand-marquee > .hbx-brand-marquee__track > figure*2 sets)
    ========================================================================== */
-.hbx-brand-heading {
-  text-align: center;
-  color: var(--hbx-ink);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-size: clamp(1.5rem, 3vw, 2.35rem);
-  line-height: 1.2;
-  margin: 0 0 1.75rem;
-  text-wrap: balance;
-}
-
 .hbx-brand-marquee {
   position: relative;
   width: 100%;

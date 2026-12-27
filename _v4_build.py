@@ -15,7 +15,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-THEME_VER = "20261227v26"
+THEME_VER = "20261227v28"
 IMG = "/wp-content/uploads/2026/01/"
 
 # ---------------------------------------------------------------------------
@@ -745,124 +745,6 @@ SOLAR_INSTALL_BODY = ("""
     stats="".join('<div class="hbx-metrics__cell"><div class="hbx-metrics__num">%s</div><div class="hbx-metrics__label">%s</div></div>' % (n, l) for n, l in INSTALL_STATS),
     solutions=solutions_html(), journey=journey_html())
 
-PLANT_CALC_BODY = ("""
-<!-- ===================== HBX SOLAR \u2014 PLANT CALCULATOR ===================== -->
-<section class="hbx-pagehero" aria-label="HBX Solar plant calculator">
-<div class="hbx-container hbx-pagehero__inner">
-<div>
-<p class="hbx-eyebrow">Plant Calculator</p>
-<h1 class="hbx-pagehero__title">Plan Your Solar Plant with Confidence.</h1>
-<p class="hbx-pagehero__lead">Select your plant type, capacity, configuration and components to receive an indicative system recommendation, expected generation, backup information, estimated savings and a preliminary project estimate.</p>
-<div class="hbx-pagehero__actions">
-<a class="hbx-btn hbx-btn--accent hbx-btn--lg" href="#calculator">Start Calculating</a>
-<a class="hbx-btn hbx-btn--ghost hbx-btn--lg" href="/contact/">Book FREE Site Survey</a>
-</div>
-</div>
-<div class="hbx-pagehero__media">
-<img src="__IMG__Solar%20plant%20planning%20studio.png" alt="HBX Solar engineers planning a solar plant design" width="630" height="395" loading="eager" decoding="async">
-</div>
-</div>
-</section>
-
-<section class="hbx-section hbx-section--white" id="calculator">
-<div class="hbx-container">
-<div class="hbx-section__head hbx-section__head--center">
-<p class="hbx-eyebrow">Solar Plant Calculator</p>
-<h2 class="hbx-h2">Design an Indicative Solar Plant.</h2>
-<p class="hbx-lead">Adjust the options below to see an indicative recommendation. Every figure is an estimate; your final system design and quotation are confirmed after a site survey.</p>
-</div>
-<div class="hbx-calc">
-<div class="hbx-calc__form">
-<form id="hbx-plant-form" class="hbx-form-card" novalidate>
-<div class="hbx-form-grid">
-<div class="hbx-field"><label for="pc-plant">Plant type</label><select id="pc-plant" name="plant"><option>Residential</option><option>Commercial</option><option>Industrial</option></select></div>
-<div class="hbx-field"><label for="pc-cap">System capacity (kW)</label><input id="pc-cap" name="capacity" type="number" min="1" step="0.5" value="5"></div>
-<div class="hbx-field"><label for="pc-config">Configuration</label><select id="pc-config" name="config"><option>On-Grid</option><option>Hybrid</option><option>Off-Grid</option></select></div>
-<div class="hbx-field"><label for="pc-panel">Solar panel category</label><select id="pc-panel" name="panel"><option>Standard</option><option>Premium</option><option>High-Efficiency</option></select></div>
-<div class="hbx-field"><label for="pc-inverter">Inverter category</label><select id="pc-inverter" name="inverter"><option>String Inverter</option><option>Hybrid Inverter</option><option>Micro Inverter</option></select></div>
-<div class="hbx-field"><label for="pc-batt">Battery type</label><select id="pc-batt" name="battery"><option>None</option><option>Lithium</option><option>Tubular</option></select></div>
-<div class="hbx-field"><label for="pc-battcap">Battery capacity (kWh)</label><input id="pc-battcap" name="battery_capacity" type="number" min="0" step="0.5" value="0"></div>
-<div class="hbx-field"><label for="pc-mount">Mounting structure</label><select id="pc-mount" name="mounting"><option>RCC Rooftop</option><option>Metal Sheet</option><option>Ground Mount</option><option>Elevated Structure</option></select></div>
-<div class="hbx-field"><label for="pc-backup">Backup requirement</label><select id="pc-backup" name="backup"><option>Essential Loads</option><option>Partial Backup</option><option>Full Backup</option></select></div>
-<div class="hbx-field"><label for="pc-future">Future expansion</label><select id="pc-future" name="future"><option>Not Required</option><option>Planned</option></select></div>
-</div>
-<div style="margin-top:1.35rem"><button class="hbx-btn hbx-btn--primary hbx-btn--lg hbx-btn--block" type="submit">Calculate Indicative Estimate</button></div>
-</form>
-</div>
-<div class="hbx-calc__result" aria-live="polite">
-<div class="hbx-calc__result-head"><h3>Indicative Estimate</h3><p>Based on the options you selected.</p></div>
-<ul class="hbx-calc__rows">
-<li><span class="hbx-calc__label">Recommended system</span><span class="hbx-calc__value" id="r-rec">\u2014</span></li>
-<li><span class="hbx-calc__label">Estimated generation</span><span class="hbx-calc__value" id="r-gen">\u2014</span></li>
-<li><span class="hbx-calc__label">Battery backup</span><span class="hbx-calc__value" id="r-batt">\u2014</span></li>
-<li><span class="hbx-calc__label">Estimated annual savings</span><span class="hbx-calc__value" id="r-save">\u2014</span></li>
-<li class="hbx-calc__total"><span class="hbx-calc__label">Indicative project estimate</span><span class="hbx-calc__value" id="r-cost">\u2014</span></li>
-</ul>
-<p class="hbx-calc__disclaimer">Final system design and quotation will be confirmed after site survey and technical evaluation.</p>
-<div class="hbx-calc__cta"><a class="hbx-btn hbx-btn--primary hbx-btn--lg" href="/contact/">Book FREE Site Survey</a></div>
-</div>
-</div>
-</div>
-</section>
-<script>
-(function () {
-  var RATE = 8;
-  var base = {"Residential": 52000, "Commercial": 48000, "Industrial": 45000};
-  var panelAdd = {"Standard": 0, "Premium": 3000, "High-Efficiency": 6000};
-  var invAdd = {"String Inverter": 0, "Hybrid Inverter": 4000, "Micro Inverter": 8000};
-  var mountAdd = {"RCC Rooftop": 0, "Metal Sheet": 2000, "Ground Mount": 5000, "Elevated Structure": 4000};
-  var battAdd = {"None": 0, "Lithium": 12000, "Tubular": 9000};
-  var form = document.getElementById("hbx-plant-form");
-  if (!form) { return; }
-  function val(id) { var e = document.getElementById(id); return e ? e.value : ""; }
-  function num(id) { var n = parseFloat(val(id)); return isNaN(n) ? 0 : n; }
-  function inr(n) { return "\u20b9" + Math.round(n).toLocaleString("en-IN"); }
-  function set(id, t) { var e = document.getElementById(id); if (e) { e.textContent = t; } }
-  function calc() {
-    var plant = val("pc-plant") || "Residential";
-    var cap = num("pc-cap"); if (cap <= 0) { cap = 1; }
-    var cfg = val("pc-config") || "On-Grid";
-    var panel = val("pc-panel") || "Standard";
-    var inv = val("pc-inverter") || "String Inverter";
-    var batt = val("pc-batt") || "None";
-    var bcap = num("pc-battcap");
-    var mount = val("pc-mount") || "RCC Rooftop";
-    var backup = val("pc-backup") || "Essential Loads";
-    var future = val("pc-future") || "Not Required";
-
-    var perKw = (base[plant] || 52000) + (panelAdd[panel] || 0) + (invAdd[inv] || 0) + (mountAdd[mount] || 0);
-    var battNeeded = (cfg !== "On-Grid");
-    if (battNeeded && batt === "None") { batt = "Lithium"; }
-    var effBcap = battNeeded ? bcap : 0;
-    if (battNeeded && effBcap <= 0) {
-      effBcap = backup === "Full Backup" ? 12 : (backup === "Partial Backup" ? 6 : 3);
-    }
-    var battCost = (battAdd[batt] || 0) * effBcap;
-    var total = cap * perKw + battCost;
-
-    var unitsDay = cap * 4;
-    var unitsMonth = Math.round(unitsDay * 30);
-    var unitsYear = Math.round(unitsDay * 365);
-    var savings = unitsYear * RATE;
-
-    var rec = cap + " kW " + cfg + " system \u2014 " + panel + " panels, " + inv + ", " + mount;
-    if (battNeeded) { rec += ", " + batt + " battery (" + effBcap + " kWh)"; }
-    if (future === "Planned") { rec += ", future-expansion ready"; }
-
-    set("r-rec", rec);
-    set("r-gen", "~" + unitsMonth.toLocaleString("en-IN") + " units / month (" + unitsYear.toLocaleString("en-IN") + " units / year)");
-    set("r-batt", battNeeded ? (batt + " \u2014 " + effBcap + " kWh usable backup") : "Not applicable for on-grid systems");
-    set("r-save", "~" + inr(savings) + " per year");
-    set("r-cost", inr(total * 0.9) + " \u2013 " + inr(total * 1.1));
-  }
-  form.addEventListener("input", calc);
-  form.addEventListener("change", calc);
-  form.addEventListener("submit", function (e) { e.preventDefault(); calc(); });
-  calc();
-})();
-</script>
-""" + CONSULT_SECTION + OFFICES_SECTION).replace("__IMG__", IMG)
-
 SUPPORT_BODY = """
 <!-- ===================== HBX SOLAR \u2014 CUSTOMER SUPPORT ===================== -->
 <section class="hbx-pagehero" aria-label="Customer Support">
@@ -1322,9 +1204,9 @@ HOME_BODY = """
 </div>
 <div class="hbx-hero4__visual" aria-hidden="true">
 <picture>
-<source media="(max-width: 640px)" srcset="{img}hbx-hero-mobile.jpg">
-<source media="(max-width: 1279px)" srcset="{img}hbx-hero-tablet.jpg">
-<img class="hbx-hero4__photo" src="{img}hbx-hero-tablet.jpg" alt="" width="1400" height="824" loading="lazy" decoding="async">
+<source media="(max-width: 640px)" srcset="{img}hbx-hero-mobile.webp" type="image/webp">
+<source media="(max-width: 1279px)" srcset="{img}hbx-hero-tablet.webp" type="image/webp">
+<img class="hbx-hero4__photo" src="{img}hbx-hero-tablet.webp" alt="" width="1400" height="824" loading="lazy" decoding="async">
 </picture>
 </div>
 </div>
@@ -1359,7 +1241,6 @@ HOME_BODY = """
 <div class="hbx-product">
 <div class="hbx-product__visual">
 <img src="{img}HBX-titanium-mountX2.png" alt="HBX TitaniumMount X2 precision-engineered solar mounting structure" loading="lazy" decoding="async">
-<span class="hbx-product__badge">HBX TitaniumMount\u2122 X2</span>
 </div>
 <div class="hbx-product__copy">
 <p class="hbx-eyebrow">HBX Solar Engineering Platform</p>
@@ -1576,6 +1457,7 @@ TITLE_RE = re.compile(r"<title>.*?</title>", re.S)
 META_DESC_RE = re.compile(r'<meta name="description" content="[^"]*">')
 OG_TITLE_RE = re.compile(r'<meta property="og:title" content="[^"]*">')
 OG_DESC_RE = re.compile(r'<meta property="og:description" content="[^"]*">')
+OG_URL_RE = re.compile(r'<meta property="og:url" content="[^"]*">')
 TW_TITLE_RE = re.compile(r'<meta name="twitter:title" content="[^"]*">')
 TW_DESC_RE = re.compile(r'<meta name="twitter:description" content="[^"]*">')
 CANON_RE = re.compile(r'<link rel="canonical" href="[^"]*">')
@@ -1594,6 +1476,8 @@ def apply_home_seo(html):
     html = OG_DESC_RE.sub('<meta property="og:description" content="' + HOME_META_DESC + '">', html, count=1)
     html = TW_TITLE_RE.sub('<meta name="twitter:title" content="' + HOME_TITLE + '">', html, count=1)
     html = TW_DESC_RE.sub('<meta name="twitter:description" content="' + HOME_META_DESC + '">', html, count=1)
+    html = OG_URL_RE.sub('<meta property="og:url" content="' + HOME_CANONICAL + '">', html, count=1)
+    html = _ensure_og_image(html, DEFAULT_OG_IMAGE)
     html = CANON_RE.sub('<link rel="canonical" href="' + HOME_CANONICAL + '">', html, count=1)
     # Swap the legacy Rank Math graph for the brand-aligned @graph.
     html = RANKMATH_RE.sub(HOME_SCHEMA, html, count=1)
@@ -1601,6 +1485,270 @@ def apply_home_seo(html):
     html = BREADCRUMB_RE.sub("", html)
     return html
 
+
+# --- Site-wide page SEO normalisation --------------------------------------
+# Brand-led titles/descriptions + absolute canonical/Open Graph for inner
+# pages, plus a clean JSON-LD graph. Section key -> (title, description, path).
+SITE = "https://hbxsolar.in"
+DEFAULT_OG_IMAGE = (SITE + "/wp-content/uploads/2026/01/"
+                    "Modern%20Indian%20Home%20with%20Silver%20Solar%20Canopy-2.png")
+
+PAGE_SEO = {
+    "about": (
+        "About HBX Solar | Solar Energy & Engineering Company in India",
+        "Learn about HBX Solar, a professional solar energy and engineering company "
+        "delivering residential, commercial and industrial solar solutions across India.",
+        "/about/"),
+    "services": (
+        "Solar Solutions & Engineering Services | HBX Solar",
+        "Explore HBX Solar residential, commercial and industrial solar solutions, "
+        "including on-grid, hybrid, off-grid, battery storage and expert installation.",
+        "/services/"),
+    "contact": (
+        "Contact HBX Solar | Book a Free Solar Site Survey",
+        "Contact HBX Solar for a free consultation and site survey. Speak to our team "
+        "about residential, commercial and industrial solar solutions across India.",
+        "/contact/"),
+    "support": (
+        "Customer Support & Complaint | HBX Solar",
+        "Raise a service request or complaint with the HBX Solar support team and get "
+        "fast assistance for installation, maintenance and after-sales service.",
+        "/support/"),
+    "plant-calculator": (
+        "Solar Plant Calculator | Compare Solar Systems | HBX Solar",
+        "Compare HBX Solar systems, battery backup, warranties, energy benefits "
+        "and personalized installation options.",
+        "/plant-calculator/"),
+    "solar-panel-installation-in-varanasi": (
+        "Solar Panel Installation in Varanasi | HBX Solar",
+        "HBX Solar provides professional rooftop solar panel installation in Varanasi "
+        "for homes and businesses, with expert engineering and dependable after-sales support.",
+        "/solar-panel-installation-in-varanasi/"),
+    "join-hbx-solar": (
+        "Join HBX Solar | Careers & Solar Opportunities",
+        "Explore career opportunities with HBX Solar and join our solar sales, "
+        "engineering and business development teams with structured training and growth.",
+        "/join-hbx-solar/"),
+}
+
+OG_IMG_RE = re.compile(r'<meta property="og:image" content="[^"]*">')
+OG_IMG_S_RE = re.compile(r'<meta property="og:image:secure_url" content="[^"]*">')
+TW_IMG_RE = re.compile(r'<meta name="twitter:image" content="[^"]*">')
+OG_IMG_ALT_RE = re.compile(r'<meta property="og:image:alt" content="[^"]*">')
+MS_TILE_RE = re.compile(r'<meta name="msapplication-TileImage" content="[^"]*">')
+OEMBED_HOST_RE = re.compile(r'url=https%3A%2F%2Fkusaaasolar\.com')
+GTAG_DOMAIN_RE = re.compile(r'("domains":\[")kusaaasolar\.com(")')
+
+
+def _abs_asset(value):
+    """Return an absolute hbxsolar.in URL for a site-relative asset path."""
+    if value.startswith("http"):
+        return value
+    return SITE + "/" + value.lstrip("/")
+
+
+def _abs_meta(pattern, html, template):
+    def repl(m):
+        val = re.search(r'content="([^"]*)"', m.group(0)).group(1)
+        return template % _abs_asset(val)
+    return pattern.sub(repl, html)
+
+
+def _ensure_og_image(html, image_url):
+    """Add Open Graph / Twitter image tags when the page has none."""
+    if OG_IMG_RE.search(html):
+        return html
+    tags = ('<meta property="og:image" content="' + image_url + '">'
+            '<meta name="twitter:image" content="' + image_url + '">')
+    if OG_URL_RE.search(html):
+        return OG_URL_RE.sub(lambda m: m.group(0) + tags, html, count=1)
+    return html.replace("</title>", "</title>" + tags, 1)
+
+
+def page_schema_json(section):
+    """Brand-aligned JSON-LD graph for an inner page."""
+    import json
+    title, desc, path = PAGE_SEO[section]
+    url = SITE + path
+    graph = [
+        {"@type": ["Organization", "LocalBusiness"], "@id": SITE + "/#organization",
+         "name": "HBX Solar", "url": SITE + "/",
+         "logo": {"@type": "ImageObject", "@id": SITE + "/#logo", "url": HOME_LOGO,
+                  "contentUrl": HOME_LOGO, "caption": "HBX Solar"},
+         "email": "contact@hbxsolar.in", "telephone": "+91 86086 92978",
+         "sameAs": HOME_SOCIAL,
+         "areaServed": [{"@type": "Country", "name": "India"},
+                        {"@type": "State", "name": "Uttar Pradesh"}]},
+        {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
+         "name": "HBX Solar", "publisher": {"@id": SITE + "/#organization"},
+         "inLanguage": "en-IN"},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
+         "description": desc, "isPartOf": {"@id": SITE + "/#website"},
+         "inLanguage": "en-IN"},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+         "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+             {"@type": "ListItem", "position": 2, "name": title.split("|")[0].strip(),
+              "item": url}]},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph},
+                      ensure_ascii=False)
+
+
+def apply_page_seo(html, section):
+    """Normalise an inner page <head> with brand-led metadata and schema."""
+    title, desc, path = PAGE_SEO[section]
+    url = SITE + path
+    changed = 0
+
+    def sub(pattern, repl):
+        nonlocal changed
+        new, n = pattern.subn(repl, html, count=1)
+        changed += n
+        return new
+
+    html = sub(TITLE_RE, "<title>" + title + "</title>")
+    html = sub(META_DESC_RE, '<meta name="description" content="' + desc + '">')
+    html = sub(OG_TITLE_RE, '<meta property="og:title" content="' + title + '">')
+    html = sub(OG_DESC_RE, '<meta property="og:description" content="' + desc + '">')
+    html = sub(TW_TITLE_RE, '<meta name="twitter:title" content="' + title + '">')
+    html = sub(TW_DESC_RE, '<meta name="twitter:description" content="' + desc + '">')
+    ogurl_tag = '<meta property="og:url" content="' + url + '">'
+    if OG_URL_RE.search(html):
+        html = sub(OG_URL_RE, ogurl_tag)
+    else:
+        html = html.replace("</title>", "</title>" + ogurl_tag, 1)
+        changed += 1
+
+    canon = '<link rel="canonical" href="' + url + '">'
+    if CANON_RE.search(html):
+        html = sub(CANON_RE, canon)
+    else:
+        html = html.replace("</title>", "</title>\n" + canon, 1)
+        changed += 1
+
+    html = _abs_meta(OG_IMG_RE, html, '<meta property="og:image" content="%s">')
+    html = _abs_meta(OG_IMG_S_RE, html, '<meta property="og:image:secure_url" content="%s">')
+    html = _abs_meta(TW_IMG_RE, html, '<meta name="twitter:image" content="%s">')
+    html = sub(OG_IMG_ALT_RE, '<meta property="og:image:alt" content="HBX Solar solar energy solutions">')
+    html = _ensure_og_image(html, DEFAULT_OG_IMAGE)
+
+    schema_tag = ('<script type="application/ld+json" class="rank-math-schema">'
+                  + page_schema_json(section) + "</script>")
+    if RANKMATH_RE.search(html):
+        html = sub(RANKMATH_RE, schema_tag)
+    else:
+        html = html.replace("</head>", schema_tag + "</head>", 1)
+        changed += 1
+    html = BREADCRUMB_RE.sub("", html)
+    return html, changed
+
+
+def clean_legacy_domain(html):
+    """Point remaining brand metadata at hbxsolar.in. Asset/script srcs are
+    intentionally left untouched so third-party bundles keep loading."""
+    n = 0
+    html, k = MS_TILE_RE.subn('<meta name="msapplication-TileImage" content="'
+                              + HOME_LOGO + '">', html)
+    n += k
+    html, k = OEMBED_HOST_RE.subn('url=https%3A%2F%2Fhbxsolar.in', html)
+    n += k
+    html, k = GTAG_DOMAIN_RE.subn(r'\1hbxsolar.in\2', html)
+    n += k
+    return html, n
+
+
+# ---------------------------------------------------------------------------
+# Official brand display typography (Cinzel) — applied selectively, never as a
+# blanket heading/body font. Cinzel is used only for prominent HBX-branded
+# headings (.hbx-brand-heading), proprietary system names (.hbx-system-name)
+# and the brand portion of mixed headlines (.hbx-brand-highlight). Body copy,
+# navigation, buttons, forms, pricing and footer content keep their own fonts.
+# <script>/<style> bodies (incl. JSON-LD) are protected, so SEO metadata and
+# structured data are never altered. Idempotent — safe on every build.
+# ---------------------------------------------------------------------------
+BRAND_NAME = "HBX Solar"
+SYSTEM_NAMES = ("HBX TitaniumMount\u2122 X2",
+                "HBX Aegis 360\u2122",
+                "HBX FutureScale")
+BRAND_HEADINGS = ("HBX Solar App",)
+_HEADING_RE = re.compile(r"<h([1-6])\b([^>]*)>(.*?)</h\1>", re.S | re.I)
+_BRAND_SPAN_RE = re.compile(
+    r'<span class="hbx-brand-(?:highlight|heading|system-name)">(.*?)</span>', re.S)
+_PROTECT_RE = re.compile(
+    r"<!--.*?-->|<(script|style)\b[^>]*>.*?</\1\s*>", re.I | re.S)
+
+# Optimised font loading — Cinzel joins the single Google Fonts stylesheet
+# already used site-wide (one request, two weights, display=swap) instead of a
+# blocking @import. Idempotent.
+BRAND_FONTS_LINK_RE = re.compile(r'<link[^>]*id="hbx-brand-fonts-css"[^>]*>')
+CINZEL_FAMILY = "Cinzel:wght@600;700"
+GOOGLEAPIS_PRECONNECT = ('<link rel="preconnect" href="https://fonts.googleapis.com" '
+                         'crossorigin>')
+GSTATIC_PRECONNECT = '<link rel="preconnect" href="https://fonts.gstatic.com"'
+
+
+def _with_class(attrs, cls):
+    m = re.search(r'class="([^"]*)"', attrs)
+    if m:
+        if cls in m.group(1).split():
+            return attrs
+        return attrs[:m.end(1)] + " " + cls + attrs[m.end(1):]
+    return attrs + ' class="%s"' % cls
+
+
+def apply_brand_typography(html):
+    """Wrap/annotate only HBX-branded headings with the Cinzel classes."""
+    # Legacy cleanup: unwrap any earlier wordmark spans.
+    html = html.replace('<span class="hbx-brand-name">HBX Solar</span>', BRAND_NAME)
+
+    def _repl(m):
+        level, attrs, inner = m.group(1), m.group(2), m.group(3)
+        text = _BRAND_SPAN_RE.sub(lambda s: s.group(1), inner)
+        plain = text.strip()
+        if plain in SYSTEM_NAMES:
+            attrs = _with_class(attrs, "hbx-system-name")
+        elif plain in BRAND_HEADINGS:
+            attrs = _with_class(attrs, "hbx-brand-heading")
+        elif BRAND_NAME in text:
+            text = text.replace(
+                BRAND_NAME, '<span class="hbx-brand-highlight">HBX Solar</span>')
+        return "<h%s%s>%s</h%s>" % (level, attrs, text, level)
+
+    store = []
+
+    def _keep(m):
+        store.append(m.group(0))
+        return "\x00%d\x00" % (len(store) - 1)
+
+    html = _PROTECT_RE.sub(_keep, html)
+    html = _HEADING_RE.sub(_repl, html)
+    return re.sub(r"\x00(\d+)\x00", lambda m: store[int(m.group(1))], html)
+
+
+def ensure_brand_font(html):
+    """Add Cinzel to the shared Google Fonts request + preconnect (idempotent)."""
+    changed = 0
+    if ('href="https://fonts.googleapis.com"' not in html
+            and GSTATIC_PRECONNECT in html):
+        html = html.replace(GSTATIC_PRECONNECT,
+                            GOOGLEAPIS_PRECONNECT + "\n" + GSTATIC_PRECONNECT, 1)
+        changed += 1
+    m = BRAND_FONTS_LINK_RE.search(html)
+    if m and "Cinzel" not in m.group(0):
+        tag = m.group(0)
+        new = tag.replace("&amp;display=swap",
+                          "&amp;family=" + CINZEL_FAMILY + "&amp;display=swap")
+        if new == tag:
+            new = tag.replace("&display=swap",
+                              "&family=" + CINZEL_FAMILY + "&display=swap")
+        if new == tag:
+            new = re.sub(r'href="([^"]*)"',
+                         lambda mm: 'href="' + mm.group(1)
+                         + "&amp;family=" + CINZEL_FAMILY + '"', tag, count=1)
+        html = html.replace(tag, new, 1)
+        changed += 1
+    return html, changed
 
 targets = sorted(set(glob.glob(os.path.join(ROOT, "**", "*.htm*"), recursive=True)))
 targets = [t for t in targets if "node_modules" not in t]
@@ -1614,6 +1762,17 @@ for path in targets:
     rel = os.path.relpath(path, ROOT).replace("\\", "/")
     is_home = rel in ("index.html", "index.htm", "index-1.htm")
 
+    # Plant Calculator is hand-authored directly in plant-calculator/index.html —
+    # that file is the single source of truth. Its .htm twin is kept identical by
+    # mirroring the .html variant here, so the build never rewrites (and never
+    # loses) the bespoke V5.5 comparison design.
+    if rel == "plant-calculator/index.htm":
+        src = os.path.join(ROOT, "plant-calculator", "index.html")
+        if os.path.exists(src):
+            with open(src, "r", encoding="utf-8", errors="ignore") as sf:
+                html = sf.read()
+            notes.append("mirror")
+
     # Homepage body rebuild
     if is_home and '<div data-elementor-type="wp-page"' in html:
         html, n = replace_wp_body(html, HOME_BODY)
@@ -1621,6 +1780,20 @@ for path in targets:
             notes.append("body")
         html = apply_home_seo(html)
         notes.append("seo")
+
+    # Inner-page SEO normalisation: brand-led title/description, absolute
+    # canonical + Open Graph and a clean JSON-LD graph.
+    if not is_home:
+        section = rel.split("/")[0] if "/" in rel else ""
+        if section in PAGE_SEO:
+            html, n = apply_page_seo(html, section)
+            if n:
+                notes.append("seo")
+
+    # Keep brand metadata on the official domain (asset/script srcs untouched).
+    html, n = clean_legacy_domain(html)
+    if n:
+        notes.append("domain")
 
     # Inner page bodies — rendered through the same home-page section system so
     # About / Customer Support read exactly like the homepage.
@@ -1634,10 +1807,6 @@ for path in targets:
             notes.append("body")
     if rel in ("services/index.htm", "services/index.html"):
         html, n = replace_wp_body(html, SERVICES_BODY)
-        if n:
-            notes.append("body")
-    if rel in ("plant-calculator/index.htm", "plant-calculator/index.html"):
-        html, n = replace_wp_body(html, PLANT_CALC_BODY)
         if n:
             notes.append("body")
     if rel in ("contact/index.htm", "contact/index.html"):
@@ -1704,6 +1873,18 @@ for path in targets:
     html, n = VER_RE.subn('hbx-theme.css?v=' + THEME_VER, html)
     if n:
         notes.append("theme-css")
+
+    # Official brand display typography (Cinzel) — selective, heading-only.
+    html2 = apply_brand_typography(html)
+    if html2 != html:
+        html = html2
+        notes.append("brand-font")
+
+    # Optimised Cinzel font loading on the shared Google Fonts request.
+    html3, n = ensure_brand_font(html)
+    if n:
+        html = html3
+        notes.append("brand-fonts")
 
     if html != original:
         with open(path, "w", encoding="utf-8") as f:
