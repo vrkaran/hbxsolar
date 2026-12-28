@@ -775,7 +775,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="calculator" class="hbx-compare-v5" aria-label="HBX Solar plant comparison and backup calculator">
   <div class="sc-wrap">
     <div class="sc-intro">
-      <div><span class="hbx-brand-name sc-brand-identifier">HBX SOLAR</span><h2 data-t="title">Choose solar that works for your home.</h2><p data-t="intro">Explore the difference between essential backup, lithium storage and more advanced configurations — then personalize your plant.</p></div>
+      <div><span class="hbx-brand-name sc-brand-identifier">HBX SOLAR</span><h2 data-t="title">Choose solar that works for your home.</h2><p id="sc-main-intro" data-t="intro">Explore the difference between essential backup, lithium storage and more advanced configurations — then personalize your plant.</p></div>
       <div class="sc-language" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div>
     </div>
     <nav class="sc-step-nav" aria-label="Calculator steps">
@@ -837,12 +837,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="sc-summary" aria-live="polite">
       <div class="sc-summary-main"><span data-t="yourSolar">Your solar design</span><strong id="sc-design-summary">—</strong><small id="sc-panel-summary"></small></div>
       <div><span data-t="monthly">Estimated generation / month</span><strong id="sc-monthly">—</strong><small id="sc-gen-note"></small></div>
-      <div><span data-t="runningLoad">Simultaneous load</span><strong id="sc-running">—</strong><small id="sc-average"></small></div>
-      <div><span data-t="energyNeed">Outage energy needed</span><strong id="sc-demand">—</strong><small id="sc-demand-note"></small></div>
+      <div id="sc-summary-load"><span data-t="runningLoad">Simultaneous load</span><strong id="sc-running">—</strong><small id="sc-average"></small></div>
+      <div id="sc-summary-outage"><span data-t="energyNeed">Outage energy needed</span><strong id="sc-demand">—</strong><small id="sc-demand-note"></small></div>
     </div>
     <div id="sc-design-note" class="sc-notice" role="status"></div>
     <section class="sc-section sc-options-section" id="sc-options">
-      <div class="sc-section-head"><div><h3 data-t="options">Choose your HBX solar system</h3><p data-t="optionIntro">Choose a series by backup needs, maintenance and long-term ownership.</p></div></div>
+      <div class="sc-section-head"><div><h3 data-t="options">Choose your HBX solar system</h3><p id="sc-hybrid-intro" data-t="optionIntro">Choose a series by backup needs, maintenance and long-term ownership.</p><p id="sc-grid-intro" hidden data-t="gridIntro">Compare inverter brands, warranty and electricity savings. No battery backup.</p></div></div>
       <p id="sc-portfolio-status" class="sc-portfolio-status"></p><div id="sc-journey" class="sc-journey sc-series-grid"></div>
       <section id="sc-premium-credentials" class="sc-premium-credentials" aria-label="Premium inverter portfolio credentials" hidden></section>
 
@@ -858,11 +858,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="sc-catalogue-tools">
           <div class="sc-filterbar">
             <div><label for="sc-series" data-t="seriesFilter">HBX series</label><select id="sc-series"><option value="All" data-t="all">All series</option><option value="Moderate">Moderate Series</option><option value="Medium">Medium Series</option><option value="Premium">Premium Series</option></select></div>
-            <div><label for="sc-search" data-t="searchLabel">Find a plan, brand or battery</label><input id="sc-search" type="search" placeholder="Essential, Microtek, 5.12…"></div>
+            <div><label id="sc-search-label" for="sc-search" data-t="searchLabel">Find a plan, brand or battery</label><input id="sc-search" type="search" placeholder="Essential, Microtek, 5.12…"></div>
             <div><label for="sc-sort" data-t="order">Show first</label><select id="sc-sort"><option value="journey" data-t="journey">Series progression</option><option value="target" data-t="target">Closest to backup requirement</option><option value="backup" data-t="longest">Longest estimated backup</option></select></div>
           </div>
           <details class="sc-refine"><summary data-t="refinePlans">More filters</summary><div class="sc-field-grid">
-            <div><label for="sc-tier" data-t="technology">Technology</label><select id="sc-tier"><option value="All" data-t="all">Compare all</option><option value="Essential" data-t="tierBase">Essential / tubular</option><option value="Compact" data-t="tierCompact">Compact lithium</option><option value="Extended" data-t="tierExtended">Extended lithium</option><option value="Integrated" data-t="tierIntegrated">Integrated-brand lithium</option></select></div>
+            <div id="sc-tier-field"><label for="sc-tier" data-t="technology">Technology</label><select id="sc-tier"><option value="All" data-t="all">Compare all</option><option value="Essential" data-t="tierBase">Essential / tubular</option><option value="Compact" data-t="tierCompact">Compact lithium</option><option value="Extended" data-t="tierExtended">Extended lithium</option><option value="Integrated" data-t="tierIntegrated">Integrated-brand lithium</option></select></div>
             <div><label for="sc-brand" data-t="brand">Inverter brand</label><select id="sc-brand"><option value="All" data-t="all">Compare all</option></select></div>
           </div></details>
           <div class="sc-matchline"><strong id="sc-option-count" aria-live="polite"></strong><button type="button" id="sc-clear-filters" class="sc-text-button" data-t="clearFilters">Clear filters</button></div>
@@ -870,7 +870,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div id="sc-plan-selection" class="sc-plan-selection" hidden><div><strong id="sc-plan-selection-title"></strong><p id="sc-picked-summary"></p></div><a href="#sc-upgrades" class="sc-outline" data-t="continueSelection">Continue to customization →</a></div>
         <div id="sc-compare-tray" class="sc-compare-tray" hidden><div><strong id="sc-tray-title"></strong><div id="sc-tray-items" class="sc-tray-items"></div><p id="sc-tray-feedback" role="status"></p></div><button id="sc-tray-compare" class="sc-primary" type="button" data-t="compareSelected">Compare selected →</button></div>
         <div id="sc-candidates"></div>
-        <p class="sc-muted sc-card-note" data-t="fixedPlanNote">Fixed inverter and battery combinations. Backup is an estimate; exact model ratings, compatibility, warranty and cycle conditions require written confirmation.</p>
+        <p id="sc-fixed-plan-note" class="sc-muted sc-card-note" data-t="fixedPlanNote">Fixed inverter and battery combinations. Backup is an estimate; exact model ratings, compatibility, warranty and cycle conditions require written confirmation.</p>
       </section>
       <aside id="sc-custom-design" class="sc-custom-design" hidden><div><h4 data-t="customTitle">Need a tailored solar design?</h4><p id="sc-custom-detail"></p></div><button class="sc-primary" id="sc-custom-request" type="button" data-t="customRequest">Discuss my requirements →</button></aside>
       <div class="sc-selection-summary" id="sc-compare-panel" hidden>
@@ -902,10 +902,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </section>
 
     <section id="sc-benefits" class="sc-section sc-value-section">
-      <div class="sc-section-head"><div><h3 data-t="value">Think beyond today: long-term advantages</h3><p data-t="valueIntro">Solar generation reduces grid dependence; battery technology and system design influence backup, maintenance and future flexibility.</p></div></div>
+      <div class="sc-section-head"><div><h3 data-t="value">Think beyond today: long-term advantages</h3><p id="sc-value-intro" data-t="valueIntro">Solar generation reduces grid dependence; battery technology and system design influence backup, maintenance and future flexibility.</p></div></div>
       <div class="sc-value-grid">
         <article class="sc-value-card"><div class="sc-value-symbol">☀</div><h4 data-t="energyValue">Solar energy over time</h4><strong id="sc-lifetime-energy">—</strong><p id="sc-life-caption"></p><div class="sc-horizon" role="group" aria-label="Projection years"><button type="button" data-years="5">5 yr</button><button type="button" data-years="10" aria-pressed="true">10 yr</button><button type="button" data-years="25">25 yr</button></div></article>
-        <article class="sc-value-card"><div class="sc-value-symbol">↗</div><h4 data-t="backupValue">Battery upgrade benefit</h4><strong id="sc-extra-backup">—</strong><p id="sc-battery-value-note"></p><a href="#sc-options" class="sc-link" data-t="compareStorage">Compare storage options →</a></article>
+        <article id="sc-storage-value" class="sc-value-card"><div class="sc-value-symbol">↗</div><h4 data-t="backupValue">Battery upgrade benefit</h4><strong id="sc-extra-backup">—</strong><p id="sc-battery-value-note"></p><a href="#sc-options" class="sc-link" data-t="compareStorage">Compare storage options →</a></article>
         <article class="sc-value-card"><div class="sc-value-symbol">✓</div><h4 data-t="careValue">Daily ownership</h4><strong id="sc-ownership-title"></strong><p id="sc-ownership-note"></p></article>
       </div>
       <details class="sc-details"><summary data-t="assumptions">Generation and electricity-bill assumptions</summary><div class="sc-field-grid sc-four">
@@ -915,7 +915,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div><label for="sc-units" data-t="units">Household monthly units (optional)</label><input id="sc-units" type="number" min="0" step="1" placeholder="350"></div>
         <div><label for="sc-rate" data-t="rate">Your electricity tariff ₹/unit (optional)</label><input id="sc-rate" type="number" min="0" max="100" step=".1" placeholder="Example: 8; enter actual tariff"></div>
       </div><div id="sc-bill-result" class="sc-notice" hidden></div><p class="sc-muted" data-t="lifetimeNote">Illustrative gross energy and bill savings only. Actual solar irradiation, shade, grid permissions, tariff changes, degradation, battery replacement and service affect results. No investment payback or lifetime guarantee is implied.</p></details>
-      <div class="sc-learn-grid"><article><h4 data-t="learnVoltage">24 V vs 48 V</h4><p data-t="explainVoltage">At the same 3 kW power, ideal battery current is about 125 A at 24 V and 62.5 A at 48 V. Lower current can reduce cable losses; it does not create extra battery energy.</p></article><article><h4 data-t="learnStorage">What does 5.12 kWh mean?</h4><p data-t="explainStorage">At 51.2 V and 100 Ah, nominal storage is 5.12 kWh. With illustrative full charge, 10% reserve and 90% conversion, about 4.15 kWh AC is available. Backup depends on appliance demand.</p></article><article><h4 data-t="learnWarranty">Warranty and service</h4><p data-t="explainWarranty">Compare written inverter and battery warranties separately. Battery cycles, operating conditions and replacement terms determine long-term value; a warranty is not a lifespan promise.</p></article></div>
+      <div class="sc-learn-grid"><article id="sc-learn-voltage"><h4 data-t="learnVoltage">24 V vs 48 V</h4><p data-t="explainVoltage">At the same 3 kW power, ideal battery current is about 125 A at 24 V and 62.5 A at 48 V. Lower current can reduce cable losses; it does not create extra battery energy.</p></article><article id="sc-learn-storage"><h4 data-t="learnStorage">What does 5.12 kWh mean?</h4><p data-t="explainStorage">At 51.2 V and 100 Ah, nominal storage is 5.12 kWh. With illustrative full charge, 10% reserve and 90% conversion, about 4.15 kWh AC is available. Backup depends on appliance demand.</p></article><article><h4 data-t="learnWarranty">Warranty and service</h4><p id="sc-explain-warranty" data-t="explainWarranty">Compare written inverter and battery warranties separately. Battery cycles, operating conditions and replacement terms determine long-term value; a warranty is not a lifespan promise.</p></article></div>
     </section>
 
     <section class="sc-section sc-upgrades-section" id="sc-upgrades">
@@ -932,7 +932,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="sc-addon-grid">
         <label class="sc-addon"><input type="checkbox" id="sc-zam"><span><strong>HBX TitaniumMount™ X2</strong><small data-t="zamDesc">ZAM-coated mounting alternative for improved corrosion resistance. Final material, coating and site design confirmed during survey.</small><b data-t="zamBenefit">Long-term mounting durability</b><span class="sc-addon-offer" id="sc-zam-offer" hidden></span><span class="sc-addon-selling" id="sc-zam-price" hidden></span></span></label>
         <label class="sc-addon"><input type="checkbox" id="sc-safety"><span><strong>HBX Aegis 360</strong><small data-t="safetyDesc">Enhanced protection beyond mandatory earthing, isolation and other required safety measures. Exact protection design requires engineering.</small><b data-t="safetyBenefit">Enhanced equipment protection</b><span class="sc-addon-offer" id="sc-safety-offer" hidden></span><span class="sc-addon-selling" id="sc-safety-price" hidden></span></span></label>
-        <label class="sc-addon"><input type="checkbox" id="sc-expand"><span><strong>HBX FutureScale 5</strong><small data-t="expandDesc">Planning option for an eligible 3 kW Deye hybrid plant to accommodate a future 5 kW design. Requires inverter, electrical, structure and grid review.</small><b id="sc-expand-status"></b></span></label>
+        <label id="sc-expand-addon" class="sc-addon"><input type="checkbox" id="sc-expand"><span><strong>HBX FutureScale 5</strong><small data-t="expandDesc">Planning option for an eligible 3 kW Deye hybrid plant to accommodate a future 5 kW design. Requires inverter, electrical, structure and grid review.</small><b id="sc-expand-status"></b></span></label>
       </div>
       <div id="sc-active-offer" class="sc-active-offer" role="status" hidden></div>
       <div id="sc-addon-note" class="sc-notice" role="status"></div>
@@ -1165,7 +1165,7 @@ var XproWidgetAreaEditorParams = {"rest_api_url":"https://hbxsolar.in/wp-json/",
 
 
 <script id="hbx-plant-comparison-v5-js">
-const CATALOG={"revision":"HBX public portfolio v10 · 27-Dec-2026","inverters":[{"id":"I001","brand":"Deye","model":"SUN-3K-SG04LP1","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":24,"pvMax":3.9,"mppt":1,"backupKW":null,"warranty":"5 years standard · HBX reference","notes":"Exact suffix/nameplate and battery list required; 24 V code ambiguous."},{"id":"I002","brand":"Deye","model":"SUN-3K-SG04LP1","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":48,"pvMax":3.9,"mppt":1,"backupKW":null,"warranty":"5 years standard · HBX reference","notes":"Exact suffix/nameplate and battery list required; 24 V code ambiguous."},{"id":"I004","brand":"Deye","model":"SUN-5K-SG04LP1","type":"Hybrid","kw":5.0,"kva":null,"phase":1,"voltage":48,"pvMax":6.5,"mppt":2,"backupKW":null,"warranty":"5 years standard · HBX reference","notes":"Exact suffix/nameplate and battery list required; 24 V code ambiguous."},{"id":"I074","brand":"Solis","model":"S6-EH1P3K-L-PLUS","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":48,"pvMax":4.800000000000001,"mppt":2,"backupKW":null,"warranty":"8 years · HBX reference","notes":"40–60 V LV where listed; high voltage variants need matching stack."},{"id":"I075","brand":"Solis","model":"S6-EH1P5K-L-PLUS","type":"Hybrid","kw":5.0,"kva":null,"phase":1,"voltage":48,"pvMax":8.0,"mppt":2,"backupKW":null,"warranty":"8 years · HBX reference","notes":"40–60 V LV where listed; high voltage variants need matching stack."},{"id":"I131","brand":"Fujiyama","model":"I-FGE3048-HYBRID-SOLAR-PCU","type":"Hybrid","kw":null,"kva":3.0,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"3–5 years · confirm model terms","notes":"Rated kVA is not confirmed continuous kW."},{"id":"I132","brand":"Fujiyama","model":"I-FGE3024-HYBRID-SOLAR-PCU","type":"Hybrid","kw":null,"kva":3.0,"phase":1,"voltage":24,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"3–5 years · confirm model terms","notes":"Rated kVA is not confirmed continuous kW."},{"id":"I133","brand":"Fujiyama","model":"I-FGE5048-HYBRID-SOLAR-PCU","type":"Hybrid","kw":null,"kva":5.0,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"3–5 years · confirm model terms","notes":"Rated kVA is not confirmed continuous kW."},{"id":"I152","brand":"Microtek","model":"Hybrid 3 kW (exact SKU pending)","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"5 years supplier","notes":"Match exact datasheet to capacity quote."},{"id":"I153","brand":"Microtek","model":"Hybrid 5 kW (exact SKU pending)","type":"Hybrid","kw":5.0,"kva":null,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"5 years supplier","notes":"Match exact datasheet to capacity quote."},{"id":"I183","brand":"Sungrow","model":"MG5RL","type":"Hybrid","kw":5,"kva":null,"phase":1,"voltage":48,"pvMax":8.0,"mppt":2,"backupKW":5,"warranty":"5 years · HBX reference","notes":"40–60 V, 120 A, matched MBL050 candidate."}]};
+const CATALOG={"revision":"HBX public portfolio v13 · 28-Dec-2026","inverters":[{"id":"I001","brand":"Deye","model":"SUN-3K-SG04LP1","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":24,"pvMax":3.9,"mppt":1,"backupKW":null,"warranty":"5 years standard · HBX reference","notes":"Exact suffix/nameplate and battery list required; 24 V code ambiguous."},{"id":"I002","brand":"Deye","model":"SUN-3K-SG04LP1","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":48,"pvMax":3.9,"mppt":1,"backupKW":null,"warranty":"5 years standard · HBX reference","notes":"Exact suffix/nameplate and battery list required; 24 V code ambiguous."},{"id":"I004","brand":"Deye","model":"SUN-5K-SG04LP1","type":"Hybrid","kw":5.0,"kva":null,"phase":1,"voltage":48,"pvMax":6.5,"mppt":2,"backupKW":null,"warranty":"5 years standard · HBX reference","notes":"Exact suffix/nameplate and battery list required; 24 V code ambiguous."},{"id":"I074","brand":"Solis","model":"S6-EH1P3K-L-PLUS","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":48,"pvMax":4.800000000000001,"mppt":2,"backupKW":null,"warranty":"8 years · HBX reference","notes":"40–60 V LV where listed; high voltage variants need matching stack."},{"id":"I075","brand":"Solis","model":"S6-EH1P5K-L-PLUS","type":"Hybrid","kw":5.0,"kva":null,"phase":1,"voltage":48,"pvMax":8.0,"mppt":2,"backupKW":null,"warranty":"8 years · HBX reference","notes":"40–60 V LV where listed; high voltage variants need matching stack."},{"id":"I131","brand":"Fujiyama","model":"I-FGE3048-HYBRID-SOLAR-PCU","type":"Hybrid","kw":null,"kva":3.0,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"3–5 years · confirm model terms","notes":"Rated kVA is not confirmed continuous kW."},{"id":"I132","brand":"Fujiyama","model":"I-FGE3024-HYBRID-SOLAR-PCU","type":"Hybrid","kw":null,"kva":3.0,"phase":1,"voltage":24,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"3–5 years · confirm model terms","notes":"Rated kVA is not confirmed continuous kW."},{"id":"I133","brand":"Fujiyama","model":"I-FGE5048-HYBRID-SOLAR-PCU","type":"Hybrid","kw":null,"kva":5.0,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"3–5 years · confirm model terms","notes":"Rated kVA is not confirmed continuous kW."},{"id":"I152","brand":"Microtek","model":"Hybrid 3 kW (exact SKU pending)","type":"Hybrid","kw":3.0,"kva":null,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"5 years supplier","notes":"Match exact datasheet to capacity quote."},{"id":"I153","brand":"Microtek","model":"Hybrid 5 kW (exact SKU pending)","type":"Hybrid","kw":5.0,"kva":null,"phase":1,"voltage":48,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"5 years supplier","notes":"Match exact datasheet to capacity quote."},{"id":"I183","brand":"Sungrow","model":"MG5RL","type":"Hybrid","kw":5,"kva":null,"phase":1,"voltage":48,"pvMax":8.0,"mppt":2,"backupKW":5,"warranty":"5 years · HBX reference","notes":"40–60 V, 120 A, matched MBL050 candidate."},{"id":"I090","brand":"Oriana","model":"ORI-OG7-EH1P5K02-NV-YD-L","type":"Hybrid","kw":5.0,"kva":null,"phase":1,"voltage":48,"pvMax":8.0,"mppt":2,"backupKW":null,"warranty":"5 years standalone; bundle confirmation","notes":"40–60 V LV where listed; high voltage variants need matching stack."},{"id":"I026","brand":"Deye","model":"SUN-3-G03","type":"On-grid","kw":3.0,"kva":null,"phase":1,"voltage":null,"pvMax":3.9,"mppt":1,"backupKW":null,"warranty":"10 years · HBX reference","notes":""},{"id":"I031","brand":"Deye","model":"SUN-5-G03","type":"On-grid","kw":5.0,"kva":null,"phase":1,"voltage":null,"pvMax":6.2,"mppt":2,"backupKW":null,"warranty":"10 years · HBX reference","notes":""},{"id":"I053","brand":"Solis","model":"S6-GR1P3K-M","type":"On-grid","kw":3.0,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":1,"backupKW":null,"warranty":"8 years · HBX reference","notes":""},{"id":"I054","brand":"Solis","model":"S6-GR1P5K-S","type":"On-grid","kw":5.0,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":2,"backupKW":null,"warranty":"8 years · HBX reference","notes":""},{"id":"I104","brand":"Oriana","model":"ORI-3K-OG04P1-EU-CM1","type":"On-grid","kw":3.0,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"10 years supplier","notes":"Verify phase on ambiguous rows."},{"id":"I105","brand":"Oriana","model":"ORI-5K-OG05P1-EU-CM2","type":"On-grid","kw":5.0,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"10 years supplier","notes":"Verify phase on ambiguous rows."},{"id":"I125","brand":"Fujiyama","model":"I-FJ-GT-3.3-GXS1","type":"On-grid","kw":3.3,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"Confirm exact terms","notes":"Confirm exact continuous AC rating and model terms."},{"id":"I128","brand":"Fujiyama","model":"I-FJ-GT-5.3-GXS2","type":"On-grid","kw":5.0,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"Confirm exact terms","notes":"5 kW class; confirm exact AC rating for quoted 5.3 model."},{"id":"I137","brand":"Microtek","model":"GTI 3 kW (exact SKU pending)","type":"On-grid","kw":3.0,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"10 years supplier","notes":"Match exact datasheet to capacity quote."},{"id":"I138","brand":"Microtek","model":"GTI 5 kW (exact SKU pending)","type":"On-grid","kw":5.0,"kva":null,"phase":1,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"10 years supplier","notes":"Match exact datasheet to capacity quote."},{"id":"I185","brand":"Premier Energies","model":"3 kW exact SKU pending","type":"On-grid","kw":3,"kva":null,"phase":null,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"Confirm exact terms","notes":"Confirm exact single-phase model, PV input and warranty before installation."},{"id":"I186","brand":"Premier Energies","model":"5 kW exact SKU pending","type":"On-grid","kw":5,"kva":null,"phase":null,"voltage":null,"pvMax":null,"mppt":null,"backupKW":null,"warranty":"Confirm exact terms","notes":"Confirm exact single-phase model, PV input and warranty before installation."}]};
 
 (function(){
 'use strict';
@@ -1180,7 +1180,7 @@ Object.assign(hi,{warrantyPolicy:'Deye के अलग-अलग इन्व�
 Object.assign(hi,{seriesTag:'एक सोलर कंपनी। ऊर्जा के कई समाधान।',seriesSub:'अपनी तकनीक चुनें। अपना बैकअप चुनें। HBX Solar चुनें।',seriesFilter:'HBX सीरीज',otherSystems:'अन्य कॉम्बिनेशन',recommendNote:'तीन सीरीज से अपनी जरूरत और बैकअप के अनुसार विकल्प देखें। अंतिम डिजाइन के लिए साइट सर्वे जरूरी है।',cardWarrantyNote:'वारंटी HBX संदर्भ शर्तें हैं; मॉडल और पैकेज की शर्तों के लिए पूरी तुलना देखें।',batteryLab:'अपनी बैटरी का बैकअप समझें',batteryLabIntro:'रनिंग लोड बदलकर बैटरी की उपलब्ध ऊर्जा की तुलना करें। यह उदाहरण ऊपर के उपकरण-आधारित सिस्टम अनुमान से अलग है।',liveTitle:'लाइव बैटरी बैकअप कैलकुलेटर',runningLoadLabel:'रनिंग लोड',liveAssumptions:'केवल स्टोर की हुई ऊर्जा का अनुमान। लेड-एसिड 50% DoD, लिथियम 90% DoD, इन्वर्टर दक्षता 90% और पूरा शुरुआती चार्ज मानकर। सोलर उत्पादन शामिल नहीं है। बैटरी की स्थिति, BMS/करंट सीमा, डिस्चार्ज दर और इन्वर्टर आउटपुट वास्तविक बैकअप या लोड संचालन को प्रभावित करते हैं।',actualTitle:'बैटरी ऊर्जा की तुलना',actualSub:'नाममात्र बनाम अनुमानित उपयोगी DC ऊर्जा',usableLegend:'उपयोगी बैटरी ऊर्जा (DC)',remainingLegend:'बाकी नाममात्र क्षमता',energyAssumptions:'उपयोगी DC ऊर्जा में इन्वर्टर नुकसान शामिल नहीं है (लेड-एसिड 50%, लिथियम 90% डिस्चार्ज)। लाइव बैकअप में 10% रूपांतरण नुकसान भी घटाया गया है। यह उदाहरण है, वास्तविक मापा बैकअप या गारंटी नहीं।'});
 Object.assign(hi,{options:'अपना HBX सोलर सिस्टम चुनें',optionIntro:'सीरीज चुनें या सभी सिस्टम की तुलना करें।',premiumPortfolio:'वर्ल्ड प्रीमियम इन्वर्टर',premiumPortfolioNote:'उपलब्ध मॉडल देखने के लिए ब्रांड चुनें।',recommendTitle:'आपके लिए सुझाए गए विकल्प',recommendNote:'बैकअप, वारंटी और उपकरण की तुलना करें।',batteryLab:'बैटरी बैकअप की तुलना',batteryLabIntro:'HBX प्लान के बैकअप अनुमान के लिए लोड स्लाइडर बदलें। यह अलग बैटरी उदाहरण है।',timeScale:'समय स्केल',comparisonReport:'तुलना PDF डाउनलोड करें',saveSelection:'चुना सिस्टम PDF डाउनलोड करें',openPdf:'PDF खोलें / प्रिंट करें'});
 hi.rate=hi.tariff;
-Object.assign(hi,{optionIntro:'बैकअप, रखरखाव और लंबे समय के इस्तेमाल के हिसाब से अपनी सीरीज चुनें।',refinePlans:'अधिक फिल्टर',clearFilters:'फिल्टर हटाएं',compareSelected:'चुने सिस्टम तुलना करें →',continueSelection:'कस्टमाइज़ करें →',fixedPlanNote:'इन्वर्टर और बैटरी के तय कॉम्बिनेशन। बैकअप अनुमानित है; मॉडल रेटिंग, अनुकूलता, वारंटी और साइकल की लिखित पुष्टि जरूरी है।',customTitle:'आपकी जरूरत के अनुसार सोलर डिजाइन',customRequest:'अपनी जरूरत बताएं →',fullSpecs:'पूरी तकनीकी तुलना',searchLabel:'प्लान, ब्रांड या बैटरी खोजें',journey:'सीरीज के क्रम में',closeExplorer:'विकल्प बंद करें ↑',batteryLabIntro:'लोड बदलकर बैटरी विकल्पों का अनुमानित बैकअप देखें। यह चुने सिस्टम से अलग उदाहरण है।'});
+Object.assign(hi,{gridIntro:'इन्वर्टर, वारंटी और बिजली बचत की तुलना करें। बैटरी बैकअप नहीं।',optionIntro:'बैकअप, रखरखाव और लंबे समय के इस्तेमाल के हिसाब से अपनी सीरीज चुनें।',refinePlans:'अधिक फिल्टर',clearFilters:'फिल्टर हटाएं',compareSelected:'चुने सिस्टम तुलना करें →',continueSelection:'कस्टमाइज़ करें →',fixedPlanNote:'इन्वर्टर और बैटरी के तय कॉम्बिनेशन। बैकअप अनुमानित है; मॉडल रेटिंग, अनुकूलता, वारंटी और साइकल की लिखित पुष्टि जरूरी है।',customTitle:'आपकी जरूरत के अनुसार सोलर डिजाइन',customRequest:'अपनी जरूरत बताएं →',fullSpecs:'पूरी तकनीकी तुलना',searchLabel:'प्लान, ब्रांड या बैटरी खोजें',journey:'सीरीज के क्रम में',closeExplorer:'विकल्प बंद करें ↑',batteryLabIntro:'लोड बदलकर बैटरी विकल्पों का अनुमानित बैकअप देखें। यह चुने सिस्टम से अलग उदाहरण है।'});
 const t=k=>lang==='hi'?(hi[k]||en.get(k)||k):(en.get(k)||k);
 const defaults=[
 ['fan','Ceiling fan','पंखा',3,75,100,true,true],['light','LED light','LED लाइट',5,10,100,true,false],['wifi','Wi-Fi router','वाई-फाई',1,15,100,true,false],['tv','Television','टीवी',1,100,50,false,false],['fridge','Refrigerator','फ्रिज',1,150,50,true,true],['ac','Air conditioner','AC',0,1200,100,false,true],['pump','Water pump','पानी पंप',0,750,25,false,true]
@@ -1216,25 +1216,45 @@ R('sol','I074','Solis · 5 kWh class lithium (capacity to confirm)','Lithium',nu
 ];
 
 const five=[
+R('5fj-t','I133','Fujiyama · 4 × 12 V 200 Ah tubular','Tubular',9.6,'Fujiyama','3–5 years · verify SKU',null,'Essential','48 V series bank. Verify ventilation, charging profile and continuous output.'),
+R('5fj-48','I133','Fujiyama · 48 V 100 Ah lithium','Lithium',4.8,'Fujiyama',P,null,'Extended','Confirm BMS compatibility, allowable discharge power and precise model terms.'),
 R('5fj','I133','Fujiyama · 51.2 V 100 Ah lithium','Lithium',5.12,'Fujiyama',F,3500,'Integrated'),
 R('5mt','I153','Microtek · 51.2 V 100 Ah lithium','Lithium',5.12,'Microtek',M,3500,'Integrated'),
-R('5dyt','I004','Fujiyama · 4 × 12 V 200 Ah tubular','Tubular',9.6,'Fujiyama','3–5 years · verify SKU',null,'Essential'),
+R('5dy-mt','I004','Microtek · 51.2 V 100 Ah lithium','Lithium',5.12,'Microtek',M,3500,'Extended','Cross-brand BMS approval and battery discharge-power limit must be confirmed.'),
 R('5dyl','I004','Deye · 51.2 V 100 Ah lithium','Lithium',5.12,'Deye','5 years standard · HBX reference',6000,'Integrated'),
+R('5sol','I075','Solis · 5 kWh class lithium (exact capacity to confirm)','Lithium',null,'Solis','10 years · HBX reference',6000,'Integrated','5 kWh class price reference; actual storage and model must be confirmed before a runtime estimate.'),
 R('5sg','I183','Sungrow · MBL050 51.2 V 100 Ah lithium','Lithium',5.12,'Sungrow',F,6000,'Integrated'),
-R('5sol','I075','Solis · 5 kWh class lithium (capacity to confirm)','Lithium',null,'Solis','10 years · HBX reference',6000,'Integrated','Supplier quote uses kW label; battery energy and exact model require confirmation.')
+R('5ori','I090','Oriana · HOME 5 kWh lithium (6,000-cycle variant)','Lithium',5,'Oriana','Bundle terms only · confirm written warranty',6000,'Integrated','Model reference Home-5kWh-6K; verify pack voltage, 100 A reference discharge limit, compatibility and bundle warranty.')
 ];
 
+const grid3=[
+R('og3-fj','I125','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og3-pe','I185','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og3-mt','I137','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og3-ori','I104','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og3-dy','I026','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og3-sol','I053','No battery · Grid-connected','None',0,'—','—',null,'Grid')
+];
+const grid5=[
+R('og5-fj','I128','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og5-pe','I186','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og5-mt','I138','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og5-ori','I105','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og5-dy','I031','No battery · Grid-connected','None',0,'—','—',null,'Grid'),
+R('og5-sol','I054','No battery · Grid-connected','None',0,'—','—',null,'Grid')
+];
 const planNames={
+ 'og3-fj':'Grid Essential','og3-pe':'Grid Core','og3-mt':'Energia Grid','og3-ori':'Energia Grid Plus','og3-dy':'Premium Grid','og3-sol':'Grid Signature','og5-fj':'Grid Essential','og5-pe':'Grid Core','og5-mt':'Energia Grid','og5-ori':'Energia Grid Plus','og5-dy':'Premium Grid','og5-sol':'Grid Signature',
  'fj-t':'Essential','fj-tplus':'Essential Plus','fj-24l':'Lithium Core','fj-48l':'Lithium Advanced','fj-51l':'Lithium Advanced Pro',
  'mt-l':'Energia Lithium Pro',
  'dy-t':'Premium Essential','dy-24l':'Premium Lithium','dy-mt51':'Premium Plus','dy-l':'Premium Signature','sol':'Signature Ultra',
- '5fj':'Lithium Advanced Pro','5mt':'Energia Lithium Pro','5dyt':'Premium Essential','5dyl':'Premium Signature','5sg':'Sungrow Integrated','5sol':'Signature Ultra'
+ '5fj-t':'Essential Plus','5fj-48':'Lithium Advanced','5fj':'Lithium Advanced Pro','5mt':'Energia Lithium Pro','5dy-mt':'Premium Plus','5dyl':'Premium Signature','5sol':'Signature Ultra','5sg':'Signature Elite','5ori':'Oriana Premium'
 };
 function series(p){
- if(p.type==='None')return 'Other';
+ if(p.type==='None')return ['Fujiyama','Premier Energies'].includes(p.brand)?'Moderate':['Microtek','Oriana'].includes(p.brand)?'Medium':worldPremium.has(p.brand)?'Premium':'Other';
  if(p.brand==='Fujiyama')return 'Moderate';
  if(p.brand==='Microtek')return 'Medium';
- if(['Deye','Solis','Sungrow'].includes(p.brand))return 'Premium';
+ if(['Deye','Solis','Sungrow','Oriana'].includes(p.brand))return 'Premium';
  return 'Other';
 }
 const seriesLabel=p=>series(p)==='Other'?tr('Other configuration','अन्य कॉम्बिनेशन'):series(p)+' Series';
@@ -1271,6 +1291,16 @@ function configSummary(c){
 }
 function configRef(p,s){return '<span class="sc-config-ref" title="'+esc(tr('Technical configuration reference; selected upgrades change the code.','तकनीकी कॉम्बिनेशन कोड; अपग्रेड से कोड बदलता है।'))+'">'+esc(configCode(p,s))+'</span>'}
 function planPosition(p){
+ if(p.type==='None'){
+  const gridCopy={
+    Fujiyama:['Accessible grid-connected solar for daytime electricity savings.','दिन में बिजली बचत के लिए किफायती ऑन-ग्रिड विकल्प।'],
+    'Premier Energies':['Alternative value-focused inverter; confirm exact model and written warranty.','किफायती वैकल्पिक इन्वर्टर; मॉडल और लिखित वारंटी जांचें।'],
+    Microtek:['Balanced grid solar with a 10-year inverter warranty reference.','संतुलित ऑन-ग्रिड सोलर और 10 वर्ष इन्वर्टर वारंटी संदर्भ।'],
+    Oriana:['Alternative 10-year inverter warranty reference; verify exact model and service coverage.','10 वर्ष वारंटी का विकल्प; मॉडल और सर्विस की जांच करें।'],
+    Deye:['World Premium inverter option with 10-year warranty reference.','वर्ल्ड प्रीमियम इन्वर्टर और 10 वर्ष वारंटी संदर्भ।'],
+    Solis:['World Premium inverter option; 8-year warranty reference and model-specific MPPT design.','वर्ल्ड प्रीमियम इन्वर्टर; 8 वर्ष वारंटी और मॉडल के अनुसार MPPT डिजाइन।']
+  };return tr(...(gridCopy[p.brand]||['Grid-connected solar','ऑन-ग्रिड सोलर']));
+ }
  const text={
  'fj-t':['Entry-level essential backup with a familiar tubular battery.','ट्यूबलर बैटरी के साथ जरूरी शुरुआती बैकअप।'],
  'fj-tplus':['Higher-capacity 200 Ah Fujiyama tubular bank for more stored energy.','अधिक स्टोरेज के लिए 200 Ah Fujiyama ट्यूबलर बैंक।'],
@@ -1283,7 +1313,14 @@ function planPosition(p){
  'dy-mt51':['48 V Deye hybrid with 5.12 kWh Microtek storage; compatibility review required.','48 V Deye हाइब्रिड और 5.12 kWh Microtek; अनुकूलता जांच जरूरी।'],
  'dy-l':['Matched Deye hybrid and lithium battery; eligible 10-year warranty package on both.','Deye हाइब्रिड और Deye लिथियम; पात्र पैकेज में दोनों पर 10 वर्ष वारंटी।'],
  'sol':['World Premium Solis inverter with Solis lithium; exact battery energy and compatibility to confirm.','वर्ल्ड प्रीमियम Solis इन्वर्टर और Solis लिथियम; ऊर्जा व अनुकूलता जांचें।'],
- '5dyt':['World Premium 5 kW Deye hybrid with a lead-acid bank to be sized at survey.','वर्ल्ड प्रीमियम 5 kW Deye हाइब्रिड; सर्वे में लेड-एसिड बैंक का आकार तय होगा।'],
+ '5fj-t':['Affordable 5 kVA-class hybrid with a 48 V tubular battery bank; regular water-level care and output verification required.','किफायती 5 kVA श्रेणी का हाइब्रिड और 48 V ट्यूबलर बैटरी बैंक; नियमित देखभाल और आउटपुट जांच जरूरी।'],
+ '5fj-48':['A lower-maintenance 4.80 kWh lithium option; compare usable energy and verified output against tubular storage.','4.80 kWh कम रखरखाव वाला लिथियम विकल्प; ट्यूबलर के मुकाबले उपयोगी ऊर्जा और आउटपुट जांचें।'],
+ '5fj':['5.12 kWh lithium storage with Fujiyama 5 kVA-class inverter; confirm continuous kW rating.','Fujiyama 5 kVA श्रेणी के साथ 5.12 kWh लिथियम; लगातार kW आउटपुट जांचें।'],
+ '5mt':['Same-brand Microtek 5 kW inverter and 5.12 kWh battery, with 5-year warranty reference on both.','Microtek 5 kW इन्वर्टर और 5.12 kWh बैटरी; दोनों पर 5 वर्ष वारंटी संदर्भ।'],
+ '5dy-mt':['World Premium Deye 5 kW inverter with Microtek 5.12 kWh lithium; approved BMS and current limits required.','Deye 5 kW वर्ल्ड प्रीमियम इन्वर्टर और Microtek 5.12 kWh लिथियम; BMS व करंट सीमा जांचें।'],
+ '5sol':['Solis 5 kW inverter with 5 kWh-class storage; 8-year inverter and 10-year battery warranty references. Confirm storage model.','Solis 5 kW + 5 kWh श्रेणी; 8 वर्ष इन्वर्टर और 10 वर्ष बैटरी वारंटी संदर्भ। मॉडल जांचें।'],
+ '5sg':['Matched Sungrow 5 kW inverter and 5.12 kWh storage; model-level battery discharge and warranty terms to confirm.','Sungrow 5 kW और 5.12 kWh स्टोरेज; मॉडल की डिस्चार्ज क्षमता व वारंटी जांचें।'],
+ '5ori':['Oriana 5 kW hybrid and HOME 5 kWh lithium; 6,000-cycle model reference, bundle warranty to confirm.','Oriana 5 kW हाइब्रिड और HOME 5 kWh लिथियम; 6,000 साइकल मॉडल संदर्भ, पैकेज वारंटी जांचें।'],
  '5dyl':['Matched 5 kW Deye hybrid and lithium battery; eligible 10-year warranty package on both.','5 kW Deye हाइब्रिड और Deye लिथियम; पात्र पैकेज में दोनों पर 10 वर्ष वारंटी।']
  };
  return text[p.id]?tr(...text[p.id]):benefit(p);
@@ -1295,6 +1332,7 @@ const compactWarranty=w=>{
 const worldPremium=new Set(['Deye','Sungrow','Solis']);
 function applyWarranty(p,s){
  let iw=p.iw||P,bw=p.bw||P;
+ if(p.type==='None')return {...p,iw,bw:'—',premium:worldPremium.has(p.brand),matchedDeye:false};
  if(p.brand==='Deye')iw='5 years standard · HBX reference';
  if(p.brand==='Sungrow')iw='5 years · HBX reference';
  if(p.brand==='Fujiyama')iw='3–5 years · confirm model terms';
@@ -1323,16 +1361,20 @@ const PUBLIC_SELLING_RATES=Object.freeze({
  'dy-24l':  {standard:299999,aegis:15000,titanium:15000,withAegis:314999,withTitanium:314999,withBoth:329999},
  'dy-mt51': {standard:329999,aegis:20000,titanium:20000,withAegis:349999,withTitanium:349999,withBoth:369999},
  'dy-l':    {standard:369999,aegis:10000,titanium:10000,withAegis:379999,withTitanium:379999,withBoth:389999},
- 'sol':     {standard:390000,aegis:20000,titanium:20000,withAegis:410000,withTitanium:410000,withBoth:430000}
+ 'sol':     {standard:390000,aegis:20000,titanium:20000,withAegis:410000,withTitanium:410000,withBoth:430000},
+ '5fj-t':{standard:329999},'5fj-48':{standard:339999},'5fj':{standard:349999},
+ '5mt':{standard:369999},'5dy-mt':{standard:389999},'5dyl':{standard:399999},
+ '5sol':{standard:409999},'5sg':{standard:419999},'5ori':{standard:439999},
+ 'og3-fj':{standard:164999},'og3-pe':{standard:169999},'og3-mt':{standard:174999},'og3-ori':{standard:179999},'og3-dy':{standard:184999},'og3-sol':{standard:199999},'og5-fj':{standard:249999},'og5-pe':{standard:254999},'og5-mt':{standard:259999},'og5-ori':{standard:264999},'og5-dy':{standard:269999},'og5-sol':{standard:284999}
 });
 const money=n=>n==null?tr('Price on request','मूल्य कोटेशन पर'):'₹'+n.toLocaleString('en-IN');
-const standardRate=(p,s)=>p&&s.cfg==='Hybrid'&&s.cap===3&&s.inv===3&&s.phase===1?PUBLIC_SELLING_RATES[p.id]||null:null;
-function pricedScope(s){return s.property==='Residential'&&s.pvt===3&&s.design===3&&Math.abs(s.structure-3.15)<.00001&&s.w===630&&s.pv.dcr===5&&s.pv.ndcr===0&&s.mount==='RCC Rooftop'&&s.panelcat==='Standard'&&['Any','Adani'].includes(s.panelbrand);}
+const standardRate=(p,s)=>p&&references(s).some(x=>x.id===p.id)?PUBLIC_SELLING_RATES[p.id]||null:null;
+function pricedScope(s){const is3=s.cap===3,is5=s.cap===5;return (is3||is5)&&s.property==='Residential'&&s.pvt===s.cap&&s.design===s.cap&&Math.abs(s.structure-(is3?3.15:5.04))<.00001&&s.w===630&&s.pv.dcr===(s.cfg==='On-grid'&&is5?8:5)&&s.pv.ndcr===(s.cfg==='Hybrid'&&is5?3:0)&&s.mount==='RCC Rooftop'&&s.panelcat==='Standard'&&['Any','Adani'].includes(s.panelbrand);}
 function sellingSelection(p,s,opt=optionsFor(p,s)){
  const rate=standardRate(p,s),a=opt.addons.some(x=>x.code==='A'),z=opt.addons.some(x=>x.code==='Z');
  if(!rate)return {standard:null,selectedAddons:opt.addons.map(x=>({name:x.name,price:null})),total:null,scope:'Quotation required'};
- const total=pricedScope(s)&&opt.material==='Standard'&&!opt.addons.some(x=>x.code==='F')?rate[a&&z?'withBoth':a?'withAegis':z?'withTitanium':'standard']:null;
- return {standard:rate.standard,selectedAddons:opt.addons.map(x=>({name:x.name,price:x.code==='A'?rate.aegis:x.code==='Z'?rate.titanium:null})),total,scope:total==null?'Custom configuration - quotation required':'Published 3 kW standard scope; before subsidy'};
+ const total=pricedScope(s)&&opt.material==='Standard'&&!opt.addons.some(x=>x.code==='F')?(rate[a&&z?'withBoth':a?'withAegis':z?'withTitanium':'standard']??null):null;
+ return {standard:rate.standard,selectedAddons:opt.addons.map(x=>({name:x.name,price:x.code==='A'?(rate.aegis??null):x.code==='Z'?(rate.titanium??null):null})),total,scope:total==null?'Custom configuration - quotation required':'Published '+s.cap+' kW standard scope; before subsidy'};
 }
 function priceCard(p,s){
  const r=standardRate(p,s);
@@ -1346,7 +1388,7 @@ function renderSelling(p,s){
  out.hidden=!p;if(!p){out.innerHTML='';return}
  const q=sellingSelection(p,s),rows=[[tr('Standard plan','स्टैंडर्ड प्लान'),money(q.standard)],...q.selectedAddons.map(x=>[x.name,money(x.price)])];
  if(pack()!=='Standard')rows.push([pack()+' '+tr('installation package','इंस्टॉलेशन पैकेज'),tr('Price on request','मूल्य कोटेशन पर')]);
- out.innerHTML='<div class="sc-selling-lines"><h4>'+esc(tr('Your selected package','आपका चुना पैकेज'))+'</h4>'+rows.map(([l,v])=>'<div><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div><div class="sc-selling-total"><span>'+esc(tr('Final selling price','अंतिम बिक्री मूल्य'))+'</span><strong>'+esc(money(q.total))+'</strong><small>'+esc(q.total==null?tr('Final quotation required for this configuration.','इस कॉम्बिनेशन का अंतिम कोटेशन आवश्यक है।'):tr('Before subsidy · standard system scope','सब्सिडी से पहले · स्टैंडर्ड सिस्टम'))+'</small></div><p>'+esc(tr('Published standard rates apply to the specified 3 kW residential DCR configuration. Site-specific scope and written quotation must be confirmed.','प्रकाशित स्टैंडर्ड मूल्य निर्धारित 3 kW घरेलू DCR कॉम्बिनेशन के लिए हैं। साइट अनुसार कार्य और लिखित कोटेशन की पुष्टि जरूरी है।'))+'</p>';
+ out.innerHTML='<div class="sc-selling-lines"><h4>'+esc(tr('Your selected package','आपका चुना पैकेज'))+'</h4>'+rows.map(([l,v])=>'<div><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div><div class="sc-selling-total"><span>'+esc(tr('Final selling price','अंतिम बिक्री मूल्य'))+'</span><strong>'+esc(money(q.total))+'</strong><small>'+esc(q.total==null?tr('Final quotation required for this configuration.','इस कॉम्बिनेशन का अंतिम कोटेशन आवश्यक है।'):tr('Before subsidy · standard system scope','सब्सिडी से पहले · स्टैंडर्ड सिस्टम'))+'</small></div><p>'+esc((s.cfg==='On-grid'?tr('Standard residential single-phase on-grid rates: '+s.pv.total+' modules planned. Standard pricing requires '+(s.cap===3?'5':'8')+' × 630 Wp DCR modules; optional enhancements and non-standard scope are quoted after survey. No battery or outage backup.','स्टैंडर्ड घरेलू सिंगल-फेज ऑन-ग्रिड में '+(s.cap===3?'5':'8')+' × 630 Wp DCR पैनल। अपग्रेड और अलग साइट कार्य का कोटेशन सर्वे के बाद। बैटरी या कटौती बैकअप नहीं।'):s.cap===5?tr('Published 5 kW rates apply to a standard residential 5.04 kWp array (5 DCR + 3 Non-DCR modules). Optional enhancement prices and final site scope require a written quotation; subsidy eligibility must be verified.','5 kW के प्रकाशित मूल्य स्टैंडर्ड घरेलू 5.04 kWp (5 DCR + 3 Non-DCR पैनल) के लिए हैं। वैकल्पिक अपग्रेड, साइट का कार्य और सब्सिडी पात्रता लिखित कोटेशन में जांचें।'):tr('Published standard rates apply to the specified 3 kW residential DCR configuration. Site-specific scope and written quotation must be confirmed.','प्रकाशित स्टैंडर्ड मूल्य निर्धारित 3 kW घरेलू DCR कॉम्बिनेशन के लिए हैं। साइट अनुसार कार्य और लिखित कोटेशन की पुष्टि जरूरी है।')))+'</p>';
 }
 function priceSummary(q){return ['Standard plan selling price: '+money(q.standard),...q.selectedAddons.map(x=>x.name+': '+money(x.price)),'Final selling price: '+money(q.total),q.scope].join('\n')}
 
@@ -1359,7 +1401,7 @@ function isCompactMicrotek(p){return p.type==='Lithium'&&p.batteryBrand==='Micro
 function offerText(p,s){const n=offerRate(p,s);return n?n+'% '+tr('off each Aegis 360 & TitaniumMount X2','की छूट प्रत्येक Aegis 360 और TitaniumMount X2 पर'):tr('Standard add-on terms','सामान्य ऐड-ऑन शर्तें')}
 function offerBadge(p,s){const n=offerRate(p,s);return n?'<div class="sc-offer-chip"><strong>'+n+'% OFF</strong><span>'+esc(tr('Each Aegis 360 & TitaniumMount X2','प्रत्येक Aegis 360 और TitaniumMount X2 पर'))+'</span></div>':''}
 
-function references(s){return s.cfg==='Hybrid'&&s.property!=='Motor'&&s.phase===1&&s.cap===s.inv&&['Auto','Hybrid'].includes(s.invcate)?(s.cap===3?three:s.cap===5?five:[]):[]}
+function references(s){if(s.property==='Motor'||s.phase!==1||s.cap!==s.inv)return [];if(s.cfg==='On-grid'&&['Auto','String'].includes(s.invcate))return s.cap===3?grid3:s.cap===5?grid5:[];return s.cfg==='Hybrid'&&['Auto','Hybrid'].includes(s.invcate)?(s.cap===3?three:s.cap===5?five:[]):[]}
 function read(){
  const bounds={cap:[1,1000],pv:[.1,2000],inverter:[.1,1000],design:[.1,1000],structure:[.1,2000],wp:[100,1000],hours:[.25,72],soc:[0,100],reserve:[0,100],eff:[1,100],derate:[1,100],overhead:[0,100000],minstorage:[0,10000],yield:[0,8],degrade:[0,5],use:[0,100]};
  for(const [k,[a,b]] of Object.entries(bounds)){if(V('sc-'+k)===''||!Number.isFinite(N('sc-'+k))||N('sc-'+k)<a||N('sc-'+k)>b)throw Error(tr('Check the numeric values and allowed ranges.','संख्यात्मक मान और सीमा जांचें।'))}
@@ -1369,9 +1411,10 @@ function read(){
  s.pv=pvLayout(s.pvt,s.w,s.cfg,s.dcr);s.load=loadStats(apps,s.mode,s.extra);return s;
 }
 function fits(p,s){return s.cfg==='On-grid'||(s.batt==='Any'||p.type===s.batt)&&(s.voltage===0||p.voltageClass===s.voltage)&&(!s.minstorage||p.kwh!=null&&p.kwh>=s.minstorage)}
-function fitsBrowse(p){return (V('sc-brand')==='All'||p.brand===V('sc-brand'))&&(V('sc-tier')==='All'||p.tier===V('sc-tier'))&&(V('sc-series')==='All'||series(p)===V('sc-series'))}
+function fitsBrowse(p){return (V('sc-brand')==='All'||p.brand===V('sc-brand'))&&(p.type==='None'||V('sc-tier')==='All'||p.tier===V('sc-tier'))&&(V('sc-series')==='All'||series(p)===V('sc-series'))}
 function warnings(p,s){
  let a=[];
+ if(p.type==='None'&&p.phase==null)a.push(tr('Single-phase model selection must be confirmed.','सिंगल-फेज मॉडल की पुष्टि जरूरी।'));
  if(p.kw==null&&p.kva!=null)a.push(tr('Continuous kW output not confirmed (kVA rating).','kVA रेटिंग; लगातार kW आउटपुट की पुष्टि बाकी।'));
  if(p.pvMax!=null&&s.pv.wp/1000>p.pvMax+1e-8)a.push(tr('Array exceeds stated PV input. Redesign required.','PV इनपुट सीमा से अधिक; नया डिजाइन जरूरी।'));
  if(s.cfg!=='On-grid'){
@@ -1382,6 +1425,7 @@ function warnings(p,s){
  if(isCompactMicrotek(p)&&s.load.sim>1500)a.push(tr('2.56 kWh Microtek: above the conservative 1.5 kW battery-only planning load; confirm BMS, voltage and discharge limits.','2.56 kWh Microtek: 1.5 kW बैटरी-केवल प्लानिंग लोड से अधिक; BMS और करंट सीमा जांचें।'));
  if(p.alternateBattery)a.push(tr('Alternative only: HBX prefers Microtek for 2.56 kWh lithium.','वैकल्पिक: HBX 2.56 kWh लिथियम में Microtek को प्राथमिकता देता है।'));
  if(p.batteryBrand!==p.brand&&p.type==='Lithium')a.push(tr('Cross-brand battery: approved BMS required.','अलग ब्रांड बैटरी: स्वीकृत BMS जरूरी।'));
+ if(s.cap===5&&p.type==='Lithium')a.push(tr('5 kW inverter rating is not a guarantee of 5 kW battery-only output. Verify BMS and continuous discharge limits.','5 kW इन्वर्टर का मतलब 5 kW बैटरी आउटपुट की गारंटी नहीं। BMS और लगातार डिस्चार्ज सीमा जांचें।'));
  }
  return a;
 }
@@ -1395,11 +1439,29 @@ function benefit(p){
 }
 function rating(p){return p.kw!=null?fmt(p.kw)+' kW':p.kva!=null?fmt(p.kva)+' kVA':tr('Verify rating','रेटिंग जांचें')}
 function name(p){return p.brand+' · '+rating(p)+(p.voltageClass?' · '+p.voltageClass+' V':'')}
-function specs(p,s){const rt=backup(p,s);return [[tr('Standard plan selling price','स्टैंडर्ड प्लान मूल्य'),money(standardRate(p,s)?.standard)],[tr('Inverter rating','इन्वर्टर रेटिंग'),rating(p)],[tr('Battery configuration','बैटरी कॉम्बिनेशन'),p.battery],[tr('Nominal storage','नाममात्र स्टोरेज'),kwh(p.kwh)],[tr('Estimated usable AC','अनुमानित उपयोगी AC'),kwh(acEnergy(p,s))],[tr('Outage backup','कटौती बैकअप'),p.type==='None'?tr('None','नहीं'):dur(rt)],[tr('Voltage class','वोल्टेज'),p.voltageClass?p.voltageClass+' V':'—'],[tr('Inverter warranty','इन्वर्टर वारंटी'),warrantyText(p.iw)],[tr('Battery warranty','बैटरी वारंटी'),warrantyText(p.bw)],[tr('Cycle reference','साइकल संदर्भ'),p.cycles?cycleText(p)+' · '+cycleNote(p):tr('Not confirmed','पुष्टि बाकी')],[tr('Engineering offer','इंजीनियरिंग ऑफर'),offerText(p,s)],[tr('Customer positioning','ग्राहक के लिए विकल्प'),planPosition(p)],[tr('Maintenance / benefits','रखरखाव / फायदे'),benefit(p)],[tr('Stated PV input limit','दर्ज PV इनपुट सीमा'),p.pvMax==null?tr('To confirm','पुष्टि बाकी'):fmt(p.pvMax)+' kWp'],[tr('MPPT trackers','MPPT ट्रैकर'),p.mppt==null?tr('To confirm','पुष्टि बाकी'):String(p.mppt)],[tr('Ideal battery current at requested AC power','मांगी AC पावर पर आदर्श बैटरी करंट'),p.voltageClass&&p.type!=='None'?fmt(s.inv*1000/p.voltageClass)+' A · '+tr('before conversion losses','रूपांतरण नुकसान से पहले'):'—'],[tr('HBX brand portfolio','HBX ब्रांड पोर्टफोलियो'),p.premium?tr('World Premium Inverter','वर्ल्ड प्रीमियम इन्वर्टर'):tr('HBX solar portfolio','HBX सोलर पोर्टफोलियो')],[tr('Model / checks','मॉडल / जांच'),p.model+' · '+confirm()+(warnings(p,s).length?' · '+warnings(p,s).join(' '):'')]]}
+function specs(p,s){if(p.type==='None')return [
+ [tr('Standard plan selling price','स्टैंडर्ड प्लान मूल्य'),money(standardRate(p,s)?.standard)],
+ [tr('Inverter rating','इन्वर्टर रेटिंग'),rating(p)],
+ [tr('Inverter model','इन्वर्टर मॉडल'),p.model],
+ [tr('Inverter warranty','इन्वर्टर वारंटी'),warrantyText(p.iw)],
+ [tr('MPPT trackers','MPPT ट्रैकर'),p.mppt==null?confirm():String(p.mppt)],
+ [tr('Stated PV input limit','दर्ज PV इनपुट सीमा'),p.pvMax==null?confirm():fmt(p.pvMax)+' kWp'],
+ [tr('Solar PV array','सोलर एरे'),s.pv.total+' × '+s.w+' Wp · '+fmt(s.pv.wp/1000)+' kWp'],
+ [tr('Estimated daily generation','अनुमानित दैनिक उत्पादन'),fmt(s.pv.wp/1000*s.yield)+' kWh'],
+ [tr('Grid outage','ग्रिड कटौती'),tr('No outage backup','कटौती में बैकअप नहीं')],
+ [tr('Customer benefit','ग्राहक के फायदे'),planPosition(p)],
+ [tr('Technical checks','तकनीकी जांच'),[p.notes,...warnings(p,s),confirm()].join(' ')]
+ ];const rt=backup(p,s);return [[tr('Standard plan selling price','स्टैंडर्ड प्लान मूल्य'),money(standardRate(p,s)?.standard)],[tr('Inverter rating','इन्वर्टर रेटिंग'),rating(p)],[tr('Battery configuration','बैटरी कॉम्बिनेशन'),p.battery],[tr('Nominal storage','नाममात्र स्टोरेज'),kwh(p.kwh)],[tr('Estimated usable AC','अनुमानित उपयोगी AC'),kwh(acEnergy(p,s))],[tr('Outage backup','कटौती बैकअप'),p.type==='None'?tr('None','नहीं'):dur(rt)],[tr('Voltage class','वोल्टेज'),p.voltageClass?p.voltageClass+' V':'—'],[tr('Inverter warranty','इन्वर्टर वारंटी'),warrantyText(p.iw)],[tr('Battery warranty','बैटरी वारंटी'),warrantyText(p.bw)],[tr('Cycle reference','साइकल संदर्भ'),p.cycles?cycleText(p)+' · '+cycleNote(p):tr('Not confirmed','पुष्टि बाकी')],[tr('Engineering offer','इंजीनियरिंग ऑफर'),offerText(p,s)],[tr('Customer positioning','ग्राहक के लिए विकल्प'),planPosition(p)],[tr('Maintenance / benefits','रखरखाव / फायदे'),benefit(p)],[tr('Stated PV input limit','दर्ज PV इनपुट सीमा'),p.pvMax==null?tr('To confirm','पुष्टि बाकी'):fmt(p.pvMax)+' kWp'],[tr('MPPT trackers','MPPT ट्रैकर'),p.mppt==null?tr('To confirm','पुष्टि बाकी'):String(p.mppt)],[tr('Ideal battery current at requested AC power','मांगी AC पावर पर आदर्श बैटरी करंट'),p.voltageClass&&p.type!=='None'?fmt(s.inv*1000/p.voltageClass)+' A · '+tr('before conversion losses','रूपांतरण नुकसान से पहले'):'—'],[tr('HBX brand portfolio','HBX ब्रांड पोर्टफोलियो'),p.premium?tr('World Premium Inverter','वर्ल्ड प्रीमियम इन्वर्टर'):tr('HBX solar portfolio','HBX सोलर पोर्टफोलियो')],[tr('Model / checks','मॉडल / जांच'),p.model+' · '+confirm()+(warnings(p,s).length?' · '+warnings(p,s).join(' '):'')]]}
 function buttons(p){return '<div class="sc-card-actions"><button type="button" class="sc-primary" data-pick="'+esc(p.id)+'">'+(chosen===p.id?tr('Selected ✓','चुना ✓'):tr('Choose system','सिस्टम चुनें'))+'</button><button type="button" class="sc-outline" aria-pressed="'+compared.includes(p.id)+'" data-compare="'+esc(p.id)+'">'+(compared.includes(p.id)?tr('Compared ✓','तुलना ✓'):tr('+ Compare','+ तुलना'))+'</button></div>'}
+function gridCard(p,s,starter){
+ const fit=planningFit(p,s),picked=chosen===p.id,inCompare=compared.includes(p.id),group=series(p);
+ const g=energyProjection(s);
+ return '<article class="sc-fixed-card sc-fixed-'+group.toLowerCase()+(picked?' sc-fixed-selected':'')+'" data-plan-id="'+esc(p.id)+'"><div class="sc-fixed-head"><div class="sc-card-labels">'+(p.premium?'<span class="sc-world-label">World Premium</span>':'')+(starter?'<span class="sc-start-chip">'+esc(tr('Suggested starting point','सुझाया शुरुआती विकल्प'))+'</span>':'')+(picked?'<span class="sc-picked-chip">'+esc(tr('Selected','चुना गया'))+'</span>':'')+'</div><h4>'+esc(planTitle(p))+'</h4><p class="sc-fixed-inverter">'+esc(name(p))+'</p><p class="sc-fixed-battery">'+esc(tr('Grid-connected · no battery','ग्रिड से जुड़ा · बैटरी नहीं'))+'</p></div>'+priceCard(p,s)+'<div class="sc-fixed-runtime"><span>'+esc(tr('Estimated solar generation','अनुमानित सोलर उत्पादन'))+'</span><strong>'+esc(fmt(g.monthly))+' <small>kWh</small></strong><small>'+esc(tr('per 30 days · same array and yield assumptions','30 दिन · समान एरे और उत्पादन अनुमान'))+'</small><small class="'+(!fit?'sc-review-warning':'sc-met')+'">'+esc(fit?tr('Daytime electricity savings','दिन के समय बिजली बचत'):tr('PV review required','PV जांच जरूरी'))+'</small></div><dl class="sc-fixed-specs"><div><dt>'+esc(tr('Inverter warranty*','इन्वर्टर वारंटी*'))+'</dt><dd>'+esc(compactWarranty(p.iw))+'</dd></div><div><dt>MPPT</dt><dd>'+esc(p.mppt==null?tr('To confirm','पुष्टि बाकी'):String(p.mppt))+'</dd></div><div><dt>'+esc(tr('Solar panels','सोलर पैनल'))+'</dt><dd>'+s.pv.total+' × '+s.w+' Wp</dd></div><div><dt>'+esc(tr('Outage backup','कटौती बैकअप'))+'</dt><dd>'+esc(tr('None','नहीं'))+'</dd></div></dl><div class="sc-fixed-benefit"><strong>'+esc(tr('No battery maintenance','बैटरी रखरखाव नहीं'))+'</strong><p>'+esc(planPosition(p))+'</p></div><details class="sc-fixed-detail"><summary>'+esc(tr('Model & technical checks','मॉडल और तकनीकी जांच'))+'</summary><p>'+esc(p.model)+'</p><p>'+esc(warrantyText(p.iw))+'</p><p>'+esc([p.notes,...warnings(p,s),confirm()].filter(Boolean).join(' '))+'</p>'+configRef(p,s)+'</details><div class="sc-fixed-actions"><button type="button" class="sc-primary" data-pick="'+esc(p.id)+'">'+esc(picked?tr('Customize selected plan','चुना प्लान कस्टमाइज़ करें'):!fit?tr('Request plan review','प्लान जांच के लिए चुनें'):tr('Choose plan','प्लान चुनें'))+'</button><button type="button" class="sc-outline" data-compare="'+esc(p.id)+'" aria-pressed="'+inCompare+'">'+esc(inCompare?tr('✓ Compared','✓ तुलना में'):tr('+ Compare','+ तुलना'))+'</button></div></article>';
+}
 function card(p,s,starter=false){
+ if(p.type==='None')return gridCard(p,s,starter);
  const rt=backup(p,s),fit=planningFit(p,s),picked=chosen===p.id,inCompare=compared.includes(p.id),group=series(p);
- const targetId=({'dy-t':'dy-24l','dy-mt51':'dy-l'})[p.id],target=targetId?model.list.find(x=>x.id===targetId):null;
+ const targetId=({'dy-t':'dy-24l','dy-mt51':'dy-l','5fj-t':'5fj-48','5fj-48':'5fj','5dy-mt':'5dyl'})[p.id],target=targetId?model.list.find(x=>x.id===targetId):null;
  const rtLabel=rt==null?tr('To confirm','पुष्टि बाकी'):dur(rt);
  const ib=compactWarranty(p.iw),bw=compactWarranty(p.bw);
  const status=!fit?tr('Load / PV review required','लोड / PV जांच जरूरी'):rt==null?tr('Backup to confirm','बैकअप की पुष्टि बाकी'):rt>=s.hours?tr('Meets your backup target*','अनुमानित लक्ष्य पूरा*'):tr('Short by ','कमी ')+dur(s.hours-rt);
@@ -1407,7 +1469,7 @@ function card(p,s,starter=false){
  const warning=warnings(p,s);
  const badge=p.premium?'<span class="sc-world-label">World Premium</span>':'';
  const highlight=starter?'<span class="sc-start-chip">'+esc(tr('Suggested starting point','सुझाया शुरुआती विकल्प'))+'</span>':'';
- const upsell=target?'<button class="sc-plan-next" type="button" data-alternative="'+esc(target.id)+'" data-from="'+esc(p.id)+'"><strong>'+esc(tr('Compare with ','तुलना करें ')+planTitle(target))+' →</strong><span>'+esc(target.id==='dy-24l'?tr('Lower routine maintenance · 25% offer on eligible add-ons','कम नियमित रखरखाव · पात्र अपग्रेड पर 25% छूट'):tr('Eligible 10-year matched warranty · 50% offer on eligible add-ons','पात्र 10 वर्ष वारंटी · पात्र अपग्रेड पर 50% छूट'))+'</span></button>':'';
+ const upsell=target?'<button class="sc-plan-next" type="button" data-alternative="'+esc(target.id)+'" data-from="'+esc(p.id)+'"><strong>'+esc(tr('Compare with ','तुलना करें ')+planTitle(target))+' →</strong><span>'+esc(target.id==='dy-24l'?tr('Lower routine maintenance · 25% offer on eligible add-ons','कम नियमित रखरखाव · पात्र अपग्रेड पर 25% छूट'):target.id==='dy-l'?tr('Eligible 10-year matched warranty · 50% offer on eligible add-ons','पात्र 10 वर्ष वारंटी · पात्र अपग्रेड पर 50% छूट'):target.id==='5dyl'?tr('₹10,000 more · matched Deye system and eligible 10-year warranty','₹10,000 अतिरिक्त · Deye मैच्ड सिस्टम और पात्र 10 वर्ष वारंटी'):target.id==='5fj-48'?tr('₹10,000 upgrade · no routine water refilling; compare usable storage','₹10,000 अपग्रेड · पानी भरने की जरूरत नहीं; उपयोगी स्टोरेज तुलना करें'):tr('₹10,000 upgrade · 5.12 kWh lithium storage','₹10,000 अपग्रेड · 5.12 kWh लिथियम स्टोरेज'))+'</span></button>':'';
  return '<article class="sc-fixed-card sc-fixed-'+group.toLowerCase()+(picked?' sc-fixed-selected':'')+'" data-plan-id="'+esc(p.id)+'"><div class="sc-fixed-head"><div class="sc-card-labels">'+badge+highlight+(picked?'<span class="sc-picked-chip">'+esc(tr('Selected','चुना गया'))+'</span>':'')+'</div><h4>'+esc(planTitle(p))+'</h4><p class="sc-fixed-inverter">'+esc(name(p))+'</p><p class="sc-fixed-battery">'+esc(p.battery)+'</p></div>'+priceCard(p,s)+'<div class="sc-fixed-runtime"><span>'+esc(tr('Estimated backup','अनुमानित बैकअप'))+' · '+fmt(s.load.avg)+' W</span><strong>'+esc(rtLabel)+'</strong><div class="sc-fixed-meter"><i style="width:'+Math.min(100,Math.max(0,(rt||0)/s.hours*100))+'%"></i></div><small class="'+(!fit?'sc-review-warning':rt!=null&&rt>=s.hours?'sc-met':'sc-below')+'">'+esc(status)+'</small></div><dl class="sc-fixed-specs"><div><dt>'+esc(tr('Nominal battery','बैटरी क्षमता'))+'</dt><dd>'+esc(kwh(p.kwh))+'</dd></div><div><dt>'+esc(tr('Usable AC energy','उपयोगी AC ऊर्जा'))+'</dt><dd>'+esc(kwh(acEnergy(p,s)))+'</dd></div><div><dt>'+esc(tr('Inverter warranty*','इन्वर्टर वारंटी*'))+'</dt><dd>'+esc(ib)+'</dd></div><div><dt>'+esc(tr('Battery warranty*','बैटरी वारंटी*'))+'</dt><dd>'+esc(bw)+'</dd></div></dl><div class="sc-fixed-benefit"><strong>'+esc(tech)+'</strong><p>'+esc(planPosition(p))+'</p></div>'+offerBadge(p,s)+upsell+'<details class="sc-fixed-detail"><summary>'+esc(tr('Model, cycles & technical checks','मॉडल, साइकल और तकनीकी जांच'))+'</summary><p>'+esc(p.model)+'</p><p>'+esc(tr('Cycle reference: ','साइकल संदर्भ: ')+cycleText(p))+'</p><p>'+esc(warrantyText(p.iw)+' · '+warrantyText(p.bw))+'</p><p>'+esc([p.notes,warning.join(' '),confirm()].filter(Boolean).join(' '))+'</p>'+configRef(p,s)+'</details><div class="sc-fixed-actions"><button type="button" class="sc-primary" data-pick="'+esc(p.id)+'">'+esc(picked?tr('Customize selected plan','चुना प्लान कस्टमाइज़ करें'):!fit?tr('Request plan review','प्लान जांच के लिए चुनें'):tr('Choose plan','प्लान चुनें'))+'</button><button type="button" class="sc-outline" data-compare="'+esc(p.id)+'" aria-pressed="'+inCompare+'">'+esc(inCompare?tr('✓ Compared','✓ तुलना में'):tr('+ Compare','+ तुलना'))+'</button></div></article>';
 }
 
@@ -1417,13 +1479,17 @@ function groupedPlans(list,s){
    const items=list.filter(p=>series(p)===group);
    if(!items.length)return '';
    // One suitable starting point per series; never claim availability, popularity or guaranteed performance.
-   const eligible=items.filter(p=>planningFit(p,s)&&backup(p,s)!=null&&backup(p,s)>=s.hours);
+   const eligible=items.filter(p=>planningFit(p,s)&&(p.type==='None'||backup(p,s)!=null&&backup(p,s)>=s.hours));
    const starter=eligible.slice().sort((a,b)=>backup(a,s)-backup(b,s))[0];
    return '<section class="sc-plan-group sc-group-'+group.toLowerCase()+'"><div class="sc-plan-group-header"><h4>'+esc('HBX '+group+' Series')+'</h4><span>'+items.length+' '+esc(tr(items.length===1?'plan':'plans','प्लान'))+'</span></div><div class="sc-fixed-grid">'+items.map(p=>card(p,s,p.id===starter?.id)).join('')+'</div></section>';
  }).join('');
 }
 function compareOverview(items,s){
  if(!items.length)return '';
+ if(s.cfg==='On-grid'){
+  const max=Math.max(1,...items.map(p=>standardRate(p,s)?.standard||0));
+  return '<div class="sc-compare-visual"><div><strong>'+esc(tr('Compare standard plan prices','स्टैंडर्ड प्लान मूल्य तुलना'))+'</strong><small>'+esc(tr('Same solar array · inverter options differ','समान सोलर एरे · इन्वर्टर विकल्प अलग'))+'</small></div>'+items.map(p=>'<div class="sc-compare-visual-row"><span>'+esc(planTitle(p))+'</span><div class="sc-compare-track"><i class="sc-compare-fill '+series(p).toLowerCase()+'" style="width:'+((standardRate(p,s)?.standard||0)/max*100)+'%"></i></div><strong>'+esc(money(standardRate(p,s)?.standard))+'</strong></div>').join('')+'<p>'+esc(tr('Before subsidy and optional enhancements. Standard grid-connected systems have no outage backup.','सब्सिडी और वैकल्पिक अपग्रेड से पहले। सामान्य ऑन-ग्रिड में कटौती बैकअप नहीं।'))+'</p></div>';
+ }
  const max=Math.max(s.hours,...items.map(p=>backup(p,s)||0),1);
  return '<div class="sc-compare-visual"><div><strong>'+esc(tr('Backup at your average load','आपके औसत लोड पर बैकअप'))+'</strong><small>'+fmt(s.load.avg)+' W · '+esc(tr('Same assumptions for every plan','सभी प्लान के लिए समान मान'))+'</small></div>'+items.map(p=>{const rt=backup(p,s);return '<div class="sc-compare-visual-row"><span>'+esc(planTitle(p))+'</span><div class="sc-compare-track"><i class="sc-compare-fill '+series(p).toLowerCase()+'" style="width:'+((rt||0)/max*100)+'%"></i></div><strong>'+esc(dur(rt))+'</strong></div>'}).join('')+'<p>'+esc(tr('*Energy-only estimates. Actual battery current, inverter output, load and site limits must be verified.','*ऊर्जा आधारित अनुमान। बैटरी करंट, इन्वर्टर आउटपुट और साइट सीमा जांचें।'))+'</p></div>';
 }
@@ -1448,6 +1514,7 @@ function suggestReason(p,s){
 }
 function shortList(list,s){
  const eligible=list.filter(p=>planningFit(p,s)&&isPreferredBattery(p));
+ if(s.cfg==='On-grid')return ['Moderate','Medium','Premium'].map(g=>eligible.find(p=>series(p)===g)).filter(Boolean);
  const viable=eligible.filter(p=>p.type==='None'||p.kwh!=null);
  const pool=viable.length?viable:eligible;
  if(!pool.length)return [];
@@ -1476,14 +1543,14 @@ function shortList(list,s){
  }
  return winners;
 }
-function sortPlans(a,b,s){let mode=V('sc-sort'),x=backup(a,s),y=backup(b,s);return mode==='backup'?(y??-1)-(x??-1):mode==='target'?(x==null?Infinity:Math.abs(x-s.hours))-(y==null?Infinity:Math.abs(y-s.hours)):0}
+function sortPlans(a,b,s){let mode=V('sc-sort');if(s.cfg==='On-grid'){const pa=standardRate(a,s)?.standard??Infinity,pb=standardRate(b,s)?.standard??Infinity;return mode==='target'?pa-pb:mode==='backup'?pb-pa:0}let x=backup(a,s),y=backup(b,s);return mode==='backup'?(y??-1)-(x??-1):mode==='target'?(x==null?Infinity:Math.abs(x-s.hours))-(y==null?Infinity:Math.abs(y-s.hours)):0}
 const batteryExamples=[
  {label:'24 V · 2 × 160 Ah Tubular',hi:'24 V · 2 × 160 Ah ट्यूबलर',plan:'HBX Essential',also:'',energy:3.84,dod:.50},
  {label:'24 V · 2 × 200 Ah Tubular',hi:'24 V · 2 × 200 Ah ट्यूबलर',plan:'HBX Essential Plus',also:'Premium Essential',energy:4.80,dod:.50},
  {label:'25.6 V · 2.56 kWh Lithium',hi:'25.6 V · 2.56 kWh लिथियम',plan:'HBX Lithium Core',also:'Premium Lithium',energy:2.56,dod:.90},
  {label:'48 V · 4.80 kWh Lithium',hi:'48 V · 4.80 kWh लिथियम',plan:'HBX Lithium Advanced',also:'',energy:4.80,dod:.90},
  {label:'51.2 V · 5.12 kWh Lithium',hi:'51.2 V · 5.12 kWh लिथियम',plan:'HBX Lithium Advanced Pro',also:'Energia Lithium Pro · Premium Plus / Signature',energy:5.12,dod:.90},
- {label:'48 V · 4 × 200 Ah Tubular',hi:'48 V · 4 × 200 Ah ट्यूबलर',plan:'5 kW Premium Essential · reference',also:'',energy:9.60,dod:.50}
+ {label:'48 V · 4 × 200 Ah Tubular',hi:'48 V · 4 × 200 Ah ट्यूबलर',plan:'5 kW HBX Essential Plus',also:'',energy:9.60,dod:.50}
 ];
 let liveScale=6,batteryRenderedLang='';
 function liveBackup(watts){
@@ -1514,7 +1581,7 @@ function renderValue(s){
  txt('sc-extra-backup',s.cfg==='On-grid'?tr('No battery','बैटरी नहीं'):a!=null&&b!=null?(b>=a?'+':'−')+dur(Math.abs(b-a)):p&&p.kwh!=null?kwh(acEnergy(p,s)):tr('Choose storage','स्टोरेज चुनें'));
  txt('sc-battery-value-note',a!=null&&b!=null?p.brand+' '+tr('selected / example storage vs ','चुना / उदाहरण स्टोरेज बनाम ')+base.brand+' '+base.battery+' · '+tr('same average load and assumptions','समान लोड और मान'):tr('More battery energy can extend backup; actual discharge limits matter.','अधिक बैटरी ऊर्जा बैकअप बढ़ा सकती है; डिस्चार्ज सीमा अहम है।'));
  txt('sc-ownership-title',p?.type==='Tubular'?tr('Routine upkeep','नियमित देखभाल'):s.cfg==='On-grid'?tr('Simple grid operation','सरल ग्रिड संचालन'):tr('Less routine battery care','कम नियमित बैटरी देखभाल'));
- txt('sc-ownership-note',p?benefit(p):tr('Compare written warranties and service coverage to understand lifetime ownership.','लंबे समय के इस्तेमाल के लिए लिखित वारंटी और सर्विस देखें।'));
+ txt('sc-ownership-note',s.cfg==='On-grid'?tr('No battery is needed. Compare written inverter warranties and local service coverage. Standard on-grid operation stops during outages.','बैटरी की जरूरत नहीं। इन्वर्टर वारंटी और सर्विस की तुलना करें। कटौती में सामान्य ऑन-ग्रिड सिस्टम बंद रहता है।'):p?benefit(p):tr('Compare written warranties and service coverage to understand lifetime ownership.','लंबे समय के इस्तेमाल के लिए लिखित वारंटी और सर्विस देखें।'));
  const g=energyProjection(s);
  $('sc-bill-result').hidden=false;
  txt('sc-bill-result',tr(s.cfg==='Off-grid'?'Illustrative energy value: ':'Estimated gross electricity bill offset: ','अनुमानित सकल ऊर्जा मूल्य: ')+'₹'+fmt(Math.round(g.monthSaving))+' / '+tr('month','माह')+' · ₹'+fmt(Math.round(g.yearSaving))+' / '+tr('year','वर्ष')+' · ₹'+fmt(Math.round(g.lifeSaving))+' / '+years+' '+tr('years','वर्ष')+' | '+(g.example?tr('Example only at ₹8/unit; enter your actual tariff.','केवल ₹8/यूनिट का उदाहरण; अपना वास्तविक टैरिफ भरें।'):tr('Your entered tariff: ₹','आपका टैरिफ: ₹')+s.rate+'/unit')+' · '+tr('Gross estimate; ownership costs excluded.','सकल अनुमान; रखरखाव खर्च शामिल नहीं।'));
@@ -1526,7 +1593,7 @@ const pack=()=>root.querySelector('input[name="sc-package"]:checked').value;
 
 function renderPremiumCredentials(list){
  const el=$('sc-premium-credentials');
- el.hidden=!list.some(p=>series(p)==='Premium');
+ el.hidden=!list.some(p=>p.brand==='Sungrow');
  if(el.hidden){el.innerHTML='';return}
  el.innerHTML='<div class="sc-credential-header"><h4>'+esc(tr('Premium portfolio · Global credibility','प्रीमियम पोर्टफोलियो · वैश्विक पहचान'))+'</h4><span>'+esc(tr('Sungrow · eligible 5 kW systems','Sungrow · पात्र 5 kW सिस्टम'))+'</span></div>'+
  '<div class="sc-credential-grid"><div class="sc-credential-item"><strong>'+esc(tr('World No. 1','विश्व में नंबर 1'))+'</strong><p>'+esc(tr('Sungrow — global PV inverter shipments in 2025, ranked by S&P Global as reported by Sungrow.','Sungrow — 2025 में वैश्विक PV इन्वर्टर शिपमेंट, Sungrow द्वारा प्रकाशित S&P Global रैंकिंग।'))+'</p><a target="_blank" rel="noopener noreferrer" href="https://www.sungrowpower.com/uk/en/uk/en/11/08/2026">'+esc(tr('View ranking source','रैंकिंग स्रोत देखें'))+' ↗</a></div>'+
@@ -1541,10 +1608,15 @@ function renderSeries(s,list){
   Premium:{headline:tr('World Premium Portfolio','वर्ल्ड प्रीमियम पोर्टफोलियो'),copy:tr('Explore advanced hybrid technology, larger storage options and matched-brand systems.','उन्नत हाइब्रिड तकनीक, बड़े स्टोरेज विकल्प और एक ब्रांड के सिस्टम देखें।'),benefits:[tr('International inverter portfolio','अंतरराष्ट्रीय इन्वर्टर पोर्टफोलियो'),tr('Eligible extended warranty packages','पात्र लंबी वारंटी पैकेज')]},
   Other:{headline:s.cfg==='On-grid'?tr('Grid-connected solar','ग्रिड से जुड़ा सोलर'):tr('Additional technology choices','अन्य तकनीकी विकल्प'),copy:s.cfg==='On-grid'?tr('Explore electricity savings and inverter options without battery storage.','बिना बैटरी के बिजली बचत और इन्वर्टर विकल्प देखें।'):tr('Review additional brands and catalogue configurations.','अन्य ब्रांड और कैटलॉग कॉम्बिनेशन देखें।'),benefits:[]}
  };
+ if(s.cfg==='On-grid'){
+  descriptions.Moderate={headline:tr('Affordable Energy Solutions','किफायती ऊर्जा समाधान'),copy:tr('Start saving on your electricity bill with accessible grid-connected solar.','किफायती ऑन-ग्रिड सोलर से बिजली बिल बचत शुरू करें।'),benefits:[tr('Fujiyama & Premier Energies','Fujiyama और Premier Energies')]};
+  descriptions.Medium={headline:tr('Balanced Performance & Reliability','संतुलित प्रदर्शन और विश्वसनीयता'),copy:tr('Microtek and Oriana options, with 10-year inverter warranty references.','Microtek और Oriana के विकल्प, 10 वर्ष इन्वर्टर वारंटी संदर्भ।'),benefits:[tr('Compare model and service coverage','मॉडल और सर्विस की तुलना')]};
+  descriptions.Premium={headline:tr('World Premium Portfolio','वर्ल्ड प्रीमियम पोर्टफोलियो'),copy:tr('Deye and Solis international inverter choices; compare warranty and MPPT configuration.','Deye और Solis अंतरराष्ट्रीय इन्वर्टर; वारंटी व MPPT की तुलना करें।'),benefits:[tr('World Premium inverter portfolio','वर्ल्ड प्रीमियम इन्वर्टर पोर्टफोलियो')]};
+ }
  const groups=['Moderate','Medium','Premium'];
  const isThree=s.cfg==='Hybrid'&&s.cap===3&&s.inv===3&&s.phase===1;
  const selected=V('sc-series');
- $('sc-portfolio-status').hidden=references(s).length===0;txt('sc-portfolio-status',isThree?tr('3 kW Hybrid · 11 fixed HBX plans','3 kW हाइब्रिड · 11 तय HBX प्लान'):tr('5 kW Hybrid · planning references, subject to site survey','5 kW हाइब्रिड · सर्वे के अधीन प्लानिंग संदर्भ'));
+ $('sc-portfolio-status').hidden=references(s).length===0;txt('sc-portfolio-status',s.cfg==='On-grid'?fmt(s.cap)+' kW '+tr('On-grid · 6 fixed HBX plans','ऑन-ग्रिड · 6 तय HBX प्लान'):isThree?tr('3 kW Hybrid · 11 fixed HBX plans','3 kW हाइब्रिड · 11 तय HBX प्लान'):tr('5 kW Hybrid · 9 fixed HBX plans','5 kW हाइब्रिड · 9 तय HBX प्लान'));
  $('sc-journey').hidden=references(s).length===0;
  $('sc-journey').innerHTML=groups.map(group=>{
    const d=descriptions[group],items=list.filter(p=>series(p)===group),n=items.length;
@@ -1553,8 +1625,8 @@ function renderSeries(s,list){
    const brands=[...new Set(items.map(p=>p.brand))];
    const active=explorerOpen&&selected===group;
    const per=group==='Premium'?'sc-portfolio-premium':group==='Medium'?'sc-portfolio-medium':'sc-portfolio-moderate';
-   const headline=group==='Premium'&&s.cfg!=='Hybrid'?tr('Premium inverter choices','प्रीमियम इन्वर्टर विकल्प'):d.headline;
-   const benefits=s.cfg==='Hybrid'?d.benefits:[];
+   const headline=d.headline;
+   const benefits=d.benefits;
    return '<article class="sc-portfolio-card '+per+(active?' is-active':'')+'"'+(n?' data-series-card="'+group+'"':' aria-disabled="true"')+'><div class="sc-portfolio-top"><span class="hbx-brand-name sc-portfolio-mark">HBX SOLAR</span><span class="sc-portfolio-count">'+n+' '+esc(tr(n===1?'option':'options','विकल्प'))+'</span></div><h4>'+esc(label)+'</h4><p class="sc-portfolio-promise">'+esc(headline)+'</p><p class="sc-portfolio-copy">'+esc(n?d.copy:tr('No matching configuration for your current requirements.','आपकी वर्तमान जरूरतों से कोई कॉम्बिनेशन मेल नहीं खाता।'))+'</p>'+
       (brands.length?'<div class="sc-portfolio-brands">'+esc(brands.join(' · '))+'</div>':'')+
       (n&&benefits.length?'<ul class="sc-portfolio-benefits">'+benefits.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
@@ -1568,7 +1640,7 @@ function renderSeries(s,list){
  txt('sc-explore-total',list.length+' '+tr('options','विकल्प'));
  txt('sc-explore-all-label',tr('Compare all HBX plans','सभी HBX प्लान तुलना करें'));
  txt('sc-explorer-title',selected==='All'?tr('Compare all HBX plans','सभी HBX प्लान तुलना करें'):'HBX '+selected+' Series');
- txt('sc-explorer-desc',list.length?(isThree?tr('Fixed 3 kW portfolio · choose one plan or compare up to three.','तय 3 kW पोर्टफोलियो · एक प्लान चुनें या तीन तक तुलना करें।'):tr('5 kW planning references · final equipment and configuration subject to survey.','5 kW प्लानिंग संदर्भ · अंतिम उपकरण और कॉम्बिनेशन सर्वे के बाद।')):tr('Change your requirements to find matching systems.','मेल खाते सिस्टम के लिए जरूरतें बदलें।'));
+ txt('sc-explorer-desc',list.length?(s.cfg==='On-grid'?tr('Compare '+s.cap+' kW on-grid inverter options. Choose one plan or compare up to three.',''+s.cap+' kW ऑन-ग्रिड इन्वर्टर की तुलना करें; एक चुनें या तीन तक तुलना करें।'):isThree?tr('Fixed 3 kW portfolio · choose one plan or compare up to three.','तय 3 kW पोर्टफोलियो · एक प्लान चुनें या तीन तक तुलना करें।'):tr('Fixed 5 kW portfolio · choose one plan or compare up to three. Site verification required.','तय 5 kW पोर्टफोलियो · एक प्लान चुनें या तीन तक तुलना करें। साइट की जांच जरूरी।')):tr('Change your requirements to find matching systems.','मेल खाते सिस्टम के लिए जरूरतें बदलें।'));
 }
 function clearBrowseFilters(){$('sc-series').value='All';$('sc-brand').value='All';$('sc-tier').value='All';$('sc-search').value='';refresh()}
 function openExplorer(group='All',brand='All'){
@@ -1578,7 +1650,7 @@ function openExplorer(group='All',brand='All'){
  $('sc-explorer-title').focus({preventScroll:true});$('sc-explorer').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-const upgradeTargets={'fj-t':'fj-tplus','fj-tplus':'fj-24l','fj-24l':'fj-48l','fj-48l':'fj-51l','dy-t':'dy-24l','dy-mt51':'dy-l'};
+const upgradeTargets={'fj-t':'fj-tplus','fj-tplus':'fj-24l','fj-24l':'fj-48l','fj-48l':'fj-51l','dy-t':'dy-24l','dy-mt51':'dy-l','5fj-t':'5fj-48','5fj-48':'5fj','5fj':'5mt','5dy-mt':'5dyl'};
 function renderUpgrade(p,s){
  const a=$('sc-upgrade-offer'),rate=offerRate(p,s);
  ['sc-zam-offer','sc-safety-offer'].forEach(id=>{let x=$(id);x.hidden=!rate;txt(id,rate+'% '+tr('OFF on this enhancement','इस अपग्रेड पर छूट'));if(id==='sc-zam-offer'&&$('sc-zam').disabled)x.hidden=true});
@@ -1587,9 +1659,9 @@ function renderUpgrade(p,s){
   const eligible=Number($('sc-zam').checked&&!$('sc-zam').disabled)+Number($('sc-safety').checked&&!$('sc-safety').disabled);
   txt('sc-active-offer',rate+'% '+tr('exclusive discount on each eligible enhancement. ','प्रत्येक पात्र अपग्रेड पर विशेष छूट। ')+(eligible===0?tr('Choose Aegis 360 or TitaniumMount X2 to apply the offer.','ऑफर लागू करने के लिए Aegis 360 या TitaniumMount X2 चुनें।'):tr('Offer selected for '+eligible+' enhancement'+(eligible===1?'':'s')+'. Final terms in quotation.','ऑफर '+eligible+' अपग्रेड पर चुना गया। अंतिम शर्तें कोटेशन में।')));
  }
- const target=p&&s.cfg==='Hybrid'&&s.cap===3&&s.phase===1?model.refs.find(x=>x.id===upgradeTargets[p.id]):null;
+ const target=p&&s.cfg==='Hybrid'&&(s.cap===3||s.cap===5)&&s.phase===1?model.refs.find(x=>x.id===upgradeTargets[p.id]):null;
  a.hidden=!target;if(!target){a.innerHTML='';return}
- const rt=backup(p,s),nt=backup(target,s),isSignature=target.id==='dy-l',isLithium=target.id==='dy-24l',newRate=offerRate(target,s);
+ const rt=backup(p,s),nt=backup(target,s),isSignature=['dy-l','5dyl'].includes(target.id),isLithium=target.id==='dy-24l',newRate=offerRate(target,s);
  const metrics=[[tr('Standard plan selling price','स्टैंडर्ड प्लान मूल्य'),money(standardRate(p,s)?.standard)+' → '+money(standardRate(target,s)?.standard)],[tr('Nominal battery storage','नाममात्र बैटरी स्टोरेज'),kwh(p.kwh)+' → '+kwh(target.kwh)],[tr('Estimated backup · same load','अनुमानित बैकअप · समान लोड'),dur(rt)+' → '+dur(nt)]];
  if(isSignature)metrics.push([tr('Inverter & battery warranty*','इन्वर्टर और बैटरी वारंटी*'),'5 → 10 '+tr('years each','वर्ष प्रत्येक')],[tr('Battery cycle references*','बैटरी साइकल संदर्भ*'),'~3,500+ → 6,000']);
  else if(isLithium)metrics.push([tr('Routine battery water refilling','बैटरी में पानी भरना'),tr('Required → Not required','जरूरी → नहीं')],[tr('Battery warranty*','बैटरी वारंटी*'),tr('3–5 → 5 years','3–5 → 5 वर्ष')]);
@@ -1627,12 +1699,26 @@ function refresh(){
  let key=[s.cfg,s.cap,s.inv,s.phase,s.property,s.invcate].join('|');if(lastKey!==key){lastKey=key;chosen=null;compared=[];compareWarning=false;explorerOpen=false;$('sc-series').value='All';$('sc-brand').value='All';$('sc-tier').value='All';$('sc-search').value='';root.querySelectorAll('input[name="sc-package"]').forEach(x=>x.checked=x.value==='Standard');['sc-zam','sc-safety','sc-expand'].forEach(id=>$(id).checked=false)}
  const refs=references(s).map(p=>applyWarranty(p,s)),brand=V('sc-brand'),brands=[...new Set(refs.map(p=>p.brand))].sort();
  $('sc-brand').innerHTML='<option value="All">'+esc(t('all'))+'</option>'+brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');$('sc-brand').value=brands.includes(brand)?brand:'All';
+ const sortValue=V('sc-sort')||'journey';
  const main=refs.filter(p=>fits(p,s)).sort((a,b)=>sortPlans(a,b,s));
  const list=main;if(chosen&&!list.some(p=>p.id===chosen)){chosen=null;['sc-zam','sc-safety','sc-expand'].forEach(id=>$(id).checked=false)}
  compared=compared.filter(id=>list.some(p=>p.id===id));
  const browseList=list.filter(fitsBrowse),suggestions=shortList(browseList,s);
  model={s,refs,main,list,browseList,suggestions};
- $('sc-backup').hidden=s.cfg==='On-grid';$('sc-battery-lab').hidden=s.cfg==='On-grid';root.querySelectorAll('[data-cap]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cap===s.cap)));
+ const grid=s.cfg==='On-grid';
+ $('sc-grid-intro').hidden=!grid;$('sc-hybrid-intro').hidden=grid;
+ $('sc-tier-field').hidden=grid;
+ $('sc-sort').innerHTML='<option value="journey">'+esc(tr('Series progression','सीरीज क्रम'))+'</option><option value="target">'+esc(grid?tr('Lowest selling price','सबसे कम मूल्य'):tr('Closest to backup requirement','बैकअप जरूरत के सबसे करीब'))+'</option><option value="backup">'+esc(grid?tr('Highest selling price','सबसे अधिक मूल्य'):tr('Longest estimated backup','सबसे लंबा अनुमानित बैकअप'))+'</option>';
+ $('sc-sort').value=sortValue;
+ $('sc-storage-value').hidden=grid;
+ ['sc-learn-voltage','sc-learn-storage','sc-expand-addon','sc-summary-load','sc-summary-outage'].forEach(id=>$(id).hidden=grid);
+ txt('sc-main-intro',grid?tr('Compare grid-connected solar options for your rooftop and estimated electricity savings.','अपनी छत और अनुमानित बिजली बचत के लिए ऑन-ग्रिड विकल्पों की तुलना करें।'):t('intro'));
+ txt('sc-search-label',grid?tr('Find a plan, brand or inverter model','प्लान, ब्रांड या इन्वर्टर मॉडल खोजें'):t('searchLabel'));
+ $('sc-search').placeholder=grid?'Deye, Solis, Grid Signature…':'Essential, Microtek, 5.12…';
+ txt('sc-fixed-plan-note',grid?tr('Compare fixed on-grid inverter options for the same solar array. Exact model, PV design and written warranty require confirmation.','समान सोलर एरे पर ऑन-ग्रिड इन्वर्टर की तुलना करें। मॉडल, PV डिजाइन और लिखित वारंटी की पुष्टि जरूरी।'):t('fixedPlanNote'));
+ txt('sc-value-intro',grid?tr('Explore estimated electricity generation and long-term bill savings. Actual savings depend on consumption, tariffs and grid rules.','अनुमानित सोलर उत्पादन और लंबे समय की बिजली बचत देखें। वास्तविक बचत खपत, टैरिफ और ग्रिड नियमों पर निर्भर है।'):t('valueIntro'));
+ txt('sc-explain-warranty',grid?tr('Compare written inverter warranties, coverage, service support and exclusions. A warranty is not a lifespan promise.','इन्वर्टर की लिखित वारंटी, कवरेज और सर्विस की तुलना करें। वारंटी जीवनकाल की गारंटी नहीं है।'):t('explainWarranty'));
+ $('sc-backup').hidden=grid;$('sc-battery-lab').hidden=s.cfg==='On-grid';root.querySelectorAll('[data-cap]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cap===s.cap)));
  txt('sc-design-summary',fmt(s.cap)+' kW · '+fmt(s.pv.wp/1000)+' kWp');
  txt('sc-panel-summary',s.pv.total+' × '+s.w+' Wp · '+s.pv.dcr+' DCR ('+fmt(s.pv.dcrwp/1000)+' kWp) + '+s.pv.ndcr+' Non-DCR ('+fmt(s.pv.ndcrwp/1000)+' kWp)');
  txt('sc-monthly','~'+fmt(Math.round(s.pv.wp/1000*s.yield*30))+' kWh');txt('sc-gen-note',s.yield+' kWh/kWp/day · '+tr('30-day estimate','30-दिन अनुमान')+' · '+tr('3–6 scenario: ','3–6 अनुमान: ')+fmt(Math.round(s.pv.wp/1000*3*30))+'–'+fmt(Math.round(s.pv.wp/1000*6*30))+' kWh');
@@ -1844,6 +1930,12 @@ const reportCash=n=>'INR '+reportNum(Math.round(n));
 function pdfDuration(p,s){const h=backup(p,s);return p.type==='None'?'No outage backup':h==null?'To confirm':Math.floor(Math.round(h*60)/60)+' h '+Math.round(h*60)%60+' min'}
 function pdfPlanBenefits(p,s,c){
  const ss=series(p),world=worldPremium.has(p.brand),b=[];
+ if(p.type==='None'){
+  b.push('Daytime solar generation can offset grid consumption. No battery is included; a standard grid-tied inverter stops during a grid outage.');
+  b.push('Compare inverter model, PV input and written warranty rather than assuming different generation from the same array.');
+  if(world)b.push(p.brand+' is part of the HBX World Premium inverter portfolio.');
+  return b;
+ }
  if(ss==='Moderate')b.push('Value-focused HBX configuration for affordable energy and backup needs.');
  if(ss==='Medium')b.push('Microtek-based system with flexible battery options and balanced day-to-day ownership.');
  if(ss==='Premium')b.push(world?p.brand+' belongs to HBX World Premium inverter portfolio; model-specific capabilities and support are reviewed at survey.':'Advanced HBX premium configuration; confirm the exact inverter, battery and warranty bundle.');
@@ -1882,10 +1974,12 @@ function pdfTechnical(doc,p,s,c){
  doc.field('PV array',c.solar.totalModules+' x '+c.solar.moduleWp+' Wp = '+c.solar.actualKwp+' kWp; '+c.solar.dcrModules+' DCR / '+c.solar.nonDcrModules+' Non-DCR');
  doc.field('Panel preference',c.solar.brandPreference+' / '+c.solar.category);
  doc.field('Inverter',c.inverter.brand+' / '+c.inverter.model+' / '+(p.kw!=null?p.kw+' kW':p.kva!=null?p.kva+' kVA (continuous kW to confirm)':'rating to confirm')+(p.voltageClass?' / '+p.voltageClass+' V class':''));
+ if(p.type==='None'){doc.field('Battery / outage backup','No battery included; no standard outage backup.');doc.field('MPPT trackers',p.mppt==null?'To confirm':String(p.mppt));doc.field('PV input limit',p.pvMax==null?'To confirm':p.pvMax+' kWp');doc.field('Inverter warranty',c.inverter.warranty);}else{
  doc.field('Battery',c.battery.description+' / nominal '+(c.battery.nominalKWh==null?'to confirm':c.battery.nominalKWh+' kWh'));
  doc.field('Usable AC / backup',(acEnergy(p,s)==null?'To confirm':reportNum(acEnergy(p,s),2)+' kWh')+' / '+pdfDuration(p,s));if(!planningFit(p,s))doc.field('Load / PV review','Requested load or PV exceeds planning limit; redesign / technical review required.');
  doc.field('Inverter warranty',c.inverter.warranty);doc.field('Battery warranty',c.battery.warranty);
  doc.field('Cycle reference',c.battery.cycleReference==null?'To confirm':String(c.battery.cycleReference)+' | '+c.battery.cycleConditions);
+ }
  doc.field('Installation',c.installation.materialPackage+' / '+c.installation.mounting+' / '+c.installation.materialScope);
  doc.field('Design capacities','Electrical '+c.installation.electricalDesignKW+' kW / structure '+c.installation.structureKwp+' kWp');
  doc.field('Required protection',c.installation.requiredProtection);
@@ -1918,8 +2012,8 @@ function pdfUpgrades(doc,c){
  if(pack==='Standard'&&!a.length)doc.benefitCard(...cards.Standard,'SELECTED INSTALLATION PACKAGE');
 }
 function capturePdf(kind,s,items){
- const current=kind==='selection'?items[0]:null, next=current&&s.cfg==='Hybrid'&&s.cap===3&&s.phase===1?references(s).map(x=>applyWarranty(x,s)).find(x=>x.id===upgradeTargets[current.id]):null;
- const upgrade=next?('HBX '+planNames[next.id]+': '+next.battery+'. '+(next.id==='dy-l'?'Eligible 10-year inverter and battery warranty compared with 5 years; higher model-referenced cycle life (6,000 vs ~3,500+). ':next.id==='dy-24l'?'No routine water refilling; similar estimated energy-only backup, but battery current limits matter. ':'Compare nominal storage and expected backup for your load. ')+(offerRate(next,s)?offerRate(next,s)+'% off each eligible Aegis 360 and TitaniumMount X2. ':'')+'Final compatibility, warranty and offer terms require review.'):null;
+ const current=kind==='selection'?items[0]:null, next=current&&s.cfg==='Hybrid'&&(s.cap===3||s.cap===5)&&s.phase===1?references(s).map(x=>applyWarranty(x,s)).find(x=>x.id===upgradeTargets[current.id]):null;
+ const upgrade=next?('HBX '+planNames[next.id]+': '+next.battery+'. '+(['dy-l','5dyl'].includes(next.id)?'Eligible 10-year inverter and battery warranty compared with 5 years; higher model-referenced cycle life (6,000 vs ~3,500+). ':next.id==='dy-24l'?'No routine water refilling; similar estimated energy-only backup, but battery current limits matter. ':'Compare nominal storage and expected backup for your load. ')+(offerRate(next,s)?offerRate(next,s)+'% off each eligible Aegis 360 and TitaniumMount X2. ':'')+'Final compatibility, warranty and offer terms require review.'):null;
  return {items:items.map(p=>({p,c:configuration(p,s)})),upgrade,g:energyProjection(s),live:N('sc-live-load')||2000,contact:kind==='selection'?[['Name',V('sc-name')],['Phone',V('sc-phone')],['Site',V('sc-site')]].filter(([,v])=>v.trim()):[]};
 }
 function makeReportPdf(kind,s,items,logo=pdfLogo||HBX_FALLBACK_LOGO,snapshot=null){
@@ -1927,7 +2021,7 @@ function makeReportPdf(kind,s,items,logo=pdfLogo||HBX_FALLBACK_LOGO,snapshot=nul
  if(kind==='selection'){
   const {p,c}=snap.items[0],key=series(p),palette=PDF_PALETTES[key]||PDF_PALETTES.Other,world=worldPremium.has(p.brand);
   doc.setTheme(key);doc.newPage('System overview & energy benefits');
-  doc.hero(palette.label,world?'World Premium Portfolio | '+p.brand:palette.tag,'HBX '+c.plan.name,c.capacityKW+' kW '+c.systemType+' | '+c.inverter.brand+' inverter | '+(p.kwh==null?(p.type==='None'?'No battery':'Storage to confirm'):reportNum(p.kwh,2)+' kWh '+p.type+' battery'),c.code);
+  doc.hero(palette.label,world?'World Premium Portfolio | '+p.brand:palette.tag,'HBX '+c.plan.name,c.capacityKW+' kW '+c.systemType+' | '+c.inverter.brand+' inverter | '+(p.type==='None'?'No battery':p.kwh==null?'Storage to confirm':reportNum(p.kwh,2)+' kWh '+p.type+' battery'),c.code);
   doc.paragraph('Prepared '+new Date().toLocaleDateString('en-IN')+' | Preliminary system selection',9);
   doc.field('Final selling price',c.sellingPrice.total==null?'Price on request':reportCash(c.sellingPrice.total)+' | Before subsidy');
   doc.paragraph('Backup: '+pdfDuration(p,s)+(s.cfg==='On-grid'?'': ' at '+reportNum(s.load.avg)+' W average load | '+(acEnergy(p,s)==null?'usable AC to confirm':reportNum(acEnergy(p,s),2)+' kWh estimated usable AC')),9.5);
@@ -1950,15 +2044,15 @@ function makeReportPdf(kind,s,items,logo=pdfLogo||HBX_FALLBACK_LOGO,snapshot=nul
    if(extra.length)doc.headingParagraph('Technology and ownership advantages',extra.join(' '),9);
    if(snap.upgrade)doc.headingParagraph('Explore your next HBX option',snap.upgrade,9);
  }else{
-  doc.newPage('Compare energy and backup');
+  doc.newPage(s.cfg==='On-grid'?'Compare grid-connected systems':'Compare energy and backup');
   pdfEnergy(doc,s,snap.g);
   doc.heading('Compare selected HBX systems');
-  for(const {p,c} of snap.items){doc.setTheme(series(p));doc.field('HBX '+c.plan.name,c.plan.series+' / '+c.inverter.brand+' / '+pdfDuration(p,s)+' estimated backup; '+c.battery.description+' | Standard selling price: '+(c.sellingPrice.standard==null?'Price on request':reportCash(c.sellingPrice.standard)));}
+  for(const {p,c} of snap.items){doc.setTheme(series(p));doc.field('HBX '+c.plan.name,c.plan.series+' / '+c.inverter.brand+' / '+pdfDuration(p,s)+(s.cfg==='On-grid'?'; ':' estimated backup; ')+c.battery.description+' | Standard selling price: '+(c.sellingPrice.standard==null?'Price on request':reportCash(c.sellingPrice.standard)));}
   for(const {p,c} of snap.items){doc.setTheme(series(p));doc.newPage('Configuration details');doc.hero(PDF_PALETTES[series(p)].label,PDF_PALETTES[series(p)].tag,'HBX '+c.plan.name,c.systemType+' '+c.capacityKW+' kW',c.code);pdfTechnical(doc,p,s,c);doc.heading('Customer benefits');doc.paragraph(pdfPlanBenefits(p,s,c).join(' '),9);if(c.installation.optionalEnhancements.length||c.installation.materialPackage!=='Standard'){doc.newPage('Enhancement benefits');doc.heading('HBX '+c.plan.name+' - selected enhancements');pdfUpgrades(doc,c)}}
-  doc.setTheme('Other');doc.newPage('Illustrative battery comparison');
+  if(s.cfg!=='On-grid'){doc.setTheme('Other');doc.newPage('Illustrative battery comparison');
   doc.heading('Battery-only comparison at '+reportNum(snap.live)+' W');
   for(const b of liveBackup(snap.live))doc.field(b.plan,b.label+' / '+b.energy.toFixed(2)+' kWh nominal / '+b.usableDC.toFixed(2)+' kWh usable DC / '+b.hrs.toFixed(1)+' h energy-only backup.');
-  doc.paragraph('Example comparison: full initial charge, 50% lead-acid DoD, 90% lithium DoD, 90% conversion efficiency. Solar generation excluded. Actual operation depends on battery condition, BMS/current and inverter limits.',9);
+  doc.paragraph('Example comparison: full initial charge, 50% lead-acid DoD, 90% lithium DoD, 90% conversion efficiency. Solar generation excluded. Actual operation depends on battery condition, BMS/current and inverter limits.',9);}
  }
  if(kind==='compare')doc.paragraph('Technical planning only. No final quotation or subsidy approval. All mandatory electrical safety remains included. Final PV strings, battery current, protection, site suitability and written warranties require HBX engineering review. The system code is a configuration reference, not an installed plant serial number.',8.7);
  return doc.bytes();
@@ -2052,7 +2146,7 @@ root.addEventListener('input',e=>{
  if(['sc-name','sc-phone','sc-site'].includes(el.id))return;
  if(el.id==='sc-cap')syncCap();
  if(el.id==='sc-wp'&&N('sc-wp')>0&&N('sc-pv')>0)$('sc-structure').value=(Math.ceil(N('sc-pv')*1000/N('sc-wp')-1e-9)*N('sc-wp'))/1000;
- if(el.id==='sc-system'){$('sc-tier').value='All';$('sc-series').value='All';$('sc-invcat').value='Auto';$('sc-brand').value='All';}
+ if(el.id==='sc-system'){$('sc-sort').value='journey';$('sc-tier').value='All';$('sc-series').value='All';$('sc-invcat').value='Auto';$('sc-brand').value='All';}
  refresh();
 });
 $('hbx-plant-form').addEventListener('submit',e=>{e.preventDefault();refresh();if(model)$('sc-options').scrollIntoView({behavior:'smooth',block:'start'})});
