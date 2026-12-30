@@ -1756,6 +1756,8 @@ HAND_AUTHORED = {
     "terms-and-conditions/index.htm",
     "cookie-policy/index.html",
     "cookie-policy/index.htm",
+    "account-deletion/index.html",
+    "account-deletion/index.htm",
 }
 targets = [t for t in targets
            if os.path.relpath(t, ROOT).replace("\\", "/") not in HAND_AUTHORED]
