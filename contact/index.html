@@ -158,15 +158,17 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <!-- Google tag (gtag.js) snippet added by Site Kit -->
 <!-- Google Analytics snippet added by Site Kit -->
-<script type="text/javascript" src="../gtag/js-1?id=GT-TWR8VGFG" id="google_gtagjs-js" async=""></script>
 <script type="text/javascript" id="google_gtagjs-js-after">
 /* <![CDATA[ */
-window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}window.gtag = gtag;
+window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit" } ); };
+if (!/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)) {
 gtag("set","linker",{"domains":["hbxsolar.in"]});
 gtag("js", new Date());
 gtag("set", "developer_id.dZTNiMT", true);
 gtag("config", "GT-TWR8VGFG");
- window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit" } ); }; 
+var s = document.createElement("script"); s.async = true; s.id = "google_gtagjs-js"; s.src = "/gtag/js-1?id=GT-TWR8VGFG"; document.head.appendChild(s);
+}
 //# sourceURL=google_gtagjs-js-after
 /* ]]> */
 </script>

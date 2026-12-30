@@ -1747,6 +1747,19 @@ def ensure_brand_font(html):
 targets = sorted(set(glob.glob(os.path.join(ROOT, "**", "*.htm*"), recursive=True)))
 targets = [t for t in targets if "node_modules" not in t]
 
+# Hand-authored legal pages — keep the user's bespoke header/footer/styles/script
+# exactly as written. The build must never overwrite these.
+HAND_AUTHORED = {
+    "privacy-policy/index.html",
+    "privacy-policy/index.htm",
+    "terms-and-conditions/index.html",
+    "terms-and-conditions/index.htm",
+    "cookie-policy/index.html",
+    "cookie-policy/index.htm",
+}
+targets = [t for t in targets
+           if os.path.relpath(t, ROOT).replace("\\", "/") not in HAND_AUTHORED]
+
 report = []
 for path in targets:
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
