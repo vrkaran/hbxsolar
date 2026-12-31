@@ -384,7 +384,7 @@ a.back_to_top {
 }
 
 /* Redundant legacy third-party chat widget (Chaty): its assets still load from
-   the retired kusaaasolar.com domain and duplicate our own contact CTAs. */
+   the retired  domain and duplicate our own contact CTAs. */
 .chaty-widget,
 .chaty-cta-widget,
 [id^="chaty-widget"] { display: none !important; }
