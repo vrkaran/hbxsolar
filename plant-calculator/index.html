@@ -925,6 +925,77 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 </style>
 
+
+<style id="hbx-chakki-styles">
+#calculator .ch-choice .ch-pv-range{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.035em;color:#173e65;font-variant-numeric:tabular-nums;line-height:1.1}
+#calculator .ch-choice .ch-pv-range small{font-size:12px;font-weight:700;letter-spacing:0}
+#calculator .ch-tech-badge{display:inline-flex;border-radius:6px;padding:5px 9px;background:#e8eef5;color:#173e65;font-size:12px;font-weight:800}
+#calculator .ch-capacity-table{min-width:380px}
+#calculator .ch-capacity-table td{font-variant-numeric:tabular-nums}
+
+#calculator .ch-mode-switch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#eef3f8;border:1px solid #d9e3ec;border-radius:16px;padding:6px;margin:0 0 22px}
+#calculator .ch-mode-switch button{flex:1 1 240px;font:inherit;font-weight:700;min-height:48px;padding:12px 18px;border:1px solid transparent;border-radius:11px;background:transparent;color:#233851;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+#calculator .ch-mode-switch button[aria-pressed="true"]{background:#10243e;color:white;box-shadow:0 3px 8px #10243e12}
+#calculator .ch-mode-switch button[aria-pressed="false"]:hover{background:#fff;border-color:#c3d1de}
+#calculator.ch-mode .sc-step-nav,#calculator.ch-mode #sc-requirements,#calculator.ch-mode .sc-wrap>.sc-summary,#calculator.ch-mode #sc-design-note,#calculator.ch-mode #sc-options,#calculator.ch-mode #sc-benefits,#calculator.ch-mode #sc-upgrades,#calculator.ch-mode .studio-ownership,#calculator.ch-mode #sc-studio-cart,#calculator.ch-mode .sc-intro h2,#calculator.ch-mode .sc-intro #sc-main-intro{display:none!important}
+#calculator #hbx-chakki[hidden],#calculator #hbx-chakki [hidden]{display:none!important}
+#calculator #hbx-chakki{--ch-ink:#10243e;--ch-sub:#52677b;--ch-line:#d8e2eb;--ch-silver:#f3f6fa;--ch-blue:#235d9d;color:var(--ch-ink);font-family:inherit}
+#calculator #hbx-chakki *{box-sizing:border-box}
+#calculator #hbx-chakki h2,#calculator #hbx-chakki h3,#calculator #hbx-chakki h4,#calculator #hbx-chakki p{margin:0}
+#calculator .ch-shell{border:1px solid var(--ch-line);border-radius:24px;overflow:hidden;background:white}
+#calculator .ch-hero{padding:clamp(22px,4vw,40px);background:#10243e;color:white}
+#calculator .ch-hero .ch-kicker{color:#d0d9e4;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+#calculator .ch-hero h2{color:white;font-size:clamp(27px,4vw,41px);line-height:1.15;max-width:760px;margin:12px 0}
+#calculator .ch-hero p{color:#d8e2ed;font-size:15px;max-width:690px;line-height:1.65}
+#calculator .ch-body{padding:clamp(16px,3vw,30px);display:grid;gap:28px}
+#calculator .ch-section{display:grid;gap:12px;min-width:0}
+#calculator .ch-section h3{color:var(--ch-ink);font-size:clamp(18px,2vw,23px);font-weight:750}
+#calculator .ch-muted{font-size:13px;color:var(--ch-sub);line-height:1.55}
+#calculator .ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#calculator .ch-choice{appearance:none;background:#fff;border:1px solid var(--ch-line);border-radius:17px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;text-align:left;padding:20px;color:var(--ch-ink);cursor:pointer;min-width:0;position:relative;transition:border-color .15s,background .15s,box-shadow .15s;font-family:inherit;line-height:1.38;width:100%}
+#calculator .ch-choice:hover{border-color:#7b9cbc;background:#f9fbfd}
+#calculator .ch-choice[aria-pressed="true"]{border:2px solid var(--ch-blue);padding:19px;background:#f5f9ff;box-shadow:0 0 0 3px #235d9d12}
+#calculator .ch-choice:focus-visible,#calculator .ch-btn:focus-visible,#calculator .ch-rate:focus-visible,#calculator .ch-mode-switch button:focus-visible{outline:3px solid #2c76c9;outline-offset:3px}
+#calculator .ch-choice .ch-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64798f}
+#calculator .ch-choice .ch-card-name{font-size:22px;font-weight:800;letter-spacing:-.025em;color:var(--ch-ink)}
+#calculator .ch-choice .ch-rate-text{font-size:clamp(19px,3vw,27px);font-weight:800;color:var(--ch-ink);font-variant-numeric:tabular-nums}
+#calculator .ch-choice .ch-status{display:inline-flex;padding:5px 10px;border-radius:999px;background:#edf2f6;color:#40566c;font-size:12px;font-weight:700;margin-top:auto}
+#calculator .ch-choice[aria-pressed="true"] .ch-status{background:#10243e;color:#fff}
+#calculator .ch-brand-grid .ch-card-name{font-size:19px}
+#calculator .ch-addon{padding:0;overflow:hidden;gap:0}
+#calculator .ch-addon[aria-pressed="true"]{padding:0}
+#calculator .ch-addon img{width:100%;height:156px;object-fit:cover;display:block;background:#eef2f6}
+#calculator .ch-addon img[hidden]{display:none!important}
+#calculator .ch-addon-body{display:flex;flex-direction:column;gap:8px;padding:17px;width:100%;flex:1}
+#calculator .ch-addon .ch-card-name{font-size:18px}
+#calculator .ch-addon .ch-rate-text{font-size:21px}
+#calculator .ch-rate-card{border:1px solid var(--ch-line);border-radius:13px;background:#f8fafc;padding:0;overflow:hidden}
+#calculator .ch-rate-card summary{cursor:pointer;padding:15px 17px;font-weight:750;color:#223e5c}
+#calculator .ch-table-wrap{overflow-x:auto;padding:0 12px 12px}
+#calculator .ch-table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}
+#calculator .ch-table th,#calculator .ch-table td{padding:11px 8px;border-bottom:1px solid var(--ch-line);text-align:left;color:var(--ch-ink)}
+#calculator .ch-table thead th{color:#40566c;font-size:12px;background:#ecf1f7}
+#calculator .ch-rate{border:1px solid transparent;border-radius:8px;min-height:39px;background:transparent;color:var(--ch-ink);font:inherit;font-weight:750;padding:8px;cursor:pointer;white-space:nowrap}
+#calculator .ch-rate[aria-pressed="true"]{background:#10243e;color:#fff}
+#calculator .ch-rate:hover{border-color:#8da4ba}
+#calculator .ch-summary-box{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;border-radius:19px;background:#10243e;padding:clamp(18px,3vw,28px);color:#fff}
+#calculator .ch-summary-box h3,#calculator .ch-summary-box h4{color:#fff}
+#calculator .ch-summary-box .ch-muted{color:#c9d7e6}
+#calculator .ch-summary-box .ch-final{font-size:clamp(29px,4vw,44px);letter-spacing:-.04em;font-weight:800;line-height:1.1;color:#fff;margin:8px 0;font-variant-numeric:tabular-nums}
+#calculator .ch-code{font-size:12px;color:#d2dfec;overflow-wrap:anywhere}
+#calculator .ch-summary-list{display:grid;gap:8px;align-content:center}
+#calculator .ch-summary-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #ffffff25;padding-bottom:8px;font-size:13px;color:#e4ecf5}
+#calculator .ch-summary-row strong{color:white;white-space:nowrap}
+#calculator .ch-actions{display:flex;flex-wrap:wrap;gap:10px}
+#calculator .ch-btn{border:1px solid #9db4cc;min-height:46px;font:inherit;font-weight:700;color:#173c62;background:#fff;border-radius:10px;padding:12px 18px;cursor:pointer;flex:1 1 160px;text-align:center}
+#calculator .ch-btn.ch-primary{background:#10243e;border-color:#10243e;color:white}
+#calculator .ch-btn:hover{filter:brightness(.96)}
+#calculator .ch-scope{display:grid;gap:8px;padding:15px 18px;background:#f1f5f8;border-radius:12px;color:#344f68;font-size:13px;line-height:1.55}
+#calculator .ch-feedback{font-size:13px;color:#233851}
+@media(max-width:640px){#calculator .ch-grid,#calculator .ch-summary-box{grid-template-columns:minmax(0,1fr)}#calculator .ch-choice{padding:17px}#calculator .ch-choice[aria-pressed="true"]{padding:16px}#calculator .ch-addon,#calculator .ch-addon[aria-pressed="true"]{padding:0}#calculator .ch-actions .ch-btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){#calculator .ch-choice{transition:none}}
+</style>
+
 </head>
 <body class="wp-singular page-template page-template-elementor_header_footer page page-id-3820 wp-custom-logo wp-theme-essentials  bg-gray-2  site-render-fade-page-transition elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-3820" style="">
 			<div class="pix-page-loading-bg"></div>
@@ -983,6 +1054,93 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div><span class="hbx-brand-name sc-brand-identifier">HBX SOLAR</span><h2 data-t="title">Find the right solar for your home.</h2><span class="studio-edition">Experience Studio</span><p id="sc-main-intro" data-t="intro">Explore the difference between essential backup, lithium storage and more advanced configurations — then personalize your plant.</p></div>
       <div class="sc-language" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></div>
     </div>
+
+    <div class="ch-mode-switch" role="group" aria-label="Solar calculator category">
+      <button type="button" id="ch-home" aria-pressed="true" data-ch-en="Home &amp; other solar systems" data-ch-hi="घर और अन्य सोलर सिस्टम">Home &amp; other solar systems</button>
+      <button type="button" id="ch-motor" aria-pressed="false" data-ch-en="Atta Chakki · 18 &amp; 32 panels" data-ch-hi="आटा चक्की · 18 और 32 पैनल">Atta Chakki · 18 &amp; 32 panels</button>
+    </div>
+    <section id="hbx-chakki" class="ch-shell" aria-labelledby="ch-heading" hidden>
+      <div class="ch-hero">
+        <div class="ch-kicker" data-ch-en="HBX SOLAR · Commercial solar" data-ch-hi="HBX SOLAR · कमर्शियल सोलर">HBX SOLAR · Commercial solar</div>
+        <h2 id="ch-heading" data-ch-en="Solar for Atta Chakki" data-ch-hi="आटा चक्की के लिए सोलर">Solar for Atta Chakki</h2>
+        <p data-ch-en="Compare panel configurations, choose the panel brand where available, and personalize your plant with HBX engineering upgrades." data-ch-hi="पैनल कॉन्फ़िगरेशन की तुलना करें, उपलब्ध ब्रांड चुनें और HBX इंजीनियरिंग अपग्रेड के साथ अपना प्लांट बनाएं।">Compare panel configurations, choose the panel brand where available, and personalize your plant with HBX engineering upgrades.</p>
+      </div>
+      <div class="ch-body">
+        <section class="ch-section">
+          <h3 data-ch-en="Choose your plant" data-ch-hi="अपना प्लांट चुनें">Choose your plant</h3>
+          <div class="ch-grid" role="group" aria-label="Panel configuration">
+            <button type="button" class="ch-choice" data-ch-size="18" aria-pressed="true">
+              <span class="ch-tag" data-ch-en="Entry package" data-ch-hi="एंट्री पैकेज">Entry package</span>
+              <span class="ch-card-name" data-ch-en="18 panels · Single Load" data-ch-hi="18 पैनल · सिंगल लोड">18 panels · Single Load</span>
+              <span class="ch-pv-range">9.90–11.34 <small>kWp DC</small></span>
+              <span class="ch-tech-badge">15 HP VFD</span>
+              <span class="ch-muted" data-ch-en="550–630 Wp Non-DCR sizing basis · Crompton or IVT VFD" data-ch-hi="550–630 Wp Non-DCR पैनल आधार · Crompton या IVT VFD">550–630 Wp Non-DCR sizing basis · Crompton or IVT VFD</span>
+              <span class="ch-muted" data-ch-en="Base system price" data-ch-hi="बेस सिस्टम का मूल्य">Base system price</span>
+              <span class="ch-rate-text">₹3,59,999</span><span class="ch-status">Selected ✓</span>
+            </button>
+            <button type="button" class="ch-choice" data-ch-size="32" aria-pressed="false">
+              <span class="ch-tag" data-ch-en="Commercial portfolio" data-ch-hi="कमर्शियल पोर्टफोलियो">Commercial portfolio</span>
+              <span class="ch-card-name" data-ch-en="32 panels · Double Load" data-ch-hi="32 पैनल · डबल लोड">32 panels · Double Load</span>
+              <span class="ch-pv-range">17.60–20.16 <small>kWp DC</small></span>
+              <span class="ch-tech-badge">25 HP VFD</span>
+              <span class="ch-muted" data-ch-en="550–630 Wp sizing basis · Crompton or IVT VFD" data-ch-hi="550–630 Wp पैनल आधार · Crompton या IVT VFD">550–630 Wp sizing basis · Crompton or IVT VFD</span>
+              <span class="ch-muted" data-ch-en="Adani / Tata Solar options" data-ch-hi="Adani / Tata Solar विकल्प">Adani / Tata Solar options</span>
+              <span class="ch-muted" data-ch-en="Base system from" data-ch-hi="बेस सिस्टम की शुरुआत">Base system from</span>
+              <span class="ch-rate-text">₹4,99,999</span><span class="ch-status">Select</span>
+            </button>
+          </div>
+        </section>
+        <details class="ch-rate-card" id="ch-capacity-card">
+          <summary data-ch-en="Compare panel wattage and DC capacity" data-ch-hi="पैनल वाटेज और DC क्षमता की तुलना करें">Compare panel wattage and DC capacity</summary>
+          <div class="ch-table-wrap"><table class="ch-table ch-capacity-table">
+            <thead><tr><th scope="col" data-ch-en="Panel wattage" data-ch-hi="पैनल वाटेज">Panel wattage</th><th scope="col">18 panels (kWp DC)</th><th scope="col">32 panels (kWp DC)</th></tr></thead>
+            <tbody id="ch-capacity-rows"></tbody>
+          </table><p class="ch-muted" data-ch-en="DC array size = number of panels × module Wp. The 550–630 Wp Non-DCR range is a sizing reference; actual module availability, make/model and DCR status (including Tata) must be confirmed. VFD HP is a drive rating, not a guarantee of motor output." data-ch-hi="DC एरे क्षमता = पैनल संख्या × मॉड्यूल Wp। 550–630 Wp Non-DCR रेंज क्षमता का आधार है; वास्तविक मॉडल, उपलब्धता और DCR स्थिति (Tata सहित) की पुष्टि होगी। VFD की HP ड्राइव रेटिंग है, मोटर आउटपुट की गारंटी नहीं।">DC array size = number of panels × module Wp. The 550–630 Wp Non-DCR range is a sizing reference; actual module availability, make/model and DCR status (including Tata) must be confirmed. VFD HP is a drive rating, not a guarantee of motor output.</p></div>
+        </details>
+        <section class="ch-section" id="ch-brand-section" hidden>
+          <h3 data-ch-en="Choose your solar panel brand" data-ch-hi="सोलर पैनल का ब्रांड चुनें">Choose your solar panel brand</h3>
+          <div class="ch-grid ch-brand-grid" role="group" aria-label="Panel brand">
+            <button type="button" class="ch-choice" data-ch-brand="ADN" aria-pressed="true"><span class="ch-tag" data-ch-en="Entry package" data-ch-hi="एंट्री पैकेज">Entry package</span><span class="ch-card-name">Adani Non-DCR</span><span class="ch-rate-text">₹4,99,999</span><span class="ch-status">Selected ✓</span></button>
+            <button type="button" class="ch-choice" data-ch-brand="TATA" aria-pressed="false"><span class="ch-tag" data-ch-en="Premium panel option" data-ch-hi="प्रीमियम पैनल विकल्प">Premium panel option</span><span class="ch-card-name">Tata Solar</span><span class="ch-rate-text">₹5,99,999</span><span class="ch-muted" data-ch-en="+ ₹1,00,000 versus Adani" data-ch-hi="Adani से ₹1,00,000 अतिरिक्त">+ ₹1,00,000 versus Adani</span><span class="ch-status">Select</span></button>
+          </div>
+        </section>
+        <section class="ch-section">
+          <h3 data-ch-en="Personalize with engineering upgrades" data-ch-hi="इंजीनियरिंग अपग्रेड चुनें">Personalize with engineering upgrades</h3>
+          <div class="ch-grid" role="group" aria-label="Optional engineering upgrades">
+            <button type="button" class="ch-choice ch-addon" data-ch-addon="aegis" aria-pressed="false">
+              <img src="/wp-content/uploads/2026/01/Premium%20Solar%20Power%20Equipment-1.webp" alt="Illustrative HBX Aegis 360 equipment protection" loading="lazy" decoding="async" onerror="this.hidden=true">
+              <span class="ch-addon-body"><span class="ch-card-name">HBX Aegis 360™</span><span class="ch-muted" data-ch-en="Enhanced electrical and equipment protection beyond the mandatory safety scope." data-ch-hi="अनिवार्य सुरक्षा के अतिरिक्त बेहतर इलेक्ट्रिकल और उपकरण सुरक्षा।">Enhanced electrical and equipment protection beyond the mandatory safety scope.</span><span id="ch-aegis-rate" class="ch-rate-text">+ ₹20,000</span><span class="ch-status">Select upgrade</span></span>
+            </button>
+            <button type="button" class="ch-choice ch-addon" data-ch-addon="titanium" aria-pressed="false">
+              <img src="/wp-content/uploads/2026/01/HBX-titanium-mountX2.webp" alt="Illustrative HBX TitaniumMount X2 ZAM-coated structure" loading="lazy" decoding="async" onerror="this.hidden=true">
+              <span class="ch-addon-body"><span class="ch-card-name">HBX TitaniumMount™ X2</span><span class="ch-muted" data-ch-en="ZAM-coated mounting option for enhanced corrosion resistance and durability." data-ch-hi="बेहतर जंग प्रतिरोध और टिकाऊपन के लिए ZAM-कोटेड माउंटिंग विकल्प।">ZAM-coated mounting option for enhanced corrosion resistance and durability.</span><span id="ch-titanium-rate" class="ch-rate-text">+ ₹20,000</span><span class="ch-status">Select upgrade</span></span>
+            </button>
+          </div>
+        </section>
+        <details class="ch-rate-card" id="ch-rate-card">
+          <summary data-ch-en="Compare all package prices" data-ch-hi="सभी पैकेज के मूल्य की तुलना करें">Compare all package prices</summary>
+          <div class="ch-table-wrap"><table class="ch-table">
+            <thead><tr><th scope="col" data-ch-en="Package" data-ch-hi="पैकेज">Package</th><th scope="col">18 panels</th><th scope="col">32 panels · Adani</th><th scope="col">32 panels · Tata</th></tr></thead>
+            <tbody id="ch-rate-rows"></tbody>
+          </table><p class="ch-muted" data-ch-en="Select any price in the table to build that exact package." data-ch-hi="उस पैकेज को चुनने के लिए टेबल के किसी भी मूल्य पर क्लिक करें।">Select any price in the table to build that exact package.</p></div>
+        </details>
+        <section class="ch-section" aria-label="Selected Atta Chakki plant">
+          <div class="ch-summary-box" aria-live="polite" aria-atomic="true">
+            <div><p class="ch-muted" data-ch-en="Your selected HBX package" data-ch-hi="आपका चुना हुआ HBX पैकेज">Your selected HBX package</p><h3 id="ch-package">HBX Chakki Essential</h3><p id="ch-config" class="ch-muted">18 panels · Single Load · 9.90–11.34 kWp DC</p>
+              <p id="ch-vfd-config" class="ch-muted">15 HP VFD · Crompton or IVT</p><p class="ch-final" id="ch-total">₹3,59,999</p><p class="ch-muted" data-ch-en="Total system price with selected upgrades" data-ch-hi="चुने हुए अपग्रेड सहित सिस्टम का कुल मूल्य">Total system price with selected upgrades</p><p class="ch-code" id="ch-code">HBX-AC-18P-STD-ESS</p></div>
+            <div class="ch-summary-list">
+              <div class="ch-summary-row"><span data-ch-en="Base system" data-ch-hi="बेस सिस्टम">Base system</span><strong id="ch-base">₹3,59,999</strong></div>
+              <div class="ch-summary-row"><span>HBX Aegis 360™</span><strong id="ch-aegis-selected">—</strong></div>
+              <div class="ch-summary-row"><span>HBX TitaniumMount™ X2</span><strong id="ch-titanium-selected">—</strong></div>
+            </div>
+          </div>
+          <div class="ch-scope"><strong data-ch-en="Engineered for your actual motor load" data-ch-hi="आपकी मोटर की वास्तविक जरूरत के अनुसार इंजीनियरिंग">Engineered for your actual motor load</strong><span data-ch-en="Panel model, installed kWp, motor HP and starting load, VFD make/model and electrical compatibility, operating hours, protections and mounting are confirmed after site assessment. Single/Double Load are package categories, not guaranteed operating configurations. These are published package prices, not a site-specific quotation or a motor output guarantee. The base includes mandatory electrical safety; upgrades are optional enhancements." data-ch-hi="पैनल मॉडल, वास्तविक kWp, मोटर HP और शुरुआती लोड, VFD मॉडल व अनुकूलता, ऑपरेशन के घंटे, सुरक्षा तथा स्ट्रक्चर साइट सर्वे के बाद तय होंगे। सिंगल/डबल लोड पैकेज श्रेणियां हैं, संचालन की गारंटी नहीं। बेस सिस्टम में अनिवार्य सुरक्षा शामिल है; अपग्रेड वैकल्पिक हैं।">Panel model, installed kWp, motor HP and starting load, VFD make/model and electrical compatibility, operating hours, protections and mounting are confirmed after site assessment. Single/Double Load are package categories, not guaranteed operating configurations. These are published package prices, not a site-specific quotation or a motor output guarantee. The base includes mandatory electrical safety; upgrades are optional enhancements.</span></div>
+          <div class="ch-actions"><button type="button" class="ch-btn ch-primary" id="ch-download" data-ch-en="Download Proposal" data-ch-hi="प्रपोजल डाउनलोड करें">Download Proposal</button><button type="button" class="ch-btn" id="ch-share" data-ch-en="Share on WhatsApp" data-ch-hi="WhatsApp पर शेयर करें">Share on WhatsApp</button><button type="button" class="ch-btn" id="ch-survey" data-ch-en="Book FREE Site Survey" data-ch-hi="मुफ्त साइट सर्वे बुक करें">Book FREE Site Survey</button></div>
+          <p id="ch-feedback" class="ch-feedback" role="status" hidden></p>
+        </section>
+      </div>
+    </section>
+
     <nav class="sc-step-nav" aria-label="Calculator steps">
       <a href="#sc-requirements"><span>1.</span> <span data-t="step1">My requirements</span></a><a href="#sc-options"><span>2.</span> <span data-t="step2">Compare systems</span></a><a href="#sc-upgrades"><span>3.</span> <span data-t="studioPersonalize">Personalize</span></a><a href="#sc-proposal"><span>4.</span> <span data-t="studioProposal">Your proposal</span></a>
     </nav>
@@ -2064,6 +2222,8 @@ function studioShare(){
 if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{studioVisible=entries[0].isIntersecting;const cart=$('sc-studio-cart');cart.hidden=!studioVisible||!chosen||!model;},{threshold:0}).observe(root);
 
 function refresh(){
+ renderChakki();
+ if(V('sc-property')==='Motor')return;
  renderBatteryTools();
  let s;try{s=read();$('sc-error').hidden=true}catch(e){model=null;$('sc-upgrade-offer').hidden=true;$('sc-active-offer').hidden=true;$('sc-energy-kpis').innerHTML='';$('sc-energy-chart').innerHTML='';txt('sc-energy-disclaimer',tr('Correct the inputs to see estimates.','अनुमान देखने के लिए मान ठीक करें।'));$('sc-studio-share').disabled=true;$('sc-studio-cart').hidden=true;$('sc-studio-recommendations').hidden=true;$('sc-premium-credentials').hidden=true;$('sc-selling-summary').hidden=true;['sc-zam-price','sc-safety-price'].forEach(id=>$(id).hidden=true);$('sc-explorer').hidden=true;$('sc-explore-all').disabled=true;$('sc-journey').innerHTML='';$('sc-compare-panel').hidden=true;$('sc-error').hidden=false;txt('sc-error',e.message);$('sc-custom-design').hidden=true;$('sc-portfolio-status').hidden=true;$('sc-compare-tray').hidden=true;$('sc-plan-selection').hidden=true;$('sc-jump-compare').hidden=true;$('sc-candidates').innerHTML='';$('sc-compare').innerHTML='';['sc-design-summary','sc-monthly','sc-running','sc-demand','sc-lifetime-energy','sc-extra-backup'].forEach(id=>txt(id,'—'));$('sc-print-comparison').disabled=true;$('sc-view-comparison').disabled=true;$('sc-quote').disabled=true;$('sc-print-selection').disabled=true;$('sc-view-selection').disabled=true;$('sc-selected').innerHTML='<span>'+esc(tr('Correct the numeric inputs to see an updated system code.','सिस्टम कोड अपडेट करने के लिए मान ठीक करें।'))+'</span>';return}
  let key=[s.cfg,s.cap,s.inv,s.phase,s.property,s.invcate].join('|');if(lastKey!==key){lastKey=key;chosen=null;compared=[];compareWarning=false;explorerOpen=false;$('sc-series').value='All';$('sc-brand').value='All';$('sc-tier').value='All';$('sc-search').value='';['sc-zam','sc-safety','sc-expand'].forEach(id=>$(id).checked=false)}
@@ -2195,6 +2355,7 @@ const PDF_PALETTES={
  Other:{dark:'0.10 0.20 0.34',accent:'0.12 0.36 0.55',soft:'0.93 0.96 0.98',label:'HBX Solar Configuration',tag:'A system matched to your energy needs'}
 };
 function pdfDocument(title,logo=null){
+ logo=logo||HBX_FALLBACK_LOGO;
  const W=595.28,H=841.89,M=36,content=W-2*M,pages=[];let cmds=[],y=0,theme=PDF_PALETTES.Other,section='';
  const navy='0.062745 0.141176 0.243137',ink='0.12 0.18 0.25',muted='0.31 0.38 0.46',white='1 1 1',border='0.85 0.89 0.92';
  function rect(x,yy,w,h,color){cmds.push(color+' rg '+[x,yy,w,h].map(v=>v.toFixed(2)).join(' ')+' re f')}
@@ -2534,6 +2695,119 @@ root.addEventListener('input',e=>{
 });
 $('hbx-plant-form').addEventListener('submit',e=>{e.preventDefault();refresh();if(model)$('sc-options').scrollIntoView({behavior:'smooth',block:'start'})});
 const consult=$('hbx-consult-form');if(consult)consult.addEventListener('submit',e=>{e.preventDefault();if(!consult.reportValidity())return;openWA(['Hello HBX Solar, I would like a free site survey.',...['name','phone','city','state','type','capacity','battery','bill'].map(k=>$('hbx-'+k)?.value? k+': '+$('hbx-'+k).value:'')].filter(Boolean).join('\n'))});
+
+// HBX commercial Atta Chakki catalogue — customer-facing selling rates only.
+const CHAKKI_CATALOG = Object.freeze({
+  18:Object.freeze({STD:359999,aegis:20000,titanium:20000}),
+  32:Object.freeze({ADN:499999,TATA:599999,aegis:30000,titanium:40000})
+});
+const CHAKKI_WP=Object.freeze([550,580,590,600,610,625,630]);
+const CHAKKI_VFD_MAKES='Crompton or IVT';
+const chakkiKwp=(size,wp)=>(size*wp/1000).toFixed(2);
+const chakkiRange=size=>chakkiKwp(size,CHAKKI_WP[0])+'–'+chakkiKwp(size,CHAKKI_WP[CHAKKI_WP.length-1])+' kWp DC';
+const CHAKKI_PACKS=Object.freeze([
+  Object.freeze({name:'Essential',key:'ESS',aegis:false,titanium:false}),
+  Object.freeze({name:'Secure',key:'SEC',aegis:true,titanium:false}),
+  Object.freeze({name:'Titanium',key:'TIT',aegis:false,titanium:true}),
+  Object.freeze({name:'Signature',key:'SIG',aegis:true,titanium:true})
+]);
+let chState={size:18,brand:'STD',aegis:false,titanium:false},chLastProperty='Residential';
+function chakkiSelection(state){
+  const size=state.size===32?32:18,brand=size===18?'STD':state.brand==='TATA'?'TATA':'ADN',r=CHAKKI_CATALOG[size];
+  const aegis=!!state.aegis,titanium=!!state.titanium,p=CHAKKI_PACKS.find(x=>x.aegis===aegis&&x.titanium===titanium);
+  const base=r[brand],aegisPrice=aegis?r.aegis:0,titaniumPrice=titanium?r.titanium:0;
+  return {size,brand,aegis,titanium,p,base,aegisPrice,titaniumPrice,total:base+aegisPrice+titaniumPrice,code:'HBX-AC-'+size+'P-'+brand+'-'+p.key,brandName:brand==='STD'?'Panel make/model to confirm':brand==='TATA'?'Tata Solar':'Adani Non-DCR',capacity:chakkiRange(size),load:size===32?'Double Load':'Single Load',vfdHP:size===32?25:15,vfdMakes:CHAKKI_VFD_MAKES,panelWpRange:'550–630 Wp'};
+}
+function chakkiSelectState(state){chState=chakkiSelection(state);renderChakki()}
+function chakkiMode(motor){
+  const property=$('sc-property');
+  if(motor){if(property.value!=='Motor')chLastProperty=property.value;property.value='Motor'}
+  else if(property.value==='Motor')property.value=chLastProperty==='Motor'?'Residential':chLastProperty;
+  refresh();
+  $('ch-home').parentElement.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function chCurrency(v){return '₹'+v.toLocaleString('en-IN')}
+function renderChakki(){
+  const panel=$('hbx-chakki');if(!panel)return;
+  const active=V('sc-property')==='Motor';
+  if(!active)chLastProperty=V('sc-property');
+  root.classList.toggle('ch-mode',active);panel.hidden=!active;
+  $('ch-home').setAttribute('aria-pressed',String(!active));$('ch-motor').setAttribute('aria-pressed',String(active));
+  root.querySelectorAll('[data-ch-en]').forEach(e=>e.textContent=tr(e.dataset.chEn,e.dataset.chHi));
+  if(!active)return;
+  const x=chakkiSelection(chState),r=CHAKKI_CATALOG[x.size];
+  $('ch-brand-section').hidden=x.size!==32;
+  const setChoice=(e,on,addon=false)=>{e.setAttribute('aria-pressed',String(on));e.querySelector('.ch-status').textContent=on?tr('Selected ✓','चुना गया ✓'):addon?tr('Select upgrade','अपग्रेड चुनें'):tr('Select','चुनें')};
+  panel.querySelectorAll('[data-ch-size]').forEach(e=>setChoice(e,+e.dataset.chSize===x.size));
+  panel.querySelectorAll('[data-ch-brand]').forEach(e=>setChoice(e,e.dataset.chBrand===x.brand));
+  panel.querySelectorAll('[data-ch-addon]').forEach(e=>setChoice(e,x[e.dataset.chAddon],true));
+  txt('ch-aegis-rate','+ '+chCurrency(r.aegis));txt('ch-titanium-rate','+ '+chCurrency(r.titanium));
+  txt('ch-package','HBX Chakki '+x.p.name);
+  txt('ch-config',x.size+' '+tr('panels','पैनल')+' · '+(x.size===32?tr('Double Load','डबल लोड'):tr('Single Load','सिंगल लोड'))+' · '+x.capacity+' · '+(x.size===32?x.brandName:tr('Panel make/model to confirm','पैनल ब्रांड/मॉडल की पुष्टि बाकी')));
+  txt('ch-vfd-config',x.vfdHP+' HP VFD · '+tr(x.vfdMakes,'Crompton या IVT'));
+  const capacityRows=$('ch-capacity-rows');
+  if(!capacityRows.children.length)capacityRows.innerHTML=CHAKKI_WP.map(wp=>'<tr><th scope="row">'+wp+' Wp</th><td>'+chakkiKwp(18,wp)+'</td><td>'+chakkiKwp(32,wp)+'</td></tr>').join('');
+  txt('ch-total',chCurrency(x.total));txt('ch-base',chCurrency(x.base));txt('ch-code',x.code);
+  txt('ch-aegis-selected',x.aegis?chCurrency(x.aegisPrice):tr('Not selected','नहीं चुना'));
+  txt('ch-titanium-selected',x.titanium?chCurrency(x.titaniumPrice):tr('Not selected','नहीं चुना'));
+  // Rebuild the table only when language changes; keep comparison keyboard focus.
+  const rows=$('ch-rate-rows');
+  if(rows.dataset.lang!==lang||!rows.children.length){
+    rows.innerHTML=CHAKKI_PACKS.map(p=>{
+      const info=[tr('Base','बेस'),tr('+ Aegis 360','+ Aegis 360'),tr('+ TitaniumMount X2','+ TitaniumMount X2'),tr('Both upgrades','दोनों अपग्रेड')][CHAKKI_PACKS.indexOf(p)];
+      const cells=[[18,'STD'],[32,'ADN'],[32,'TATA']].map(([size,brand])=>{
+        const a=chakkiSelection({size,brand,aegis:p.aegis,titanium:p.titanium});
+        return '<td><button type="button" class="ch-rate" data-ch-package="'+p.key+'" data-ch-table-size="'+size+'" data-ch-table-brand="'+brand+'" aria-pressed="false" aria-label="'+esc(p.name+' — '+size+' panels — '+brand+' — '+chCurrency(a.total))+'">'+chCurrency(a.total)+'</button></td>';
+      }).join('');
+      return '<tr><th scope="row">'+p.name+'<span class="ch-muted" style="display:block;font-weight:400">'+esc(info)+'</span></th>'+cells+'</tr>';
+    }).join('');
+    rows.dataset.lang=lang;
+  }
+  rows.querySelectorAll('[data-ch-package]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.chTableSize===x.size&&e.dataset.chTableBrand===x.brand&&e.dataset.chPackage===x.p.key)));
+}
+function chakkiMessage(x){
+  return ['Hello HBX Solar, I am interested in a commercial Atta Chakki solar system.','HBX Chakki '+x.p.name,'Configuration: '+x.code,'Panel count: '+x.size,'Load package: '+x.load,'DC capacity range: '+x.capacity,'Sizing basis: '+x.panelWpRange,'VFD rating: '+x.vfdHP+' HP','VFD make options: '+x.vfdMakes,'Panel brand: '+x.brandName,'HBX Aegis 360: '+(x.aegis?chCurrency(x.aegisPrice):'Not selected'),'HBX TitaniumMount X2: '+(x.titanium?chCurrency(x.titaniumPrice):'Not selected'),'Published package price: '+chCurrency(x.total),'Please confirm motor, drive, panel specifications and site scope.'].join('\n');
+}
+function chakkiPdf(x,logo){
+  const doc=pdfDocument('Atta Chakki Solar Proposal',logo);
+  doc.setTheme('Premium');doc.newPage('Commercial solar');
+  doc.hero('HBX SOLAR | COMMERCIAL','Atta Chakki solar configuration','HBX Chakki '+x.p.name,x.size+' solar panels | '+x.load,x.code);
+  doc.heading('Selected system');
+  doc.field('Panel count',String(x.size));
+  doc.field('Panel brand',x.brandName);
+  doc.field('PV capacity range',x.capacity);
+  doc.field('Module sizing basis',x.panelWpRange+' (Non-DCR reference)');
+  doc.field('VFD specification',x.vfdHP+' HP | '+x.vfdMakes);
+  doc.field('Base system price',chCurrency(x.base));
+  doc.field('HBX Aegis 360',x.aegis?chCurrency(x.aegisPrice):'Not selected');
+  doc.field('HBX TitaniumMount X2',x.titanium?chCurrency(x.titaniumPrice):'Not selected');
+  doc.metrics([[chCurrency(x.total),'Selected package price','Published selling price']]);
+  if(x.aegis)doc.headingParagraph('HBX Aegis 360','Enhanced electrical and equipment protection beyond mandatory safety measures. Final protection design requires engineering.',9);
+  if(x.titanium)doc.headingParagraph('HBX TitaniumMount X2','ZAM-coated mounting option for improved corrosion resistance and durability. Final material, coating and structural design are subject to site engineering.',9);
+  doc.headingParagraph('Site assessment and scope','Actual module model, DCR status and installed kWp, motor ratings and starting load, VFD make/model, electrical compatibility, protections and mounting are subject to site engineering. Single/Double Load labels do not guarantee concurrent motor operation, output or hours. Required safety remains in base scope; add-ons are optional.',9);
+  return doc.bytes();
+}
+async function chakkiDownload(){
+  const x=chakkiSelection(chState),button=$('ch-download');
+  button.disabled=true;feedback('ch-feedback',tr('Preparing your proposal…','आपका प्रपोजल तैयार हो रहा है…'));
+  try{const logo=await loadPdfLogo();deliverBlob(chakkiPdf(x,logo),'application/pdf',x.code+'.pdf');feedback('ch-feedback',tr('Proposal download requested. Check your browser downloads.','प्रपोजल डाउनलोड अनुरोध भेजा गया। ब्राउज़र डाउनलोड देखें।'))}
+  catch(e){feedback('ch-feedback',tr('Unable to create PDF. Please try again or request a site survey.','PDF नहीं बन सका। पुनः प्रयास करें या साइट सर्वे का अनुरोध करें।'))}
+  finally{button.disabled=false}
+}
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='ch-motor'){chakkiMode(true);return}
+  if(b.id==='ch-home'){chakkiMode(false);return}
+  if(!b.closest('#hbx-chakki'))return;
+  if(b.dataset.chSize){const size=+b.dataset.chSize;chakkiSelectState({...chState,size,brand:size===18?'STD':chState.size===32?chState.brand:'ADN'});return}
+  if(b.dataset.chBrand){chakkiSelectState({...chState,brand:b.dataset.chBrand});return}
+  if(b.dataset.chAddon){const a=b.dataset.chAddon;chakkiSelectState({...chState,[a]:!chState[a]});return}
+  if(b.dataset.chPackage){const p=CHAKKI_PACKS.find(x=>x.key===b.dataset.chPackage);if(p)chakkiSelectState({size:+b.dataset.chTableSize,brand:b.dataset.chTableBrand,aegis:p.aegis,titanium:p.titanium});return}
+  if(b.id==='ch-download'){chakkiDownload();return}
+  if(b.id==='ch-share'){const msg=chakkiMessage(chakkiSelection(chState));window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');return}
+  if(b.id==='ch-survey'){openWA(chakkiMessage(chakkiSelection(chState))+'\nI would like to book a free site survey.');return}
+});
+
 renderApps();refresh();
 })();
 
